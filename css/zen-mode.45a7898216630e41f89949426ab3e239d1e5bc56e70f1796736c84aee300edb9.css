@@ -145,11 +145,27 @@ html[data-scheme="dark"] .reading-theme-sun { display: block; }
 }
 
 .reading-page .reading-toc-list {
+    --reading-toc-scroll-thumb: color-mix(in srgb, var(--body-text-color) 38%, transparent);
     overflow: auto;
     max-height: min(75vh, calc(100dvh - var(--main-top-padding) - 64px));
     overscroll-behavior: contain;
+    scrollbar-width: thin;
+    scrollbar-color: var(--reading-toc-scroll-thumb) transparent;
     font-size: 1.45rem;
     line-height: 1.55;
+}
+
+.reading-page .reading-toc-list:is(:hover, :focus-within) {
+    --reading-toc-scroll-thumb: color-mix(in srgb, var(--body-text-color) 60%, transparent);
+}
+
+@supports not (scrollbar-color: auto) {
+    .reading-page .reading-toc-list::-webkit-scrollbar { width: 6px; height: 6px; }
+    .reading-page .reading-toc-list::-webkit-scrollbar-track { background: transparent; }
+    .reading-page .reading-toc-list::-webkit-scrollbar-thumb {
+        background: var(--reading-toc-scroll-thumb);
+        border-radius: 999px;
+    }
 }
 
 .reading-page .reading-toc-list :is(ul, ol, li) {
