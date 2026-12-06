@@ -1,0 +1,168 @@
+/* Match the travel reader's paper colors and photo-and-notes layout, not its map. */
+:root { --article-photo-backdrop: oklch(97% 0.01 85); }
+:root[data-scheme="dark"] { --article-photo-backdrop: oklch(21% 0.012 75); }
+
+html:has(.pswp.article-photo-viewer.pswp--open) {
+    /* Some browsers clip fixed content at the scrollbar gutters. Paint the root
+       canvas the same color rather than changing gutter widths on open/close. */
+    background-color: var(--article-photo-backdrop);
+    scrollbar-color: transparent transparent;
+}
+
+.pswp.article-photo-viewer {
+    --pswp-bg: var(--article-photo-backdrop);
+    --pswp-icon-color: oklch(27% 0.012 75);
+    --pswp-icon-color-secondary: transparent;
+    --article-photo-paper: oklch(99% 0.008 85);
+    --article-photo-edge: oklch(86% 0.015 85);
+    --article-photo-gutter: clamp(24px, 4.4vw, 72px);
+    --article-photo-notes: clamp(220px, 23vw, 300px);
+    /* A fixed element's default 100% width can exclude the paired scrollbar gutters. */
+    left: calc(50% - 50vw);
+    width: 100vw;
+    color: var(--pswp-icon-color);
+    color-scheme: light;
+}
+
+html[data-scheme="dark"] .pswp.article-photo-viewer {
+    --pswp-icon-color: oklch(89% 0.018 85);
+    --article-photo-paper: oklch(29% 0.012 75);
+    --article-photo-edge: oklch(35% 0.014 75);
+    color-scheme: dark;
+}
+
+.article-photo-viewer.article-photo-stage-active .pswp__item {
+    /* Zoom and drag the photo inside its stage, without covering the toolbar or notes. */
+    clip-path: var(--article-photo-clip, none);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .article-photo-viewer.article-photo-stage-active .pswp__container {
+        animation: article-photo-appear 140ms ease-out;
+    }
+}
+
+@keyframes article-photo-appear {
+    from { opacity: .55; }
+    to { opacity: 1; }
+}
+
+.article-photo-viewer .pswp__img:not(.pswp__img--placeholder) {
+    border-radius: 2px;
+    box-shadow: 0 0 0 4px var(--article-photo-paper),
+        0 0 0 5px var(--article-photo-edge), 0 6px 22px rgb(0 0 0 / .13);
+}
+
+.article-photo-viewer .pswp__top-bar {
+    box-sizing: border-box;
+    align-items: center;
+    gap: 4px;
+    padding-inline: max(12px, env(safe-area-inset-left)) max(12px, env(safe-area-inset-right));
+}
+
+.article-photo-viewer .pswp__article-photo-pagination {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    margin-inline-end: auto;
+}
+
+.article-photo-count {
+    min-inline-size: 4ch;
+    font-size: 13px;
+    font-variant-numeric: tabular-nums;
+    text-align: center;
+}
+
+.article-photo-viewer .article-photo-page-button,
+.article-photo-viewer .pswp__button {
+    position: relative;
+    display: inline-grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    margin: 0;
+    padding: 0;
+    color: inherit;
+    background: none;
+    border: 0;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.article-photo-viewer .article-photo-page-button[hidden] { display: none; }
+
+.article-photo-page-button::before {
+    content: "";
+    inline-size: 7px;
+    block-size: 7px;
+    border-block-start: 1.5px solid currentColor;
+    border-inline-end: 1.5px solid currentColor;
+    transform: rotate(45deg);
+}
+.article-photo-page-button.is-prev::before { transform: rotate(-135deg); }
+
+.article-photo-viewer .pswp__button--close .pswp__icn {
+    inset: 9px auto auto 9px;
+    width: 22px;
+    height: 22px;
+}
+
+.article-photo-viewer :is(.pswp__button, .article-photo-page-button):focus-visible {
+    outline: 2px solid var(--pswp-icon-color);
+    outline-offset: -4px;
+}
+
+.article-photo-viewer :is(.pswp__button--article-zoom-out, .pswp__button--article-zoom-in) {
+    font: 400 22px/1 system-ui, sans-serif;
+    text-align: center;
+}
+
+.article-photo-viewer :is(.pswp__button, .article-photo-page-button):disabled {
+    opacity: .3;
+    cursor: default;
+}
+
+.article-photo-viewer .pswp__article-photo-notes {
+    position: absolute;
+    z-index: 3;
+    inset: 50% var(--article-photo-gutter) auto auto;
+    box-sizing: border-box;
+    width: var(--article-photo-notes);
+    max-height: min(60dvh, calc(100dvh - 120px));
+    padding: 8px;
+    overflow: auto;
+    overscroll-behavior: contain;
+    transform: translateY(-50%);
+    opacity: 0;
+    transition: opacity 180ms ease;
+}
+
+.article-photo-viewer.pswp--ui-visible .pswp__article-photo-notes { opacity: 1; }
+
+.article-photo-viewer .pswp__article-photo-notes h2 {
+    margin: 0;
+    font: 400 23px/1.6 Georgia, "Songti SC", "Noto Serif CJK SC", serif;
+    overflow-wrap: anywhere;
+}
+
+.article-photo-viewer.article-photo-compact .pswp__article-photo-notes {
+    inset: var(--article-photo-caption-top, 80%) 20px auto;
+    width: auto;
+    max-height: var(--article-photo-caption-height, 74px);
+    padding: 4px 8px;
+    transform: none;
+    text-align: center;
+}
+
+.article-photo-viewer.article-photo-compact .pswp__article-photo-notes h2 {
+    font-size: 18px;
+}
+
+.article-photo-viewer.article-photo-compact.article-photo-zoomed .pswp__article-photo-notes {
+    top: var(--article-photo-caption-dock-top);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .article-photo-viewer .pswp__article-photo-notes { transition: none; }
+}

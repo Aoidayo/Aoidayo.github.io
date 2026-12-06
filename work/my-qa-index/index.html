@@ -36,7 +36,7 @@
       </script><link rel="stylesheet" href="/css/hugo-encrypt.css">
 <script defer src="/js/hugo-encrypt.js"></script>
 
-<link rel="stylesheet" href="/css/article-cards.1bc71f0340f70c2a83456f9e10bbe2a0dc330c44e7cd76453871b8311a1531d0.css">
+<link rel="stylesheet" href="/css/article-cards.b080cabaf953a42572d57b393859fd71f47e44f0f445ed7e7c029fcee0564db3.css">
 
 <link rel="stylesheet" href="/css/section-description.3e856706ed4cf491b0c198b4d0bfef11967e8909f47b8a133477548fb5cfb477.css">
 
@@ -69,7 +69,7 @@
         } catch (_) {}
     </script>
     
-    <link rel="stylesheet" href="/css/zen-mode.45a7898216630e41f89949426ab3e239d1e5bc56e70f1796736c84aee300edb9.css">
+    <link rel="stylesheet" href="/css/zen-mode.19e8328a6204d7e2b1cee408dc1c1328fbcd500e50295bf8c94a61edc00afe55.css">
     
     <link rel="stylesheet" href="/css/code-fold.8b5eeaabe7f3c3906234f20ce50d94da49ccc909231bcd564d4313a18414ceff.css">
     
@@ -104,6 +104,26 @@
     })();
 </script>
 <div class="container main-container flex on-phone--column extended">
+    
+        
+        <aside class="sidebar right-sidebar sticky" data-dynamic-reading-toc hidden>
+            <div class="reading-toc-header">
+                <h2 id="reading-toc-title" class="reading-toc-title">目录</h2>
+                <div class="reading-toc-actions">
+                    
+                    <div class="reading-back-top-slot"></div>
+                    <button class="reading-control reading-toc-toggle" type="button" data-toc-toggle
+                        aria-expanded="true" aria-controls="TableOfContents" aria-label="隐藏目录" title="隐藏目录">
+                        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+                            <path d="M4 6h16M4 12h12M4 18h8" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+            <nav class="toc-nav reading-toc-list" id="TableOfContents" aria-labelledby="reading-toc-title">
+                
+            </nav>
+        </aside>
     
 
             <main class="main full-width">
@@ -165,6 +185,12 @@
 
                 
                     
+                    <button id="toc-mode-toggle" class="reading-control toc-mode-toggle" type="button" data-toc-toggle aria-expanded="true" aria-label="隐藏目录" title="隐藏目录" aria-controls="TableOfContents article-inline-toc" hidden>
+                        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+                            <path d="M3 4h3m3 0h12M3 12h3m3 0h12M3 20h3m3 0h12" />
+                        </svg>
+                    </button>
+                    
                     
                 
                 
@@ -181,11 +207,25 @@
 </header>
 
     
+    <aside class="article-toc" id="article-inline-toc" hidden>
+        <details>
+            <summary>
+                <div class="article-toc-title">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon-tabler icons-tabler-outline icon-tabler-chevron-right"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M9 6l6 6l-6 6" /></svg>
+                    <span>目录</span>
+                </div>
+            </summary>
+            <nav class="toc-nav reading-toc-list" aria-label="目录">
+                
+            </nav>
+        </details>
+    </aside>
+    
 
     <section class="article-content">
     
     
-        <div class="hugo-encrypt-box" data-hugo-encrypt><script type="application/json">{"v":1,"iterations":150000,"salt":"Zjr1NDtdho4zl5ibvYbYSQ==","iv":"x0B/hgvn4sLmI7bC","ciphertext":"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","id":"R-iCFRXQXQcoJxcNj6Z--O","kind":"article","prompt":"请输入密码"}</script></div>
+        <div class="hugo-encrypt-box" data-hugo-encrypt><script type="application/json">{"v":1,"iterations":150000,"salt":"lcMF5BggQ0pyFHFH2EJelQ==","iv":"ezVDaWBZW8QDbCGH","ciphertext":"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","id":"R-iCFRXQXQcoJxcNj6Z--O","kind":"article","prompt":"请输入密码"}</script></div>
 </section>
 
 
@@ -269,33 +309,222 @@
 </footer>
 
 
-    
+    <script type="module">
+    import { prepareArticleImages, articlePhotoPadding, compactPhotoLayout, articlePhotoFrame, articlePhotoCaption, articlePhotoMaxZoom } from '\/ts\/article-image-viewer.55b6e9f35723cd1c40ca2ab17e34e687c005908045f71557f21ea4290b7cdc40.js';
 
-
-
-<script type="module">
-    import gallery from '\/ts\/gallery.js';
-
-    const articleContent = document.querySelector('.article-content');
-    const shouldLoad = articleContent && (articleContent.querySelectorAll('figure').length > 0 || articleContent.querySelectorAll('img.gallery-image').length > 0);
-    
-    if (shouldLoad) {
-        gallery(articleContent);
-
-        const PhotoSwipeLightbox = (await import("https:\/\/cdn.jsdelivr.net\/npm\/photoswipe@5.4.4\/dist\/photoswipe-lightbox.esm.min.js")).default;
-        const styleHref = "https:\/\/cdn.jsdelivr.net\/npm\/photoswipe@5.4.4\/dist\/photoswipe.css";
-
-        const styleTag = document.createElement('link');
-        styleTag.rel = 'stylesheet';
-        styleTag.href = styleHref;
-        document.head.appendChild(styleTag);
-
-        const lightbox = new PhotoSwipeLightbox({
-            gallerySelector: '.article-content',
-            childSelector: 'figure a.image-link',
-            pswpModule: () => import("https:\/\/cdn.jsdelivr.net\/npm\/photoswipe@5.4.4\/dist\/photoswipe.esm.min.js")
+    const article = document.querySelector('.article-content');
+    const styles = new Map();
+    function loadStyle(href) {
+        if (styles.has(href)) return styles.get(href);
+        const ready = new Promise((resolve, reject) => {
+            const link = document.createElement('link');
+            link.rel = 'stylesheet';
+            link.href = href;
+            link.onload = resolve;
+            link.onerror = () => { styles.delete(href); link.remove(); reject(); };
+            document.head.append(link);
         });
-        lightbox.init();
+        styles.set(href, ready);
+        return ready;
+    }
+
+    let loading, core;
+    function loadCore() {
+        if (!core) {
+            core = import("https:\/\/cdn.jsdelivr.net\/npm\/photoswipe@5.4.4\/dist\/photoswipe.esm.min.js").catch(error => {
+                core = undefined;
+                throw error;
+            });
+        }
+        return core;
+    }
+    const warmCore = () => { void loadCore().catch(() => {}); };
+    function prepare(container) {
+        if (!prepareArticleImages(container) || loading) return;
+        loading = Promise.all([
+            import("https:\/\/cdn.jsdelivr.net\/npm\/photoswipe@5.4.4\/dist\/photoswipe-lightbox.esm.min.js"),
+            loadStyle("https:\/\/cdn.jsdelivr.net\/npm\/photoswipe@5.4.4\/dist\/photoswipe.css"),
+            loadStyle('\/css\/article-photo-viewer.488660a875db276f0cd0ea863a042ba9e4f853be47160050da44f7d2b2515c8e.css')
+        ]).then(([{ default: PhotoSwipeLightbox }]) => {
+            const lightbox = new PhotoSwipeLightbox({
+                gallery: article,
+                children: 'a.image-link[data-pswp-width][data-pswp-height]',
+                mainClass: 'article-photo-viewer',
+                bgOpacity: 1,
+                paddingFn: articlePhotoPadding,
+                
+                getViewportSizeFn: (_options, viewer) => ({
+                    x: viewer.element?.clientWidth || window.innerWidth,
+                    y: viewer.element?.clientHeight || window.innerHeight
+                }),
+                
+                
+                showHideAnimationType: 'none',
+                wheelToZoom: true,
+                maxZoomLevel: ({ fit }) => articlePhotoMaxZoom(fit, { x: window.innerWidth, y: window.innerHeight }),
+                pinchToClose: false,
+                zoom: false,
+                arrowPrev: false,
+                arrowNext: false,
+                counter: false,
+                loop: false,
+                returnFocus: false,
+                closeTitle: '关闭图片预览',
+                pswpModule: loadCore
+            });
+            let returnTarget;
+            lightbox.on('beforeOpen', () => {
+                const viewer = lightbox.pswp;
+                const { element } = viewer.getItemData(viewer.options.index ?? 0);
+                returnTarget = element instanceof HTMLElement ? element : document.activeElement;
+            });
+            lightbox.on('destroy', () => {
+                const target = returnTarget;
+                returnTarget = undefined;
+                queueMicrotask(() => {
+                    if (target instanceof HTMLElement && target.isConnected) target.focus({ preventScroll: true });
+                });
+            });
+            const syncZoomState = () => {
+                const viewer = lightbox.pswp;
+                const slide = viewer.currSlide;
+                viewer.element.classList.toggle('article-photo-zoomed',
+                    Boolean(slide && slide.currZoomLevel > slide.zoomLevels.initial * 1.01));
+            };
+            const syncStage = () => {
+                const viewer = lightbox.pswp;
+                const { viewportSize: viewport, currSlide } = viewer;
+                const { top, right, bottom, left } = articlePhotoFrame(viewport, currSlide?.data);
+                const css = viewer.element.style;
+                css.setProperty('--article-photo-clip', `inset(${top}px ${right}px ${bottom}px ${left}px)`);
+                const compact = viewport.x <= 1000;
+                viewer.element.classList.toggle('article-photo-compact', compact);
+                if (compact) {
+                    const { captionTop, captionDockTop, captionHeight } = compactPhotoLayout(viewport, currSlide?.data);
+                    css.setProperty('--article-photo-caption-top', captionTop + 'px');
+                    css.setProperty('--article-photo-caption-dock-top', captionDockTop + 'px');
+                    css.setProperty('--article-photo-caption-height', captionHeight + 'px');
+                }
+                syncZoomState();
+            };
+            lightbox.on('viewportSize', syncStage);
+            lightbox.on('change', syncStage);
+            lightbox.on('zoomPanUpdate', ({ slide }) => {
+                if (slide === lightbox.pswp.currSlide) syncZoomState();
+            });
+            lightbox.on('openingAnimationEnd', () => {
+                lightbox.pswp.element.classList.add('article-photo-stage-active');
+            });
+            lightbox.on('closingAnimationStart', () => {
+                lightbox.pswp.element.classList.remove('article-photo-stage-active');
+            });
+            lightbox.on('wheel', event => {
+                const viewer = lightbox.pswp;
+                const rect = viewer.element.getBoundingClientRect();
+                const viewport = viewer.viewportSize;
+                const frame = articlePhotoFrame(viewport, viewer.currSlide?.data);
+                const x = event.originalEvent.clientX - rect.left;
+                const y = event.originalEvent.clientY - rect.top;
+                if (x < frame.left || x > viewport.x - frame.right || y < frame.top || y > viewport.y - frame.bottom) {
+                    event.preventDefault();
+                }
+            });
+            lightbox.on('uiRegister', () => {
+                lightbox.pswp.ui.registerElement({
+                    name: 'article-photo-pagination',
+                    order: 1,
+                    appendTo: 'bar',
+                    onInit(element, viewer) {
+                        element.setAttribute('role', 'group');
+                        element.setAttribute('aria-label', '翻阅图片');
+                        const button = (label, direction, navigate) => {
+                            const el = document.createElement('button');
+                            el.type = 'button';
+                            el.className = 'article-photo-page-button ' + direction;
+                            el.setAttribute('aria-label', label);
+                            el.title = label;
+                            el.addEventListener('click', navigate);
+                            return el;
+                        };
+                        const prev = button('上一张', 'is-prev', () => viewer.prev());
+                        const next = button('下一张', 'is-next', () => viewer.next());
+                        const count = document.createElement('span');
+                        count.className = 'article-photo-count';
+                        element.append(prev, count, next);
+                        const sync = () => {
+                            const total = viewer.getNumItems();
+                            count.textContent = `${viewer.currIndex + 1} / ${total}`;
+                            prev.disabled = viewer.currIndex <= 0;
+                            next.disabled = viewer.currIndex >= total - 1;
+                            prev.hidden = next.hidden = total < 2;
+                        };
+                        viewer.on('change', sync);
+                        sync();
+                    }
+                });
+                for (const [name, label, symbol, factor, order] of [
+                    ['article-zoom-out', '缩小图片', '−', 1 / 1.25, 8],
+                    ['article-zoom-in', '放大图片', '+', 1.25, 9]
+                ]) {
+                    lightbox.pswp.ui.registerElement({
+                        name, order, ariaLabel: label, title: label, isButton: true, html: symbol,
+                        onInit(button, viewer) {
+                            const sync = () => {
+                                const slide = viewer.currSlide;
+                                const limit = factor > 1 ? slide?.zoomLevels.max : slide?.zoomLevels.min;
+                                button.disabled = !slide?.isZoomable() || Math.abs(slide.currZoomLevel - limit) < 0.001;
+                            };
+                            viewer.on('change', sync);
+                            viewer.on('zoomPanUpdate', ({ slide }) => {
+                                if (slide === viewer.currSlide) sync();
+                            });
+                            sync();
+                        },
+                        onClick(_event, _button, viewer) {
+                            const slide = viewer.currSlide;
+                            if (!slide) return;
+                            const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+                            slide.zoomTo(slide.currZoomLevel * factor, undefined, reducedMotion ? 0 : 145);
+                        }
+                    });
+                }
+                lightbox.pswp.ui.registerElement({
+                    name: 'article-photo-notes',
+                    order: 9,
+                    appendTo: 'root',
+                    onInit(element, viewer) {
+                        const label = document.createElement('h2');
+                        label.setAttribute('aria-live', 'polite');
+                        element.append(label);
+                        const sync = () => {
+                            const caption = articlePhotoCaption(viewer.currSlide?.data.element);
+                            label.textContent = caption;
+                            element.hidden = !caption;
+                        };
+                        viewer.on('change', sync);
+                        sync();
+                    }
+                });
+            });
+            lightbox.init();
+            
+            const warmOnIntent = event => {
+                if (!(event.target instanceof Element) || !event.target.closest('a.image-link')) return;
+                article.removeEventListener('pointerover', warmOnIntent);
+                article.removeEventListener('focusin', warmOnIntent);
+                warmCore();
+            };
+            article.addEventListener('pointerover', warmOnIntent);
+            article.addEventListener('focusin', warmOnIntent);
+            if ('requestIdleCallback' in window) requestIdleCallback(warmCore, { timeout: 1800 });
+        }).catch(() => { loading = undefined; }); 
+    }
+
+    if (article) {
+        prepare(article);
+        article.addEventListener('hugo-encrypt:unlocked', event => {
+            if (event.target instanceof HTMLElement) prepare(event.target);
+        });
     }
 </script>
 
@@ -304,7 +533,7 @@
             </main>
         </div>
         
-<script type="text/javascript" src="/ts/main.6319ef023e1b8ffbc74d7dff185c10d6b6d951163e45a5ba9e67b1bd94864691.js" defer></script><script type="text/javascript" src="/ts/custom.05d657e794b9eac5834ba4d28fc9e9a172a883525ccd88809bdaaece6ba66a29.js" defer></script>
+<script type="text/javascript" src="/ts/main.8915d9178cf2b9e990d45c008ae2f4ecfa2e31b38c825922bf1cdae85a286c9a.js" defer></script><script type="text/javascript" src="/ts/custom.58dcc0521ae3cec22f7a0a0f843b709ad92e24de4fd977b61a3baeb8e90494d7.js" defer></script>
 <dialog class="search-overlay" data-search-overlay
                 data-index="/search/index.json" data-search-page="/search/"
                 aria-labelledby="search-overlay-title">

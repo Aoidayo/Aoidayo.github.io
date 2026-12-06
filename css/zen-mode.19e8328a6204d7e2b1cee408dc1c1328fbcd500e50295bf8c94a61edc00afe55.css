@@ -291,3 +291,7 @@ html[data-scheme="dark"] .reading-theme-sun { display: block; }
 }
 
 html.toc-hidden .reading-page :is(.article-toc, .right-sidebar .reading-toc-list) { display: none; }
+
+/* Pending encrypted directories stay out of the layout at every breakpoint. */
+body.reading-page .main-container > .right-sidebar[data-dynamic-reading-toc][hidden],
+.reading-page :is(#article-inline-toc, #toc-mode-toggle)[hidden] { display: none; }

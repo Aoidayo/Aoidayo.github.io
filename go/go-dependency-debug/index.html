@@ -37,7 +37,7 @@
       </script><link rel="stylesheet" href="/css/hugo-encrypt.css">
 <script defer src="/js/hugo-encrypt.js"></script>
 
-<link rel="stylesheet" href="/css/article-cards.1bc71f0340f70c2a83456f9e10bbe2a0dc330c44e7cd76453871b8311a1531d0.css">
+<link rel="stylesheet" href="/css/article-cards.b080cabaf953a42572d57b393859fd71f47e44f0f445ed7e7c029fcee0564db3.css">
 
 <link rel="stylesheet" href="/css/section-description.3e856706ed4cf491b0c198b4d0bfef11967e8909f47b8a133477548fb5cfb477.css">
 
@@ -70,7 +70,7 @@
         } catch (_) {}
     </script>
     
-    <link rel="stylesheet" href="/css/zen-mode.45a7898216630e41f89949426ab3e239d1e5bc56e70f1796736c84aee300edb9.css">
+    <link rel="stylesheet" href="/css/zen-mode.19e8328a6204d7e2b1cee408dc1c1328fbcd500e50295bf8c94a61edc00afe55.css">
     
     <link rel="stylesheet" href="/css/code-fold.8b5eeaabe7f3c3906234f20ce50d94da49ccc909231bcd564d4313a18414ceff.css">
     
@@ -106,6 +106,7 @@
 </script>
 <div class="container main-container flex on-phone--column extended">
     
+        
         <aside class="sidebar right-sidebar sticky">
             <div class="reading-toc-header">
                 <h2 id="reading-toc-title" class="reading-toc-title">目录</h2>
@@ -400,33 +401,222 @@
 </footer>
 
 
-    
+    <script type="module">
+    import { prepareArticleImages, articlePhotoPadding, compactPhotoLayout, articlePhotoFrame, articlePhotoCaption, articlePhotoMaxZoom } from '\/ts\/article-image-viewer.55b6e9f35723cd1c40ca2ab17e34e687c005908045f71557f21ea4290b7cdc40.js';
 
-
-
-<script type="module">
-    import gallery from '\/ts\/gallery.js';
-
-    const articleContent = document.querySelector('.article-content');
-    const shouldLoad = articleContent && (articleContent.querySelectorAll('figure').length > 0 || articleContent.querySelectorAll('img.gallery-image').length > 0);
-    
-    if (shouldLoad) {
-        gallery(articleContent);
-
-        const PhotoSwipeLightbox = (await import("https:\/\/cdn.jsdelivr.net\/npm\/photoswipe@5.4.4\/dist\/photoswipe-lightbox.esm.min.js")).default;
-        const styleHref = "https:\/\/cdn.jsdelivr.net\/npm\/photoswipe@5.4.4\/dist\/photoswipe.css";
-
-        const styleTag = document.createElement('link');
-        styleTag.rel = 'stylesheet';
-        styleTag.href = styleHref;
-        document.head.appendChild(styleTag);
-
-        const lightbox = new PhotoSwipeLightbox({
-            gallerySelector: '.article-content',
-            childSelector: 'figure a.image-link',
-            pswpModule: () => import("https:\/\/cdn.jsdelivr.net\/npm\/photoswipe@5.4.4\/dist\/photoswipe.esm.min.js")
+    const article = document.querySelector('.article-content');
+    const styles = new Map();
+    function loadStyle(href) {
+        if (styles.has(href)) return styles.get(href);
+        const ready = new Promise((resolve, reject) => {
+            const link = document.createElement('link');
+            link.rel = 'stylesheet';
+            link.href = href;
+            link.onload = resolve;
+            link.onerror = () => { styles.delete(href); link.remove(); reject(); };
+            document.head.append(link);
         });
-        lightbox.init();
+        styles.set(href, ready);
+        return ready;
+    }
+
+    let loading, core;
+    function loadCore() {
+        if (!core) {
+            core = import("https:\/\/cdn.jsdelivr.net\/npm\/photoswipe@5.4.4\/dist\/photoswipe.esm.min.js").catch(error => {
+                core = undefined;
+                throw error;
+            });
+        }
+        return core;
+    }
+    const warmCore = () => { void loadCore().catch(() => {}); };
+    function prepare(container) {
+        if (!prepareArticleImages(container) || loading) return;
+        loading = Promise.all([
+            import("https:\/\/cdn.jsdelivr.net\/npm\/photoswipe@5.4.4\/dist\/photoswipe-lightbox.esm.min.js"),
+            loadStyle("https:\/\/cdn.jsdelivr.net\/npm\/photoswipe@5.4.4\/dist\/photoswipe.css"),
+            loadStyle('\/css\/article-photo-viewer.488660a875db276f0cd0ea863a042ba9e4f853be47160050da44f7d2b2515c8e.css')
+        ]).then(([{ default: PhotoSwipeLightbox }]) => {
+            const lightbox = new PhotoSwipeLightbox({
+                gallery: article,
+                children: 'a.image-link[data-pswp-width][data-pswp-height]',
+                mainClass: 'article-photo-viewer',
+                bgOpacity: 1,
+                paddingFn: articlePhotoPadding,
+                
+                getViewportSizeFn: (_options, viewer) => ({
+                    x: viewer.element?.clientWidth || window.innerWidth,
+                    y: viewer.element?.clientHeight || window.innerHeight
+                }),
+                
+                
+                showHideAnimationType: 'none',
+                wheelToZoom: true,
+                maxZoomLevel: ({ fit }) => articlePhotoMaxZoom(fit, { x: window.innerWidth, y: window.innerHeight }),
+                pinchToClose: false,
+                zoom: false,
+                arrowPrev: false,
+                arrowNext: false,
+                counter: false,
+                loop: false,
+                returnFocus: false,
+                closeTitle: '关闭图片预览',
+                pswpModule: loadCore
+            });
+            let returnTarget;
+            lightbox.on('beforeOpen', () => {
+                const viewer = lightbox.pswp;
+                const { element } = viewer.getItemData(viewer.options.index ?? 0);
+                returnTarget = element instanceof HTMLElement ? element : document.activeElement;
+            });
+            lightbox.on('destroy', () => {
+                const target = returnTarget;
+                returnTarget = undefined;
+                queueMicrotask(() => {
+                    if (target instanceof HTMLElement && target.isConnected) target.focus({ preventScroll: true });
+                });
+            });
+            const syncZoomState = () => {
+                const viewer = lightbox.pswp;
+                const slide = viewer.currSlide;
+                viewer.element.classList.toggle('article-photo-zoomed',
+                    Boolean(slide && slide.currZoomLevel > slide.zoomLevels.initial * 1.01));
+            };
+            const syncStage = () => {
+                const viewer = lightbox.pswp;
+                const { viewportSize: viewport, currSlide } = viewer;
+                const { top, right, bottom, left } = articlePhotoFrame(viewport, currSlide?.data);
+                const css = viewer.element.style;
+                css.setProperty('--article-photo-clip', `inset(${top}px ${right}px ${bottom}px ${left}px)`);
+                const compact = viewport.x <= 1000;
+                viewer.element.classList.toggle('article-photo-compact', compact);
+                if (compact) {
+                    const { captionTop, captionDockTop, captionHeight } = compactPhotoLayout(viewport, currSlide?.data);
+                    css.setProperty('--article-photo-caption-top', captionTop + 'px');
+                    css.setProperty('--article-photo-caption-dock-top', captionDockTop + 'px');
+                    css.setProperty('--article-photo-caption-height', captionHeight + 'px');
+                }
+                syncZoomState();
+            };
+            lightbox.on('viewportSize', syncStage);
+            lightbox.on('change', syncStage);
+            lightbox.on('zoomPanUpdate', ({ slide }) => {
+                if (slide === lightbox.pswp.currSlide) syncZoomState();
+            });
+            lightbox.on('openingAnimationEnd', () => {
+                lightbox.pswp.element.classList.add('article-photo-stage-active');
+            });
+            lightbox.on('closingAnimationStart', () => {
+                lightbox.pswp.element.classList.remove('article-photo-stage-active');
+            });
+            lightbox.on('wheel', event => {
+                const viewer = lightbox.pswp;
+                const rect = viewer.element.getBoundingClientRect();
+                const viewport = viewer.viewportSize;
+                const frame = articlePhotoFrame(viewport, viewer.currSlide?.data);
+                const x = event.originalEvent.clientX - rect.left;
+                const y = event.originalEvent.clientY - rect.top;
+                if (x < frame.left || x > viewport.x - frame.right || y < frame.top || y > viewport.y - frame.bottom) {
+                    event.preventDefault();
+                }
+            });
+            lightbox.on('uiRegister', () => {
+                lightbox.pswp.ui.registerElement({
+                    name: 'article-photo-pagination',
+                    order: 1,
+                    appendTo: 'bar',
+                    onInit(element, viewer) {
+                        element.setAttribute('role', 'group');
+                        element.setAttribute('aria-label', '翻阅图片');
+                        const button = (label, direction, navigate) => {
+                            const el = document.createElement('button');
+                            el.type = 'button';
+                            el.className = 'article-photo-page-button ' + direction;
+                            el.setAttribute('aria-label', label);
+                            el.title = label;
+                            el.addEventListener('click', navigate);
+                            return el;
+                        };
+                        const prev = button('上一张', 'is-prev', () => viewer.prev());
+                        const next = button('下一张', 'is-next', () => viewer.next());
+                        const count = document.createElement('span');
+                        count.className = 'article-photo-count';
+                        element.append(prev, count, next);
+                        const sync = () => {
+                            const total = viewer.getNumItems();
+                            count.textContent = `${viewer.currIndex + 1} / ${total}`;
+                            prev.disabled = viewer.currIndex <= 0;
+                            next.disabled = viewer.currIndex >= total - 1;
+                            prev.hidden = next.hidden = total < 2;
+                        };
+                        viewer.on('change', sync);
+                        sync();
+                    }
+                });
+                for (const [name, label, symbol, factor, order] of [
+                    ['article-zoom-out', '缩小图片', '−', 1 / 1.25, 8],
+                    ['article-zoom-in', '放大图片', '+', 1.25, 9]
+                ]) {
+                    lightbox.pswp.ui.registerElement({
+                        name, order, ariaLabel: label, title: label, isButton: true, html: symbol,
+                        onInit(button, viewer) {
+                            const sync = () => {
+                                const slide = viewer.currSlide;
+                                const limit = factor > 1 ? slide?.zoomLevels.max : slide?.zoomLevels.min;
+                                button.disabled = !slide?.isZoomable() || Math.abs(slide.currZoomLevel - limit) < 0.001;
+                            };
+                            viewer.on('change', sync);
+                            viewer.on('zoomPanUpdate', ({ slide }) => {
+                                if (slide === viewer.currSlide) sync();
+                            });
+                            sync();
+                        },
+                        onClick(_event, _button, viewer) {
+                            const slide = viewer.currSlide;
+                            if (!slide) return;
+                            const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+                            slide.zoomTo(slide.currZoomLevel * factor, undefined, reducedMotion ? 0 : 145);
+                        }
+                    });
+                }
+                lightbox.pswp.ui.registerElement({
+                    name: 'article-photo-notes',
+                    order: 9,
+                    appendTo: 'root',
+                    onInit(element, viewer) {
+                        const label = document.createElement('h2');
+                        label.setAttribute('aria-live', 'polite');
+                        element.append(label);
+                        const sync = () => {
+                            const caption = articlePhotoCaption(viewer.currSlide?.data.element);
+                            label.textContent = caption;
+                            element.hidden = !caption;
+                        };
+                        viewer.on('change', sync);
+                        sync();
+                    }
+                });
+            });
+            lightbox.init();
+            
+            const warmOnIntent = event => {
+                if (!(event.target instanceof Element) || !event.target.closest('a.image-link')) return;
+                article.removeEventListener('pointerover', warmOnIntent);
+                article.removeEventListener('focusin', warmOnIntent);
+                warmCore();
+            };
+            article.addEventListener('pointerover', warmOnIntent);
+            article.addEventListener('focusin', warmOnIntent);
+            if ('requestIdleCallback' in window) requestIdleCallback(warmCore, { timeout: 1800 });
+        }).catch(() => { loading = undefined; }); 
+    }
+
+    if (article) {
+        prepare(article);
+        article.addEventListener('hugo-encrypt:unlocked', event => {
+            if (event.target instanceof HTMLElement) prepare(event.target);
+        });
     }
 </script>
 
@@ -435,7 +625,7 @@
             </main>
         </div>
         
-<script type="text/javascript" src="/ts/main.6319ef023e1b8ffbc74d7dff185c10d6b6d951163e45a5ba9e67b1bd94864691.js" defer></script><script type="text/javascript" src="/ts/custom.05d657e794b9eac5834ba4d28fc9e9a172a883525ccd88809bdaaece6ba66a29.js" defer></script>
+<script type="text/javascript" src="/ts/main.8915d9178cf2b9e990d45c008ae2f4ecfa2e31b38c825922bf1cdae85a286c9a.js" defer></script><script type="text/javascript" src="/ts/custom.58dcc0521ae3cec22f7a0a0f843b709ad92e24de4fd977b61a3baeb8e90494d7.js" defer></script>
 <dialog class="search-overlay" data-search-overlay
                 data-index="/search/index.json" data-search-page="/search/"
                 aria-labelledby="search-overlay-title">

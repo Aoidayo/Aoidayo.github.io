@@ -1,4 +1,4 @@
-/* Homepage covers only; article pages and compact lists keep Stack's layout. */
+/* Cover treatments for article cards; detail pages and compact lists keep Stack's layout. */
 .article-list .article-card--pinned {
     position: relative;
 }
