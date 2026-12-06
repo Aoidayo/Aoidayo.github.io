@@ -43,41 +43,41 @@
 <link rel="stylesheet" href="/css/pagination.8a8de11f89ac4ae42dfa7d98876d7cbaf202c7cc84a25ff98a5ffe3a308a64d2.css">
 <script>
     
-    try {
-        const saved = localStorage.getItem('aoi-blog:article-sidebar-width');
-        const width = Number(saved);
-        if (saved !== null && Number.isFinite(width) && width >= 64 && width <= 600) {
-            document.documentElement.style.setProperty('--article-left-sidebar-width', width + 'px');
-            document.documentElement.classList.add('article-sidebar-resizable');
-            if (width < 150) document.documentElement.classList.add('article-sidebar-compact');
-        }
-    } catch (_) {}
+    (() => {
+        let width = 64;
+        try {
+            const saved = localStorage.getItem('aoi-blog:article-sidebar-width');
+            const value = Number(saved);
+            if (saved !== null && Number.isFinite(value) && value >= 64 && value <= 600) width = value;
+        } catch (_) {}
+        document.documentElement.style.setProperty('--article-left-sidebar-width', width + 'px');
+        document.documentElement.classList.add('article-sidebar-resizable');
+        if (width < 150) document.documentElement.classList.add('article-sidebar-compact');
+    })();
 </script>
 
-<link rel="stylesheet" href="/css/sidebar-resize.a5db1151d0816e939a7af87ab7ea1963c96bfa8b9c64c6ad3939c27ea7f40160.css">
+<link rel="stylesheet" href="/css/sidebar-resize.7f21b260f76fd1cdd83434e9bf8041efce99d25b0cab2202cbd2af84763b523d.css">
+
+<link rel="stylesheet" href="/css/search-overlay.e3e1ced9537d099b8a7be593a1fdd76c012dcbb33096621d83077c80456d57f2.css">
 
 
     <script>
+        document.documentElement.classList.add('toc-awaiting-section');
         try {
             if (localStorage.getItem('aoi-blog:toc-visible:' + location.pathname) === 'false') {
                 document.documentElement.classList.add('toc-hidden');
             }
-            if (localStorage.getItem('aoi-blog:zen-mode:' + location.pathname) === 'true') {
-                document.documentElement.classList.add('zen-mode');
-                const tocWidth = Number(localStorage.getItem('aoi-blog:zen-toc-width'));
-                if (tocWidth >= 200 && tocWidth <= 600) {
-                    document.documentElement.style.setProperty('--zen-toc-width', tocWidth + 'px');
-                }
-            }
         } catch (_) {}
     </script>
     
-    <link rel="stylesheet" href="/css/zen-mode.a7a36d6e4bf39d8776ebf01151575e9f74daa0fffb7ebc3fdc5e63daf5250427.css">
+    <link rel="stylesheet" href="/css/zen-mode.7aac44e51cf37bc2aa83c1213395e7746c4058f926ff73121877f034556d7f2f.css">
     
     <link rel="stylesheet" href="/css/code-fold.8b5eeaabe7f3c3906234f20ce50d94da49ccc909231bcd564d4313a18414ceff.css">
     
     <link rel="stylesheet" href="/css/qa.b6bb0c48f09bffa00f66718833269f9626dc417bbb3ec3f782c21ea853bd9a8c.css">
 
+
+<link rel="stylesheet" href="/css/wide-layout.66e00cd919760c952bc139904b3a098ee4ab6e952caaf993f13cc2262fa78e7f.css">
 <link rel="preload" href="/search/index.json" as="fetch" crossorigin="anonymous">
     </head>
     <body class="template-search">
@@ -327,7 +327,7 @@
             </main>
         </div>
         
-<script type="text/javascript" src="/ts/main.f856840516f7c2ad1769a8f5937e3d08d6cb386e2cd2dd025ae696e0ff207958.js" defer></script><script type="text/javascript" src="/ts/custom.8db08a585fc38f398550e3da73cb5af33d287cffc90e134ee2fa0c5a96ee5148.js" defer></script>
+<script type="text/javascript" src="/ts/main.720078a11022b85e47a7ed64ad3431acb34cd112c5e3bd8e944c63f2051d39ad.js" defer></script><script type="text/javascript" src="/ts/custom.43b2f4b79bc974e5128f88320cf1d9003353daa17b3a79c82e36fe9666e29e35.js" defer></script>
 
 
     </body>

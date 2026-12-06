@@ -43,20 +43,26 @@
 <link rel="stylesheet" href="/css/pagination.8a8de11f89ac4ae42dfa7d98876d7cbaf202c7cc84a25ff98a5ffe3a308a64d2.css">
 <script>
     
-    try {
-        const saved = localStorage.getItem('aoi-blog:article-sidebar-width');
-        const width = Number(saved);
-        if (saved !== null && Number.isFinite(width) && width >= 64 && width <= 600) {
-            document.documentElement.style.setProperty('--article-left-sidebar-width', width + 'px');
-            document.documentElement.classList.add('article-sidebar-resizable');
-            if (width < 150) document.documentElement.classList.add('article-sidebar-compact');
-        }
-    } catch (_) {}
+    (() => {
+        let width = 64;
+        try {
+            const saved = localStorage.getItem('aoi-blog:article-sidebar-width');
+            const value = Number(saved);
+            if (saved !== null && Number.isFinite(value) && value >= 64 && value <= 600) width = value;
+        } catch (_) {}
+        document.documentElement.style.setProperty('--article-left-sidebar-width', width + 'px');
+        document.documentElement.classList.add('article-sidebar-resizable');
+        if (width < 150) document.documentElement.classList.add('article-sidebar-compact');
+    })();
 </script>
 
-<link rel="stylesheet" href="/css/sidebar-resize.a5db1151d0816e939a7af87ab7ea1963c96bfa8b9c64c6ad3939c27ea7f40160.css">
+<link rel="stylesheet" href="/css/sidebar-resize.7f21b260f76fd1cdd83434e9bf8041efce99d25b0cab2202cbd2af84763b523d.css">
+
+<link rel="stylesheet" href="/css/search-overlay.e3e1ced9537d099b8a7be593a1fdd76c012dcbb33096621d83077c80456d57f2.css">
 
 
+
+<link rel="stylesheet" href="/css/wide-layout.66e00cd919760c952bc139904b3a098ee4ab6e952caaf993f13cc2262fa78e7f.css">
 
     </head>
     <body class="">
@@ -424,7 +430,7 @@
     <a href="/blog/s2s-vpn/">
         <div class="article-details">
             <h2 class="article-title">公网ip收回后：利用TailScale&#43;自建中转Derp实现异地组网</h2>
-                <footer class="article-meta"><time datetime="2026-03-02T19:45:56&#43;08:00">Monday, March 2, 2026</time>
+                <footer class="article-meta"><time datetime="2026-03-02T19:45:56&#43;08:00">2026年3月2日</time>
                 </footer></div>
         <div class="article-image">
             <img alt="公网ip收回后：利用TailScale+自建中转Derp实现异地组网" height="60" loading="lazy" src="/blog/s2s-vpn/feature_hu_1bfce89e6c8e82f.png" srcset="/blog/s2s-vpn/feature_hu_1bfce89e6c8e82f.png 1x, /blog/s2s-vpn/feature_hu_f00e4f727ddc58a0.png 2x" width="60">
@@ -453,8 +459,37 @@
             </main>
         </div>
         
-<script type="text/javascript" src="/ts/main.f856840516f7c2ad1769a8f5937e3d08d6cb386e2cd2dd025ae696e0ff207958.js" defer></script><script type="text/javascript" src="/ts/custom.8db08a585fc38f398550e3da73cb5af33d287cffc90e134ee2fa0c5a96ee5148.js" defer></script>
+<script type="text/javascript" src="/ts/main.720078a11022b85e47a7ed64ad3431acb34cd112c5e3bd8e944c63f2051d39ad.js" defer></script><script type="text/javascript" src="/ts/custom.43b2f4b79bc974e5128f88320cf1d9003353daa17b3a79c82e36fe9666e29e35.js" defer></script>
+<dialog class="search-overlay" data-search-overlay
+                data-index="/search/index.json" data-search-page="/search/"
+                aria-labelledby="search-overlay-title">
+                <div class="search-overlay-header">
+                    <div class="search-overlay-field">
+                        <span class="search-overlay-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-search" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <circle cx="10" cy="10" r="7" />
+  <line x1="21" y1="21" x2="15" y2="15" />
+</svg>
 
+
+</span>
+                        <label id="search-overlay-title" class="search-overlay-label" for="search-overlay-input">站内搜索</label>
+                        <input id="search-overlay-input" type="search" data-search-input autofocus autocomplete="off"
+                            placeholder="搜索文章…" maxlength="120">
+                        <button type="button" class="search-overlay-clear" data-search-clear hidden>清除</button>
+                    </div>
+                    <button type="button" class="search-overlay-close" data-search-close aria-label="关闭搜索">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
+                            <path d="m6 6 12 12M18 6 6 18"/>
+                        </svg>
+                    </button>
+                </div>
+                <div class="search-overlay-body">
+                    <p class="search-overlay-status" data-search-status role="status"></p>
+                    <button type="button" class="search-overlay-retry" data-search-retry hidden>重新加载</button>
+                    <div class="article-list--compact search-overlay-results" data-search-results></div>
+                </div>
+            </dialog>
 
     </body>
 </html>

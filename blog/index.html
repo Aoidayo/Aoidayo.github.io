@@ -44,20 +44,26 @@
 <link rel="stylesheet" href="/css/pagination.8a8de11f89ac4ae42dfa7d98876d7cbaf202c7cc84a25ff98a5ffe3a308a64d2.css">
 <script>
     
-    try {
-        const saved = localStorage.getItem('aoi-blog:article-sidebar-width');
-        const width = Number(saved);
-        if (saved !== null && Number.isFinite(width) && width >= 64 && width <= 600) {
-            document.documentElement.style.setProperty('--article-left-sidebar-width', width + 'px');
-            document.documentElement.classList.add('article-sidebar-resizable');
-            if (width < 150) document.documentElement.classList.add('article-sidebar-compact');
-        }
-    } catch (_) {}
+    (() => {
+        let width = 64;
+        try {
+            const saved = localStorage.getItem('aoi-blog:article-sidebar-width');
+            const value = Number(saved);
+            if (saved !== null && Number.isFinite(value) && value >= 64 && value <= 600) width = value;
+        } catch (_) {}
+        document.documentElement.style.setProperty('--article-left-sidebar-width', width + 'px');
+        document.documentElement.classList.add('article-sidebar-resizable');
+        if (width < 150) document.documentElement.classList.add('article-sidebar-compact');
+    })();
 </script>
 
-<link rel="stylesheet" href="/css/sidebar-resize.a5db1151d0816e939a7af87ab7ea1963c96bfa8b9c64c6ad3939c27ea7f40160.css">
+<link rel="stylesheet" href="/css/sidebar-resize.7f21b260f76fd1cdd83434e9bf8041efce99d25b0cab2202cbd2af84763b523d.css">
+
+<link rel="stylesheet" href="/css/search-overlay.e3e1ced9537d099b8a7be593a1fdd76c012dcbb33096621d83077c80456d57f2.css">
 
 
+
+<link rel="stylesheet" href="/css/wide-layout.66e00cd919760c952bc139904b3a098ee4ab6e952caaf993f13cc2262fa78e7f.css">
 
     </head>
     <body class="">
@@ -430,7 +436,7 @@
     <a href="/mysql/simple-db-agent/">
         <div class="article-details">
             <h2 class="article-title">DB Agent的设计与实现</h2>
-                <footer class="article-meta"><time datetime="2026-10-21T23:59:59&#43;08:00">Wednesday, October 21, 2026</time>
+                <footer class="article-meta"><time datetime="2026-10-21T23:59:59&#43;08:00">2026年10月21日</time>
                 </footer></div>
     </a>
 </article>
@@ -439,7 +445,7 @@
     <a href="/blog/earbuds-lost/">
         <div class="article-details">
             <h2 class="article-title">QCY Corssky C50: 我最喜欢的耳机</h2>
-                <footer class="article-meta"><time datetime="2026-10-19T21:26:00&#43;08:00">Monday, October 19, 2026</time>
+                <footer class="article-meta"><time datetime="2026-10-19T21:26:00&#43;08:00">2026年10月19日</time>
                 </footer></div>
         <div class="article-image">
             <img alt="QCY Corssky C50: 我最喜欢的耳机" height="60" loading="lazy" src="/blog/earbuds-lost/feature_hu_5c6070c2c5184a21.png" srcset="/blog/earbuds-lost/feature_hu_5c6070c2c5184a21.png 1x, /blog/earbuds-lost/feature_hu_583466e6057bf6c1.png 2x" width="60">
@@ -453,7 +459,7 @@
     <a href="/blog/personal-report/">
         <div class="article-details">
             <h2 class="article-title">自述.md</h2>
-                <footer class="article-meta"><time datetime="2026-10-15T23:59:59&#43;08:00">Thursday, October 15, 2026</time>
+                <footer class="article-meta"><time datetime="2026-10-15T23:59:59&#43;08:00">2026年10月15日</time>
                 </footer></div>
     </a>
 </article>
@@ -462,7 +468,7 @@
     <a href="/work/my-qa-index/">
         <div class="article-details">
             <h2 class="article-title">我的QA索引</h2>
-                <footer class="article-meta"><time datetime="2026-10-06T12:00:00&#43;08:00">Tuesday, October 6, 2026</time>
+                <footer class="article-meta"><time datetime="2026-10-06T12:00:00&#43;08:00">2026年10月6日</time>
                 </footer></div>
     </a>
 </article>
@@ -471,7 +477,7 @@
     <a href="/java/spring/spring-l3cache-qa/">
         <div class="article-details">
             <h2 class="article-title">SpringBoot2.6&#43;单例bean字段注入的循环依赖问题</h2>
-                <footer class="article-meta"><time datetime="2026-10-03T00:00:00Z">Saturday, October 3, 2026</time>
+                <footer class="article-meta"><time datetime="2026-10-03T00:00:00Z">2026年10月3日</time>
                 </footer></div>
     </a>
 </article>
@@ -480,7 +486,7 @@
     <a href="/blog/multi-theme-hugo-content-guide/">
         <div class="article-details">
             <h2 class="article-title">hugo切换多主题构建</h2>
-                <footer class="article-meta"><time datetime="2026-10-02T00:00:00Z">Friday, October 2, 2026</time>
+                <footer class="article-meta"><time datetime="2026-10-02T00:00:00Z">2026年10月2日</time>
                 </footer></div>
         <div class="article-image">
             <img alt="hugo切换多主题构建" loading="lazy" src="/blog/conda-or-mamba/feature.webp">
@@ -494,7 +500,7 @@
     <a href="/blog/mysql-monitor/">
         <div class="article-details">
             <h2 class="article-title">使用Prometheus和Grafana监控mysql主从延迟和慢查询</h2>
-                <footer class="article-meta"><time datetime="2026-09-29T22:01:19&#43;08:00">Tuesday, September 29, 2026</time>
+                <footer class="article-meta"><time datetime="2026-09-29T22:01:19&#43;08:00">2026年9月29日</time>
                 </footer></div>
         <div class="article-image">
             <img alt="使用Prometheus和Grafana监控mysql主从延迟和慢查询" height="60" loading="lazy" src="/blog/mysql-monitor/feature_hu_58d70d0aa7d01aed.png" srcset="/blog/mysql-monitor/feature_hu_58d70d0aa7d01aed.png 1x, /blog/mysql-monitor/feature_hu_17e464f733a33d51.png 2x" width="60">
@@ -508,7 +514,7 @@
     <a href="/blog/mysql-s1mple-ha/">
         <div class="article-details">
             <h2 class="article-title">Mysql简单高可用搭建: 异步主从复制&#43;Orchestrator&#43;ProxySQL</h2>
-                <footer class="article-meta"><time datetime="2026-09-27T21:56:00&#43;08:00">Sunday, September 27, 2026</time>
+                <footer class="article-meta"><time datetime="2026-09-27T21:56:00&#43;08:00">2026年9月27日</time>
                 </footer></div>
         <div class="article-image">
             <img alt="Mysql简单高可用搭建: 异步主从复制+Orchestrator+ProxySQL" height="60" loading="lazy" src="/blog/mysql-s1mple-ha/feature_hu_c7b64f4201fd178a.jpg" srcset="/blog/mysql-s1mple-ha/feature_hu_c7b64f4201fd178a.jpg 1x, /blog/mysql-s1mple-ha/feature_hu_90af24fe3002c555.jpg 2x" width="60">
@@ -522,7 +528,7 @@
     <a href="/linux/nmbd/">
         <div class="article-details">
             <h2 class="article-title">飞牛nmbd进程内存泄露</h2>
-                <footer class="article-meta"><time datetime="2026-08-07T13:11:40&#43;08:00">Friday, August 7, 2026</time>
+                <footer class="article-meta"><time datetime="2026-08-07T13:11:40&#43;08:00">2026年8月7日</time>
                 </footer></div>
     </a>
 </article>
@@ -531,7 +537,7 @@
     <a href="/go/go-dependency-debug/">
         <div class="article-details">
             <h2 class="article-title">go mod依赖源码本地修改与调试</h2>
-                <footer class="article-meta"><time datetime="2026-08-04T16:21:45&#43;08:00">Tuesday, August 4, 2026</time>
+                <footer class="article-meta"><time datetime="2026-08-04T16:21:45&#43;08:00">2026年8月4日</time>
                 </footer></div>
         <div class="article-image">
             <img alt="go mod依赖源码本地修改与调试" height="60" loading="lazy" src="/go/go-dependency-debug/feature_rc_hu_352937a26754b467.png" srcset="/go/go-dependency-debug/feature_rc_hu_352937a26754b467.png 1x, /go/go-dependency-debug/feature_rc_hu_da7d039d46d48c08.png 2x" width="60">
@@ -620,8 +626,37 @@
             </main>
         </div>
         
-<script type="text/javascript" src="/ts/main.f856840516f7c2ad1769a8f5937e3d08d6cb386e2cd2dd025ae696e0ff207958.js" defer></script><script type="text/javascript" src="/ts/custom.8db08a585fc38f398550e3da73cb5af33d287cffc90e134ee2fa0c5a96ee5148.js" defer></script>
+<script type="text/javascript" src="/ts/main.720078a11022b85e47a7ed64ad3431acb34cd112c5e3bd8e944c63f2051d39ad.js" defer></script><script type="text/javascript" src="/ts/custom.43b2f4b79bc974e5128f88320cf1d9003353daa17b3a79c82e36fe9666e29e35.js" defer></script>
+<dialog class="search-overlay" data-search-overlay
+                data-index="/search/index.json" data-search-page="/search/"
+                aria-labelledby="search-overlay-title">
+                <div class="search-overlay-header">
+                    <div class="search-overlay-field">
+                        <span class="search-overlay-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-search" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <circle cx="10" cy="10" r="7" />
+  <line x1="21" y1="21" x2="15" y2="15" />
+</svg>
 
+
+</span>
+                        <label id="search-overlay-title" class="search-overlay-label" for="search-overlay-input">站内搜索</label>
+                        <input id="search-overlay-input" type="search" data-search-input autofocus autocomplete="off"
+                            placeholder="搜索文章…" maxlength="120">
+                        <button type="button" class="search-overlay-clear" data-search-clear hidden>清除</button>
+                    </div>
+                    <button type="button" class="search-overlay-close" data-search-close aria-label="关闭搜索">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
+                            <path d="m6 6 12 12M18 6 6 18"/>
+                        </svg>
+                    </button>
+                </div>
+                <div class="search-overlay-body">
+                    <p class="search-overlay-status" data-search-status role="status"></p>
+                    <button type="button" class="search-overlay-retry" data-search-retry hidden>重新加载</button>
+                    <div class="article-list--compact search-overlay-results" data-search-results></div>
+                </div>
+            </dialog>
 
     </body>
 </html>

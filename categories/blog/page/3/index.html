@@ -43,20 +43,26 @@
 <link rel="stylesheet" href="/css/pagination.8a8de11f89ac4ae42dfa7d98876d7cbaf202c7cc84a25ff98a5ffe3a308a64d2.css">
 <script>
     
-    try {
-        const saved = localStorage.getItem('aoi-blog:article-sidebar-width');
-        const width = Number(saved);
-        if (saved !== null && Number.isFinite(width) && width >= 64 && width <= 600) {
-            document.documentElement.style.setProperty('--article-left-sidebar-width', width + 'px');
-            document.documentElement.classList.add('article-sidebar-resizable');
-            if (width < 150) document.documentElement.classList.add('article-sidebar-compact');
-        }
-    } catch (_) {}
+    (() => {
+        let width = 64;
+        try {
+            const saved = localStorage.getItem('aoi-blog:article-sidebar-width');
+            const value = Number(saved);
+            if (saved !== null && Number.isFinite(value) && value >= 64 && value <= 600) width = value;
+        } catch (_) {}
+        document.documentElement.style.setProperty('--article-left-sidebar-width', width + 'px');
+        document.documentElement.classList.add('article-sidebar-resizable');
+        if (width < 150) document.documentElement.classList.add('article-sidebar-compact');
+    })();
 </script>
 
-<link rel="stylesheet" href="/css/sidebar-resize.a5db1151d0816e939a7af87ab7ea1963c96bfa8b9c64c6ad3939c27ea7f40160.css">
+<link rel="stylesheet" href="/css/sidebar-resize.7f21b260f76fd1cdd83434e9bf8041efce99d25b0cab2202cbd2af84763b523d.css">
+
+<link rel="stylesheet" href="/css/search-overlay.e3e1ced9537d099b8a7be593a1fdd76c012dcbb33096621d83077c80456d57f2.css">
 
 
+
+<link rel="stylesheet" href="/css/wide-layout.66e00cd919760c952bc139904b3a098ee4ab6e952caaf993f13cc2262fa78e7f.css">
 
     </head>
     <body class="">
@@ -424,7 +430,7 @@
     <a href="/blog/git-a-b/">
         <div class="article-details">
             <h2 class="article-title">单电脑git多用户配置</h2>
-                <footer class="article-meta"><time datetime="2025-11-27T08:53:55&#43;08:00">Thursday, November 27, 2025</time>
+                <footer class="article-meta"><time datetime="2025-11-27T08:53:55&#43;08:00">2025年11月27日</time>
                 </footer></div>
     </a>
 </article>
@@ -433,7 +439,7 @@
     <a href="/blog/python-container/">
         <div class="article-details">
             <h2 class="article-title">Python算法项目 容器化</h2>
-                <footer class="article-meta"><time datetime="2025-11-24T17:13:35&#43;08:00">Monday, November 24, 2025</time>
+                <footer class="article-meta"><time datetime="2025-11-24T17:13:35&#43;08:00">2025年11月24日</time>
                 </footer></div>
     </a>
 </article>
@@ -442,7 +448,7 @@
     <a href="/blog/windows-use/">
         <div class="article-details">
             <h2 class="article-title">Windows Scoop包管理，Terminal优化，WSL配置</h2>
-                <footer class="article-meta"><time datetime="2025-10-17T12:42:24&#43;08:00">Friday, October 17, 2025</time>
+                <footer class="article-meta"><time datetime="2025-10-17T12:42:24&#43;08:00">2025年10月17日</time>
                 </footer></div>
         <div class="article-image">
             <img alt="Windows Scoop包管理，Terminal优化，WSL配置" loading="lazy" src="https://cdn.jsdelivr.net/gh/duck12581/Pictures@master/default/1760363667479.png">
@@ -456,7 +462,7 @@
     <a href="/blog/2060m-extra/">
         <div class="article-details">
             <h2 class="article-title">魔改版RTX 2060 12G装驱动 的傻瓜式补充</h2>
-                <footer class="article-meta"><time datetime="2025-10-14T22:38:24&#43;08:00">Tuesday, October 14, 2025</time>
+                <footer class="article-meta"><time datetime="2025-10-14T22:38:24&#43;08:00">2025年10月14日</time>
                 </footer></div>
     </a>
 </article>
@@ -465,7 +471,7 @@
     <a href="/blog/encrypt/">
         <div class="article-details">
             <h2 class="article-title">Hugo 伪加密</h2>
-                <footer class="article-meta"><time datetime="2025-05-22T15:38:16&#43;08:00">Thursday, May 22, 2025</time>
+                <footer class="article-meta"><time datetime="2025-05-22T15:38:16&#43;08:00">2025年5月22日</time>
                 </footer></div>
     </a>
 </article>
@@ -474,7 +480,7 @@
     <a href="/blog/scatter-in-gnn/">
         <div class="article-details">
             <h2 class="article-title">GNN中的scatter离散运算</h2>
-                <footer class="article-meta"><time datetime="2025-04-21T20:25:21&#43;08:00">Monday, April 21, 2025</time>
+                <footer class="article-meta"><time datetime="2025-04-21T20:25:21&#43;08:00">2025年4月21日</time>
                 </footer></div>
         <div class="article-image">
             <img alt="GNN中的scatter离散运算" height="60" loading="lazy" src="/blog/scatter-in-gnn/feature_hu_bc7292f50f1ba8a3.jpeg" srcset="/blog/scatter-in-gnn/feature_hu_bc7292f50f1ba8a3.jpeg 1x, /blog/scatter-in-gnn/feature_hu_c520dd6d36f71828.jpeg 2x" width="60">
@@ -488,7 +494,7 @@
     <a href="/blog/conda-or-mamba/">
         <div class="article-details">
             <h2 class="article-title">Miniforge：Conda solving enviroment终结者</h2>
-                <footer class="article-meta"><time datetime="2025-03-19T22:00:16&#43;08:00">Wednesday, March 19, 2025</time>
+                <footer class="article-meta"><time datetime="2025-03-19T22:00:16&#43;08:00">2025年3月19日</time>
                 </footer></div>
         <div class="article-image">
             <img alt="Miniforge：Conda solving enviroment终结者" height="60" loading="lazy" src="/blog/conda-or-mamba/feature_hu_c522722f8efed313.webp" srcset="/blog/conda-or-mamba/feature_hu_c522722f8efed313.webp 1x, /blog/conda-or-mamba/feature_hu_e6cbfba388cda0a7.webp 2x" width="60">
@@ -502,7 +508,7 @@
     <a href="/blog/24-sum/">
         <div class="article-details">
             <h2 class="article-title">24年年终总结</h2>
-                <footer class="article-meta"><time datetime="2025-03-18T07:00:16&#43;08:00">Tuesday, March 18, 2025</time>
+                <footer class="article-meta"><time datetime="2025-03-18T07:00:16&#43;08:00">2025年3月18日</time>
                 </footer></div>
         <div class="article-image">
             <img alt="24年年终总结" height="60" loading="lazy" src="/blog/24-sum/feature_hu_5cee611f59a078d.jpg" srcset="/blog/24-sum/feature_hu_5cee611f59a078d.jpg 1x, /blog/24-sum/feature_hu_8c481cc496d727b7.jpg 2x" width="60">
@@ -516,7 +522,7 @@
     <a href="/blog/git-big/">
         <div class="article-details">
             <h2 class="article-title">Git 清除.git仓库历史记录中的高存储占用文件</h2>
-                <footer class="article-meta"><time datetime="2025-02-28T22:15:00&#43;08:00">Friday, February 28, 2025</time>
+                <footer class="article-meta"><time datetime="2025-02-28T22:15:00&#43;08:00">2025年2月28日</time>
                 </footer></div>
         <div class="article-image">
             <img alt="Git 清除.git仓库历史记录中的高存储占用文件" height="60" loading="lazy" src="/blog/git-big/feature_hu_eee6384d1cb2f15f.png" srcset="/blog/git-big/feature_hu_eee6384d1cb2f15f.png 1x, /blog/git-big/feature_hu_7848ebccdd58e690.png 2x" width="60">
@@ -530,7 +536,7 @@
     <a href="/blog/use-hugo/">
         <div class="article-details">
             <h2 class="article-title">使用hugo</h2>
-                <footer class="article-meta"><time datetime="2025-01-07T15:38:16&#43;08:00">Tuesday, January 7, 2025</time>
+                <footer class="article-meta"><time datetime="2025-01-07T15:38:16&#43;08:00">2025年1月7日</time>
                 </footer></div>
         <div class="article-image">
             <img alt="使用hugo" height="60" loading="lazy" src="/blog/use-hugo/feature_hu_5cee611f59a078d.jpg" srcset="/blog/use-hugo/feature_hu_5cee611f59a078d.jpg 1x, /blog/use-hugo/feature_hu_8c481cc496d727b7.jpg 2x" width="60">
@@ -620,8 +626,37 @@
             </main>
         </div>
         
-<script type="text/javascript" src="/ts/main.f856840516f7c2ad1769a8f5937e3d08d6cb386e2cd2dd025ae696e0ff207958.js" defer></script><script type="text/javascript" src="/ts/custom.8db08a585fc38f398550e3da73cb5af33d287cffc90e134ee2fa0c5a96ee5148.js" defer></script>
+<script type="text/javascript" src="/ts/main.720078a11022b85e47a7ed64ad3431acb34cd112c5e3bd8e944c63f2051d39ad.js" defer></script><script type="text/javascript" src="/ts/custom.43b2f4b79bc974e5128f88320cf1d9003353daa17b3a79c82e36fe9666e29e35.js" defer></script>
+<dialog class="search-overlay" data-search-overlay
+                data-index="/search/index.json" data-search-page="/search/"
+                aria-labelledby="search-overlay-title">
+                <div class="search-overlay-header">
+                    <div class="search-overlay-field">
+                        <span class="search-overlay-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-search" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <circle cx="10" cy="10" r="7" />
+  <line x1="21" y1="21" x2="15" y2="15" />
+</svg>
 
+
+</span>
+                        <label id="search-overlay-title" class="search-overlay-label" for="search-overlay-input">站内搜索</label>
+                        <input id="search-overlay-input" type="search" data-search-input autofocus autocomplete="off"
+                            placeholder="搜索文章…" maxlength="120">
+                        <button type="button" class="search-overlay-clear" data-search-clear hidden>清除</button>
+                    </div>
+                    <button type="button" class="search-overlay-close" data-search-close aria-label="关闭搜索">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
+                            <path d="m6 6 12 12M18 6 6 18"/>
+                        </svg>
+                    </button>
+                </div>
+                <div class="search-overlay-body">
+                    <p class="search-overlay-status" data-search-status role="status"></p>
+                    <button type="button" class="search-overlay-retry" data-search-retry hidden>重新加载</button>
+                    <div class="article-list--compact search-overlay-results" data-search-results></div>
+                </div>
+            </dialog>
 
     </body>
 </html>

@@ -1,0 +1,281 @@
+/* Balance the reserved scrollbar space so the article aligns with the window center. */
+html:has(> body.reading-page) {
+    scrollbar-gutter: stable both-edges;
+}
+
+body.reading-page {
+    --reading-article-max: 104rem;
+    --reading-control-off-color: #767676;
+    --reading-control-on-color: #1d4ed8;
+}
+
+body.reading-page.has-toc { --reading-article-max: 90rem; }
+
+.reading-page .article-content :is(h1, h2, h3, h4, h5, h6)[id] {
+    scroll-margin-top: clamp(36px, 8vh, 72px);
+}
+
+html[data-scheme="dark"] body.reading-page {
+    --reading-control-off-color: #aab1bb;
+    --reading-control-on-color: #7dd3fc;
+}
+
+.reading-page .reading-control {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2rem;
+    height: 2rem;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--reading-control-off-color);
+    cursor: pointer;
+}
+
+.reading-page .reading-control svg {
+    width: 2rem;
+    height: 2rem;
+    stroke-width: 1.33;
+}
+
+.reading-page .reading-control:is(:hover, [aria-expanded="true"]) {
+    color: var(--reading-control-on-color);
+}
+
+body.reading-page .main-container > main.main {
+    max-width: var(--reading-article-max);
+    margin-inline: auto;
+}
+
+.reading-topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+}
+
+.reading-home {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    margin-block-end: 14px;
+    padding: 4px 6px;
+    color: var(--body-text-color);
+    font-size: 1.45rem;
+}
+
+.reading-page .reading-control:focus-visible {
+    outline: 2px solid var(--reading-control-on-color);
+    outline-offset: -2px;
+}
+
+.reading-back-top {
+    position: fixed;
+    inset-inline-end: 24px;
+    inset-block-end: max(20px, env(safe-area-inset-bottom));
+    z-index: 10;
+    align-items: center;
+    gap: 7px;
+    min-height: 36px;
+    padding: 5px 10px;
+    border: 0;
+    border-radius: 6px;
+    background: var(--card-background);
+    box-shadow: var(--shadow-l1);
+    color: var(--body-text-color);
+    font: inherit;
+    font-size: 1.4rem;
+    cursor: pointer;
+}
+
+.reading-back-top:not([hidden]) { display: inline-flex; }
+
+.reading-back-top svg {
+    width: 1.8rem;
+    height: 1.8rem;
+}
+
+.reading-toc-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding-inline-start: 8px;
+}
+
+.reading-toc-title {
+    margin: 0;
+    color: var(--card-text-color-secondary);
+    font-size: 1.4rem;
+    font-weight: 700;
+}
+
+.reading-toc-actions {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+}
+
+body.reading-page #dark-mode-toggle.reading-theme-toggle {
+    width: 3.2rem;
+    height: 3.2rem;
+    margin: 0;
+    gap: 0;
+    border-radius: 6px;
+    color: var(--reading-control-off-color);
+}
+
+body.reading-page #dark-mode-toggle.reading-theme-toggle:is(:hover, :focus-visible) {
+    color: var(--reading-control-on-color);
+}
+
+.reading-theme-sun,
+html[data-scheme="dark"] .reading-theme-moon { display: none; }
+html[data-scheme="dark"] .reading-theme-sun { display: block; }
+
+.reading-page .reading-toc-header .reading-toc-toggle {
+    width: 3.2rem;
+    height: 3.2rem;
+    border-radius: 6px;
+    color: var(--reading-control-off-color);
+}
+
+.reading-page .reading-toc-header .reading-toc-toggle:is(:hover, :focus-visible) {
+    color: var(--reading-control-on-color);
+}
+
+.reading-page .reading-toc-list {
+    overflow: auto;
+    max-height: min(75vh, calc(100dvh - var(--main-top-padding) - 64px));
+    overscroll-behavior: contain;
+    font-size: 1.45rem;
+    line-height: 1.55;
+}
+
+.reading-page .reading-toc-list :is(ul, ol, li) {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.reading-page .reading-toc-list li > :is(ul, ol) { padding-inline-start: 14px; }
+.reading-page .reading-toc-list ol li > a::before { content: none; }
+
+.reading-page .reading-toc-list li > a {
+    display: block;
+    padding: 6px 8px;
+    color: var(--body-text-color);
+    overflow-wrap: anywhere;
+}
+
+.reading-home:is(:hover, :focus-visible),
+.reading-back-top:is(:hover, :focus-visible),
+.reading-page .reading-toc-list li > a:is(:hover, :focus-visible) {
+    color: var(--reading-control-on-color);
+}
+
+.reading-home:focus-visible,
+.reading-back-top:focus-visible,
+.reading-page .reading-toc-list li > a:focus-visible,
+.reading-page .reading-toc-list:focus-visible {
+    outline: none;
+    text-decoration: underline;
+    text-underline-offset: .22em;
+}
+
+.reading-page .reading-toc-list li.active-class > a {
+    margin: 0;
+    padding: 6px 8px;
+    border: 0;
+    color: var(--reading-control-on-color);
+    font-weight: 700;
+}
+
+.reading-page .article-toc details {
+    background: transparent;
+    box-shadow: none;
+    border: 1px solid var(--card-separator-color);
+}
+
+.reading-page .article-toc .reading-toc-list {
+    padding: 0 10px 10px;
+}
+
+@media (max-width: 1279px) {
+    .reading-page .article-toc { display: flex; }
+
+    /* The narrow layout still uses the viewport button, without the desktop rail. */
+    body.reading-page .main-container > .right-sidebar,
+    .reading-page .right-sidebar :is(.reading-toc-header, .reading-toc-actions, .reading-back-top-slot) {
+        display: contents;
+    }
+    .reading-page .right-sidebar :is(.reading-toc-title, .reading-toc-toggle, .reading-toc-list) {
+        display: none;
+    }
+    .reading-page .right-sidebar .reading-theme-toggle {
+        position: absolute;
+        inset-block-start: var(--main-top-padding);
+        inset-inline-end: max(var(--container-padding), calc((100% - var(--reading-article-max)) / 2));
+    }
+}
+
+@media (min-width: 1280px) {
+    body.reading-page.has-toc .main-container {
+        --reading-toc-width: clamp(22.4rem, 16.5vw, 24.8rem);
+        display: grid;
+        /* Matching side columns keep the article centered even when the TOC is hidden. */
+        grid-template-columns: minmax(var(--reading-toc-width), 1fr)
+            minmax(0, var(--reading-article-max)) minmax(var(--reading-toc-width), 1fr);
+        column-gap: 2.2rem;
+    }
+
+    body.reading-page.has-toc .main-container > main.main {
+        grid-area: 1 / 2;
+    }
+
+    body.reading-page.has-toc .main-container > .right-sidebar {
+        --reading-toc-offset: 3rem;
+        grid-area: 1 / 1;
+        justify-self: end;
+        display: flex;
+        gap: 1rem;
+        /* Use a little outer padding for the TOC without resizing the reading column. */
+        width: calc(var(--reading-toc-width) + 1.6rem);
+        max-width: calc(100% + var(--container-padding) - 4px);
+        min-width: 0;
+        padding-block-start: calc(var(--main-top-padding) + var(--reading-toc-offset));
+    }
+
+    .reading-page .right-sidebar .reading-toc-list {
+        max-height: min(75vh, calc(100dvh - var(--main-top-padding) - var(--reading-toc-offset) - 10.4rem));
+    }
+
+    html.toc-awaiting-section:not(.toc-manually-open) .reading-page.has-toc .main-container > .right-sidebar {
+        display: none;
+    }
+
+    .reading-toc-actions .reading-back-top-slot {
+        width: 3.2rem;
+        height: 3.2rem;
+    }
+
+    .reading-toc-actions .reading-back-top {
+        position: static;
+        justify-content: center;
+        width: 3.2rem;
+        height: 3.2rem;
+        min-height: 0;
+        padding: 0;
+        background: transparent;
+        box-shadow: none;
+    }
+
+    .reading-toc-actions .reading-back-top-label { display: none; }
+
+    .reading-toc-actions .reading-back-top:focus-visible {
+        outline: 2px solid var(--reading-control-on-color);
+        outline-offset: -2px;
+    }
+}
+
+html.toc-hidden .reading-page :is(.article-toc, .right-sidebar .reading-toc-list) { display: none; }

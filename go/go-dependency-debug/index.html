@@ -44,46 +44,45 @@
 <link rel="stylesheet" href="/css/pagination.8a8de11f89ac4ae42dfa7d98876d7cbaf202c7cc84a25ff98a5ffe3a308a64d2.css">
 <script>
     
-    try {
-        const saved = localStorage.getItem('aoi-blog:article-sidebar-width');
-        const width = Number(saved);
-        if (saved !== null && Number.isFinite(width) && width >= 64 && width <= 600) {
-            document.documentElement.style.setProperty('--article-left-sidebar-width', width + 'px');
-            document.documentElement.classList.add('article-sidebar-resizable');
-            if (width < 150) document.documentElement.classList.add('article-sidebar-compact');
-        }
-    } catch (_) {}
+    (() => {
+        let width = 64;
+        try {
+            const saved = localStorage.getItem('aoi-blog:article-sidebar-width');
+            const value = Number(saved);
+            if (saved !== null && Number.isFinite(value) && value >= 64 && value <= 600) width = value;
+        } catch (_) {}
+        document.documentElement.style.setProperty('--article-left-sidebar-width', width + 'px');
+        document.documentElement.classList.add('article-sidebar-resizable');
+        if (width < 150) document.documentElement.classList.add('article-sidebar-compact');
+    })();
 </script>
 
-<link rel="stylesheet" href="/css/sidebar-resize.a5db1151d0816e939a7af87ab7ea1963c96bfa8b9c64c6ad3939c27ea7f40160.css">
+<link rel="stylesheet" href="/css/sidebar-resize.7f21b260f76fd1cdd83434e9bf8041efce99d25b0cab2202cbd2af84763b523d.css">
+
+<link rel="stylesheet" href="/css/search-overlay.e3e1ced9537d099b8a7be593a1fdd76c012dcbb33096621d83077c80456d57f2.css">
 
 
     <script>
+        document.documentElement.classList.add('toc-awaiting-section');
         try {
             if (localStorage.getItem('aoi-blog:toc-visible:' + location.pathname) === 'false') {
                 document.documentElement.classList.add('toc-hidden');
             }
-            if (localStorage.getItem('aoi-blog:zen-mode:' + location.pathname) === 'true') {
-                document.documentElement.classList.add('zen-mode');
-                const tocWidth = Number(localStorage.getItem('aoi-blog:zen-toc-width'));
-                if (tocWidth >= 200 && tocWidth <= 600) {
-                    document.documentElement.style.setProperty('--zen-toc-width', tocWidth + 'px');
-                }
-            }
         } catch (_) {}
     </script>
     
-    <link rel="stylesheet" href="/css/zen-mode.a7a36d6e4bf39d8776ebf01151575e9f74daa0fffb7ebc3fdc5e63daf5250427.css">
+    <link rel="stylesheet" href="/css/zen-mode.7aac44e51cf37bc2aa83c1213395e7746c4058f926ff73121877f034556d7f2f.css">
     
     <link rel="stylesheet" href="/css/code-fold.8b5eeaabe7f3c3906234f20ce50d94da49ccc909231bcd564d4313a18414ceff.css">
     
     <link rel="stylesheet" href="/css/qa.b6bb0c48f09bffa00f66718833269f9626dc417bbb3ec3f782c21ea853bd9a8c.css">
 
 
+<link rel="stylesheet" href="/css/wide-layout.66e00cd919760c952bc139904b3a098ee4ab6e952caaf993f13cc2262fa78e7f.css">
+
     </head>
     <body class="
-    article-page
-     has-toc">
+    article-page reading-page has-toc">
     <script>
         (function() {
             const colorSchemeKey = 'StackColorScheme';
@@ -106,206 +105,43 @@
         }
     })();
 </script>
-<div class="container main-container flex on-phone--column extended"><aside class="sidebar left-sidebar sticky ">
-    <button class="hamburger hamburger--spin" type="button" id="toggle-menu" aria-label="切换菜单">
-        <span class="hamburger-box">
-            <span class="hamburger-inner"></span>
-        </span>
+<div class="container main-container flex on-phone--column extended">
+    
+        <aside class="sidebar right-sidebar sticky">
+            <div class="reading-toc-header">
+                <h2 id="reading-toc-title" class="reading-toc-title">目录</h2>
+                <div class="reading-toc-actions">
+                    
+    
+        <button id="dark-mode-toggle" class="reading-control reading-theme-toggle" type="button" data-reading-theme-toggle
+            aria-label="暗色模式" aria-pressed="false" title="切换深浅色">
+            <svg class="reading-theme-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20.9 13.3a9 9 0 0 1-10.2-10.2 9 9 0 1 0 10.2 10.2Z" />
+            </svg>
+            <svg class="reading-theme-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+                <circle cx="12" cy="12" r="4" />
+                <path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5" />
+            </svg>
+        </button>
+    
+
+                    <div class="reading-back-top-slot">
+    <button class="reading-back-top" type="button" data-reading-back-top aria-label="回到顶部" title="回到顶部" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 20V4m-6 6 6-6 6 6" />
+        </svg>
+        <span class="reading-back-top-label">回到顶部</span>
     </button>
-
-    <header>
-        <figure class="site-avatar">
-                <a href="/">
-                    <img src="/img/icon.jpeg" 
-                        width="1080"
-                        height="1080"
-                        class="site-logo"
-                        loading="lazy"
-                        alt="Avatar">
-                </a>
-                
-            </figure>
-        
-        
-        <div class="site-meta">
-            <h1 class="site-name"><a href="/">Aoidayo</a></h1>
-            <h2 class="site-description">语言的界限</h2>
-        </div>
-    </header><ol class="menu-social">
-            
-                <li>
-                    <a 
-                        href='https://space.bilibili.com/23522093'
-                        target="_blank"
-                        title="Bilibili"
-                        rel="me"
-                    >
-                        
-                        
-                            <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-brand-bilibili" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
-  <path d="M6 3l3 4m9 -4l-3 4" />
-  <rect x="2" y="7" width="20" height="14" rx="3" />
-  <path d="M8 12v3m8 -3v3" />
-</svg>
-
-                        
-                    </a>
-                </li>
-            
-                <li>
-                    <a 
-                        href='https://github.com/Aoidayo'
-                        target="_blank"
-                        title="GitHub"
-                        rel="me"
-                    >
-                        
-                        
-                            <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-brand-github" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
-  <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
-  <path d="M9 19c-4.3 1.4 -4.3 -2.5 -6 -3m12 5v-3.5c0 -1 .1 -1.4 -.5 -2c2.8 -.3 5.5 -1.4 5.5 -6a4.6 4.6 0 0 0 -1.3 -3.2a4.2 4.2 0 0 0 -.1 -3.2s-1.1 -.3 -3.5 1.3a12.3 12.3 0 0 0 -6.2 0c-2.4 -1.6 -3.5 -1.3 -3.5 -1.3a4.2 4.2 0 0 0 -.1 3.2a4.6 4.6 0 0 0 -1.3 3.2c0 4.6 2.7 5.7 5.5 6c-.6 .6 -.6 1.2 -.5 2v3.5" />
-</svg>
-
-
-
-                        
-                    </a>
-                </li>
-            
-        </ol><ol class="menu" id="main-menu">
-        
-        
-        
-        <li >
-            <a href='/' >
-                
-                    <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-home" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
-  <path stroke="none" d="M0 0h24v24H0z"/>
-  <polyline points="5 12 3 12 12 3 21 12 19 12" />
-  <path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-7" />
-  <path d="M9 21v-6a2 2 0 0 1 2 -2h2a2 2 0 0 1 2 2v6" />
-</svg>
-
-
-
-                
-                <span>首页</span>
-            </a>
-        </li>
-        
-        
-        <li >
-            <a href='/blog/' >
-                
-                    <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-archive" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
-  <path stroke="none" d="M0 0h24v24H0z"/>
-  <rect x="3" y="4" width="18" height="4" rx="2" />
-  <path d="M5 8v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-10" />
-  <line x1="10" y1="12" x2="14" y2="12" />
-</svg>
-
-
-
-                
-                <span>博客</span>
-            </a>
-        </li>
-        
-        
-        <li >
-            <a href='/travels/' >
-                
-                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a17 17 0 0 1 0 18 17 17 0 0 1 0-18z"/></svg>
-
-                
-                <span>行记</span>
-            </a>
-        </li>
-        
-        
-        <li >
-            <a href='/memos/' >
-                
-                    <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-messages" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
-  <path stroke="none" d="M0 0h24v24H0z"/>
-  <path d="M21 14l-3 -3h-7a1 1 0 0 1 -1 -1v-6a1 1 0 0 1 1 -1h9a1 1 0 0 1 1 1v10" />
-  <path d="M14 15v2a1 1 0 0 1 -1 1h-7l-3 3v-10a1 1 0 0 1 1 -1h2" />
-</svg>
-
-
-
-                
-                <span>时刻</span>
-            </a>
-        </li>
-        
-        
-        <li >
-            <a href='/search/' >
-                
-                    <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-search" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
-  <path stroke="none" d="M0 0h24v24H0z"/>
-  <circle cx="10" cy="10" r="7" />
-  <line x1="21" y1="21" x2="15" y2="15" />
-</svg>
-
-
-
-                
-                <span>搜索</span>
-            </a>
-        </li>
-        
-        <li class="menu-bottom-section">
-            <ol class="menu">
-
-                
-                    <li id="dark-mode-toggle">
-                        <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-toggle-left" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
-  <path stroke="none" d="M0 0h24v24H0z"/>
-  <circle cx="8" cy="12" r="2" />
-  <rect x="2" y="6" width="20" height="12" rx="6" />
-</svg>
-
-
-
-                        <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-toggle-right" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
-  <path stroke="none" d="M0 0h24v24H0z"/>
-  <circle cx="16" cy="12" r="2" />
-  <rect x="2" y="6" width="20" height="12" rx="6" />
-</svg>
-
-
-
-                        <span>暗色模式</span>
-                    </li>
-                
-            </ol>
-        </li>
-    </ol>
-</aside>
-
-    <aside class="sidebar right-sidebar sticky">
-        
-            
-                
-    <section class="widget archives">
-        <div class="widget-icon">
-            <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-hash" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
-  <path stroke="none" d="M0 0h24v24H0z"/>
-  <line x1="5" y1="9" x2="19" y2="9" />
-  <line x1="5" y1="15" x2="19" y2="15" />
-  <line x1="11" y1="4" x2="7" y2="20" />
-  <line x1="17" y1="4" x2="13" y2="20" />
-</svg>
-
-
-
-        </div>
-        <h2 class="widget-title section-title">目录</h2>
-        
-        <div class="widget--toc">
-            <nav class="toc-nav" id="TableOfContents">
+</div>
+                    <button class="reading-control reading-toc-toggle" type="button" data-toc-toggle
+                        aria-expanded="true" aria-controls="TableOfContents" aria-label="隐藏目录" title="隐藏目录">
+                        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+                            <path d="M4 6h16M4 12h12M4 18h8" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+            <nav class="toc-nav reading-toc-list" id="TableOfContents" aria-labelledby="reading-toc-title">
                 
   <ul>
     <li><a href="#a">A</a></li>
@@ -313,16 +149,16 @@
   </ul>
 
             </nav>
-        </div>
-    </section>
-
-            
-        
-    </aside>
-
+        </aside>
+    
 
             <main class="main full-width">
-    
+    <div class="reading-article-start">
+        <div class="reading-topbar">
+            <a class="reading-home" href="/"><span aria-hidden="true">←</span> 返回首页</a>
+            
+        </div>
+        
 <article class="has-image main-article">
     <header class="article-header">
     <div class="article-image">
@@ -363,17 +199,12 @@
   <path d="M3 11h16" />
   <path d="M18 16.496v1.504l1 1" />
 </svg>
-                    <time class="article-time--published" datetime='2026-08-04T16:21:45&#43;08:00'>Tuesday, August 4, 2026</time>
+                    <time class="article-time--published" datetime='2026-08-04T16:21:45&#43;08:00'>2026年8月4日</time>
                 
 
                 
-                    <button id="zen-mode-toggle" class="reading-control zen-mode-toggle" type="button" aria-pressed="false" aria-label="开启专注阅读" title="开启专注阅读">
-                        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M8 3H5a2 2 0 0 0-2 2v3m13-5h3a2 2 0 0 1 2 2v3M3 16v3a2 2 0 0 0 2 2h3m13-5v3a2 2 0 0 1-2 2h-3" />
-                        </svg>
-                    </button>
                     
-                    <button id="toc-mode-toggle" class="reading-control toc-mode-toggle" type="button" aria-pressed="true" aria-label="隐藏目录" title="隐藏目录" aria-controls="TableOfContents">
+                    <button id="toc-mode-toggle" class="reading-control toc-mode-toggle" type="button" data-toc-toggle aria-expanded="true" aria-label="隐藏目录" title="隐藏目录" aria-controls="TableOfContents article-inline-toc">
                         <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
                             <path d="M3 4h3m3 0h12M3 12h3m3 0h12M3 20h3m3 0h12" />
                         </svg>
@@ -395,7 +226,7 @@
 </header>
 
     
-    <aside class="article-toc">
+    <aside class="article-toc" id="article-inline-toc">
         <details>
             <summary>
                 <div class="article-toc-title">
@@ -403,7 +234,7 @@
                     <span>目录</span>
                 </div>
             </summary>
-            <nav class="toc-nav">
+            <nav class="toc-nav reading-toc-list" aria-label="目录">
                 
   <ul>
     <li><a href="#a">A</a></li>
@@ -506,6 +337,9 @@
     
 </article>
 
+    </div>
+    
+
     
 
     
@@ -602,8 +436,37 @@
             </main>
         </div>
         
-<script type="text/javascript" src="/ts/main.f856840516f7c2ad1769a8f5937e3d08d6cb386e2cd2dd025ae696e0ff207958.js" defer></script><script type="text/javascript" src="/ts/custom.8db08a585fc38f398550e3da73cb5af33d287cffc90e134ee2fa0c5a96ee5148.js" defer></script>
+<script type="text/javascript" src="/ts/main.720078a11022b85e47a7ed64ad3431acb34cd112c5e3bd8e944c63f2051d39ad.js" defer></script><script type="text/javascript" src="/ts/custom.43b2f4b79bc974e5128f88320cf1d9003353daa17b3a79c82e36fe9666e29e35.js" defer></script>
+<dialog class="search-overlay" data-search-overlay
+                data-index="/search/index.json" data-search-page="/search/"
+                aria-labelledby="search-overlay-title">
+                <div class="search-overlay-header">
+                    <div class="search-overlay-field">
+                        <span class="search-overlay-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-search" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <circle cx="10" cy="10" r="7" />
+  <line x1="21" y1="21" x2="15" y2="15" />
+</svg>
 
+
+</span>
+                        <label id="search-overlay-title" class="search-overlay-label" for="search-overlay-input">站内搜索</label>
+                        <input id="search-overlay-input" type="search" data-search-input autofocus autocomplete="off"
+                            placeholder="搜索文章…" maxlength="120">
+                        <button type="button" class="search-overlay-clear" data-search-clear hidden>清除</button>
+                    </div>
+                    <button type="button" class="search-overlay-close" data-search-close aria-label="关闭搜索">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
+                            <path d="m6 6 12 12M18 6 6 18"/>
+                        </svg>
+                    </button>
+                </div>
+                <div class="search-overlay-body">
+                    <p class="search-overlay-status" data-search-status role="status"></p>
+                    <button type="button" class="search-overlay-retry" data-search-retry hidden>重新加载</button>
+                    <div class="article-list--compact search-overlay-results" data-search-results></div>
+                </div>
+            </dialog>
 
     </body>
 </html>

@@ -44,20 +44,26 @@
 <link rel="stylesheet" href="/css/pagination.8a8de11f89ac4ae42dfa7d98876d7cbaf202c7cc84a25ff98a5ffe3a308a64d2.css">
 <script>
     
-    try {
-        const saved = localStorage.getItem('aoi-blog:article-sidebar-width');
-        const width = Number(saved);
-        if (saved !== null && Number.isFinite(width) && width >= 64 && width <= 600) {
-            document.documentElement.style.setProperty('--article-left-sidebar-width', width + 'px');
-            document.documentElement.classList.add('article-sidebar-resizable');
-            if (width < 150) document.documentElement.classList.add('article-sidebar-compact');
-        }
-    } catch (_) {}
+    (() => {
+        let width = 64;
+        try {
+            const saved = localStorage.getItem('aoi-blog:article-sidebar-width');
+            const value = Number(saved);
+            if (saved !== null && Number.isFinite(value) && value >= 64 && value <= 600) width = value;
+        } catch (_) {}
+        document.documentElement.style.setProperty('--article-left-sidebar-width', width + 'px');
+        document.documentElement.classList.add('article-sidebar-resizable');
+        if (width < 150) document.documentElement.classList.add('article-sidebar-compact');
+    })();
 </script>
 
-<link rel="stylesheet" href="/css/sidebar-resize.a5db1151d0816e939a7af87ab7ea1963c96bfa8b9c64c6ad3939c27ea7f40160.css">
+<link rel="stylesheet" href="/css/sidebar-resize.7f21b260f76fd1cdd83434e9bf8041efce99d25b0cab2202cbd2af84763b523d.css">
+
+<link rel="stylesheet" href="/css/search-overlay.e3e1ced9537d099b8a7be593a1fdd76c012dcbb33096621d83077c80456d57f2.css">
 
 
+
+<link rel="stylesheet" href="/css/wide-layout.66e00cd919760c952bc139904b3a098ee4ab6e952caaf993f13cc2262fa78e7f.css">
 
     </head>
     <body class="">
@@ -401,9 +407,341 @@
     </aside>
 
 
-            <main class="main full-width"><section class="article-list">
+            <main class="main full-width">
+    <link rel="stylesheet" href="/css/home-view.8689e99c1eca5972af257e6614d722ac477556ca055e76e1e7ea63fd9b9aa5f2.css">
+    <div class="home-feed" data-home-view data-view-mode="list">
+        <header class="home-feed-header">
+            <span class="section-title">文章</span>
+            <div class="home-view-controls" data-home-controls role="group" aria-label="首页显示模式" hidden>
+                <button type="button" data-view="list" aria-pressed="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" aria-hidden="true">
+                        <path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/>
+                    </svg>
+                    列表
+                </button>
+                <button type="button" data-view="cards" aria-pressed="false">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" aria-hidden="true">
+                        <rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 12h16M12 4v16"/>
+                    </svg>
+                    卡片
+                </button>
+            </div>
+        </header>
+        <section class="article-list--compact home-article-list" data-home-articles aria-label="文章列表">
+            
+                <article class="home-list-entry">
+    <div class="article-details">
+        <div class="home-list-heading">
+            <h2 class="article-title home-list-title"><a href="/blog/olgit/">Overleaf集成Git&amp;Github</a></h2>
+            
+        </div><p class="home-list-summary">Olgitbridge Olgitbridge: Overleaf Git Bridge
+鉴于 Overleaf 开源版本无法集成 git，在 github 上逛了一圈发现还是olgitbridge最好用，本篇博客做部署和使用的相关介绍。
+😋github 上的介绍 / 机翻过来作 …</p>
         
-            <article class="">
+        
+        <footer class="article-meta home-list-meta">
+            <div class="home-list-published">
+                <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-calendar-time" width="56" height="56" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <path d="M11.795 21h-6.795a2 2 0 0 1 -2 -2v-12a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v4" />
+  <circle cx="18" cy="18" r="4" />
+  <path d="M15 3v4" />
+  <path d="M7 3v4" />
+  <path d="M3 11h16" />
+  <path d="M18 16.496v1.504l1 1" />
+</svg>
+                <time class="home-list-date" datetime="2025-12-26T23:44:14&#43;08:00">2025年12月26日</time>
+            </div>
+            <div class="home-list-tags" role="group" aria-label="文章标签">
+                <a href="/tags/git/">#Git</a><a href="/tags/overleaf/">#Overleaf</a><a href="/tags/latex/">#Latex</a>
+            </div>
+        </footer>
+        
+    </div>
+</article>
+
+            
+                <article class="home-list-entry">
+    <div class="article-details">
+        <div class="home-list-heading">
+            <h2 class="article-title home-list-title"><a href="/blog/git-a-b/">单电脑git多用户配置</a></h2>
+            
+        </div><p class="home-list-summary">A&amp;B 场景：A 和 B 同时维护一个项目，B 电脑出问题了，在 A 电脑上改了代码后需要 push，但是 A 不想 B 用他的账号提交，所以需要添加新的 git 用户。
+1、添加新用户的 sshkey
+假设第一个 key 是
+~/.ssh/id_rsa 现在创建第二个 key， …</p>
+        
+        
+        <footer class="article-meta home-list-meta">
+            <div class="home-list-published">
+                <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-calendar-time" width="56" height="56" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <path d="M11.795 21h-6.795a2 2 0 0 1 -2 -2v-12a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v4" />
+  <circle cx="18" cy="18" r="4" />
+  <path d="M15 3v4" />
+  <path d="M7 3v4" />
+  <path d="M3 11h16" />
+  <path d="M18 16.496v1.504l1 1" />
+</svg>
+                <time class="home-list-date" datetime="2025-11-27T08:53:55&#43;08:00">2025年11月27日</time>
+            </div>
+            <div class="home-list-tags" role="group" aria-label="文章标签">
+                <a href="/tags/linux/">#Linux</a><a href="/tags/git/">#Git</a>
+            </div>
+        </footer>
+        
+    </div>
+</article>
+
+            
+                <article class="home-list-entry">
+    <div class="article-details">
+        <div class="home-list-heading">
+            <h2 class="article-title home-list-title"><a href="/blog/python-container/">Python算法项目 容器化</a></h2>
+            
+        </div><p class="home-list-summary">实验室的一套 Python 算法项目在部署阶段需要以容器/虚拟化方式运行，因此整理了整个 Docker 化流程，方便后续参考。
+背景 算法部分：包含 PyTorch、XGBoost 后端部分：使用 Flask 提供简单 API 服务 将算法后端打包成可直接部署的 Docker 镜 …</p>
+        
+        
+        <footer class="article-meta home-list-meta">
+            <div class="home-list-published">
+                <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-calendar-time" width="56" height="56" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <path d="M11.795 21h-6.795a2 2 0 0 1 -2 -2v-12a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v4" />
+  <circle cx="18" cy="18" r="4" />
+  <path d="M15 3v4" />
+  <path d="M7 3v4" />
+  <path d="M3 11h16" />
+  <path d="M18 16.496v1.504l1 1" />
+</svg>
+                <time class="home-list-date" datetime="2025-11-24T17:13:35&#43;08:00">2025年11月24日</time>
+            </div>
+            <div class="home-list-tags" role="group" aria-label="文章标签">
+                <a href="/tags/linux/">#Linux</a><a href="/tags/docker/">#Docker</a>
+            </div>
+        </footer>
+        
+    </div>
+</article>
+
+            
+                <article class="home-list-entry">
+    <div class="article-details">
+        <div class="home-list-heading">
+            <h2 class="article-title home-list-title"><a href="/blog/windows-use/">Windows Scoop包管理，Terminal优化，WSL配置</a></h2>
+            
+        </div><p class="home-list-summary">Here is 傻瓜式补充</p>
+        
+        
+        <footer class="article-meta home-list-meta">
+            <div class="home-list-published">
+                <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-calendar-time" width="56" height="56" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <path d="M11.795 21h-6.795a2 2 0 0 1 -2 -2v-12a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v4" />
+  <circle cx="18" cy="18" r="4" />
+  <path d="M15 3v4" />
+  <path d="M7 3v4" />
+  <path d="M3 11h16" />
+  <path d="M18 16.496v1.504l1 1" />
+</svg>
+                <time class="home-list-date" datetime="2025-10-17T12:42:24&#43;08:00">2025年10月17日</time>
+            </div>
+            <div class="home-list-tags" role="group" aria-label="文章标签">
+                <a href="/tags/windows/">#Windows</a>
+            </div>
+        </footer>
+        
+    </div>
+</article>
+
+            
+                <article class="home-list-entry">
+    <div class="article-details">
+        <div class="home-list-heading">
+            <h2 class="article-title home-list-title"><a href="/blog/2060m-extra/">魔改版RTX 2060 12G装驱动 的傻瓜式补充</a></h2>
+            
+        </div><p class="home-list-summary">Here is 傻瓜式补充</p>
+        
+        
+        <footer class="article-meta home-list-meta">
+            <div class="home-list-published">
+                <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-calendar-time" width="56" height="56" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <path d="M11.795 21h-6.795a2 2 0 0 1 -2 -2v-12a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v4" />
+  <circle cx="18" cy="18" r="4" />
+  <path d="M15 3v4" />
+  <path d="M7 3v4" />
+  <path d="M3 11h16" />
+  <path d="M18 16.496v1.504l1 1" />
+</svg>
+                <time class="home-list-date" datetime="2025-10-14T22:38:24&#43;08:00">2025年10月14日</time>
+            </div>
+            
+        </footer>
+        
+    </div>
+</article>
+
+            
+                <article class="home-list-entry">
+    <div class="article-details">
+        <div class="home-list-heading">
+            <h2 class="article-title home-list-title"><a href="/blog/encrypt/">Hugo 伪加密</a></h2>
+            
+        </div>
+        
+        
+        <footer class="article-meta home-list-meta">
+            <div class="home-list-published">
+                <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-calendar-time" width="56" height="56" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <path d="M11.795 21h-6.795a2 2 0 0 1 -2 -2v-12a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v4" />
+  <circle cx="18" cy="18" r="4" />
+  <path d="M15 3v4" />
+  <path d="M7 3v4" />
+  <path d="M3 11h16" />
+  <path d="M18 16.496v1.504l1 1" />
+</svg>
+                <time class="home-list-date" datetime="2025-05-22T15:38:16&#43;08:00">2025年5月22日</time>
+            </div>
+            <div class="home-list-tags" role="group" aria-label="文章标签">
+                <a href="/tags/hugo/">#Hugo</a>
+            </div>
+        </footer>
+        
+    </div>
+</article>
+
+            
+                <article class="home-list-entry">
+    <div class="article-details">
+        <div class="home-list-heading">
+            <h2 class="article-title home-list-title"><a href="/blog/scatter-in-gnn/">GNN中的scatter离散运算</a></h2>
+            
+        </div><p class="home-list-summary"> 在网易云音乐中打开 PyG中的图神经网络中，scatter和gather运算（离散和聚集）都是非常常见的操作。
+我们以GAT为例，说明scatter在GAT中的应用：一是相似度系数的归一，二是 \(h_i^{’}\) 的加权邻域聚合。
+相似度系数归一
+$$ …</p>
+        
+        
+        <footer class="article-meta home-list-meta">
+            <div class="home-list-published">
+                <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-calendar-time" width="56" height="56" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <path d="M11.795 21h-6.795a2 2 0 0 1 -2 -2v-12a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v4" />
+  <circle cx="18" cy="18" r="4" />
+  <path d="M15 3v4" />
+  <path d="M7 3v4" />
+  <path d="M3 11h16" />
+  <path d="M18 16.496v1.504l1 1" />
+</svg>
+                <time class="home-list-date" datetime="2025-04-21T20:25:21&#43;08:00">2025年4月21日</time>
+            </div>
+            <div class="home-list-tags" role="group" aria-label="文章标签">
+                <a href="/tags/st/">#ST</a>
+            </div>
+        </footer>
+        
+    </div>
+</article>
+
+            
+                <article class="home-list-entry">
+    <div class="article-details">
+        <div class="home-list-heading">
+            <h2 class="article-title home-list-title"><a href="/blog/conda-or-mamba/">Miniforge：Conda solving enviroment终结者</a></h2>
+            
+        </div><p class="home-list-summary">引言 conda在不启用libmamba时下载小包的速度就非常慢，一直 solving enviroment... 容易让人狂躁，更不用说用它来安装 pytorch。
+作为替换，可以在 阿里云的pytorch wheels镜像 上下载需要的pytorch，然后再使用 pip 安装 …</p>
+        
+        
+        <footer class="article-meta home-list-meta">
+            <div class="home-list-published">
+                <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-calendar-time" width="56" height="56" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <path d="M11.795 21h-6.795a2 2 0 0 1 -2 -2v-12a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v4" />
+  <circle cx="18" cy="18" r="4" />
+  <path d="M15 3v4" />
+  <path d="M7 3v4" />
+  <path d="M3 11h16" />
+  <path d="M18 16.496v1.504l1 1" />
+</svg>
+                <time class="home-list-date" datetime="2025-03-19T22:00:16&#43;08:00">2025年3月19日</time>
+            </div>
+            <div class="home-list-tags" role="group" aria-label="文章标签">
+                <a href="/tags/st/">#ST</a>
+            </div>
+        </footer>
+        
+    </div>
+</article>
+
+            
+                <article class="home-list-entry">
+    <div class="article-details">
+        <div class="home-list-heading">
+            <h2 class="article-title home-list-title"><a href="/blog/24-sum/">24年年终总结</a></h2>
+            
+        </div>
+        
+        
+        <footer class="article-meta home-list-meta">
+            <div class="home-list-published">
+                <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-calendar-time" width="56" height="56" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <path d="M11.795 21h-6.795a2 2 0 0 1 -2 -2v-12a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v4" />
+  <circle cx="18" cy="18" r="4" />
+  <path d="M15 3v4" />
+  <path d="M7 3v4" />
+  <path d="M3 11h16" />
+  <path d="M18 16.496v1.504l1 1" />
+</svg>
+                <time class="home-list-date" datetime="2025-03-18T07:00:16&#43;08:00">2025年3月18日</time>
+            </div>
+            <div class="home-list-tags" role="group" aria-label="文章标签">
+                <a href="/tags/%E5%B9%B4%E7%BB%88%E6%80%BB%E7%BB%93/">#年终总结</a>
+            </div>
+        </footer>
+        
+    </div>
+</article>
+
+            
+                <article class="home-list-entry">
+    <div class="article-details">
+        <div class="home-list-heading">
+            <h2 class="article-title home-list-title"><a href="/blog/git-big/">Git 清除.git仓库历史记录中的高存储占用文件</a></h2>
+            
+        </div><p class="home-list-summary">前言 最近使用 Git 管理 Unity 项目，误将 Unity 的Filo Cables包commit&amp;push到仓库中了，折腾半天发现无法撤回，这个包没有导入到 Unity 之前就有12MB+, 对于一个 Git 仓库来说还是太大了，所以需要即时从.git中删除所有相关文件的 …</p>
+        
+        
+        <footer class="article-meta home-list-meta">
+            <div class="home-list-published">
+                <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-calendar-time" width="56" height="56" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <path d="M11.795 21h-6.795a2 2 0 0 1 -2 -2v-12a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v4" />
+  <circle cx="18" cy="18" r="4" />
+  <path d="M15 3v4" />
+  <path d="M7 3v4" />
+  <path d="M3 11h16" />
+  <path d="M18 16.496v1.504l1 1" />
+</svg>
+                <time class="home-list-date" datetime="2025-02-28T22:15:00&#43;08:00">2025年2月28日</time>
+            </div>
+            <div class="home-list-tags" role="group" aria-label="文章标签">
+                <a href="/tags/git/">#Git</a>
+            </div>
+        </footer>
+        
+    </div>
+</article>
+
+            
+        </section>
+        
+        <template data-home-cards>
+            
+                <article class="">
     
     <header class="article-header">
 
@@ -465,7 +803,7 @@
   <path d="M3 11h16" />
   <path d="M18 16.496v1.504l1 1" />
 </svg>
-                    <time class="article-time--published" datetime='2025-12-26T23:44:14&#43;08:00'>Friday, December 26, 2025</time>
+                    <time class="article-time--published" datetime='2025-12-26T23:44:14&#43;08:00'>2025年12月26日</time>
                 
 
                 
@@ -483,8 +821,8 @@
 </header>
 </article>
 
-        
-            <article class="">
+            
+                <article class="">
     
     <header class="article-header">
 
@@ -539,7 +877,7 @@
   <path d="M3 11h16" />
   <path d="M18 16.496v1.504l1 1" />
 </svg>
-                    <time class="article-time--published" datetime='2025-11-27T08:53:55&#43;08:00'>Thursday, November 27, 2025</time>
+                    <time class="article-time--published" datetime='2025-11-27T08:53:55&#43;08:00'>2025年11月27日</time>
                 
 
                 
@@ -557,8 +895,8 @@
 </header>
 </article>
 
-        
-            <article class="">
+            
+                <article class="">
     
     <header class="article-header">
 
@@ -613,7 +951,7 @@
   <path d="M3 11h16" />
   <path d="M18 16.496v1.504l1 1" />
 </svg>
-                    <time class="article-time--published" datetime='2025-11-24T17:13:35&#43;08:00'>Monday, November 24, 2025</time>
+                    <time class="article-time--published" datetime='2025-11-24T17:13:35&#43;08:00'>2025年11月24日</time>
                 
 
                 
@@ -631,8 +969,8 @@
 </header>
 </article>
 
-        
-            <article class="has-image">
+            
+                <article class="has-image">
     
     <header class="article-header">
     <div class="article-image">
@@ -690,7 +1028,7 @@
   <path d="M3 11h16" />
   <path d="M18 16.496v1.504l1 1" />
 </svg>
-                    <time class="article-time--published" datetime='2025-10-17T12:42:24&#43;08:00'>Friday, October 17, 2025</time>
+                    <time class="article-time--published" datetime='2025-10-17T12:42:24&#43;08:00'>2025年10月17日</time>
                 
 
                 
@@ -708,8 +1046,8 @@
 </header>
 </article>
 
-        
-            <article class="">
+            
+                <article class="">
     
     <header class="article-header">
 
@@ -750,7 +1088,7 @@
   <path d="M3 11h16" />
   <path d="M18 16.496v1.504l1 1" />
 </svg>
-                    <time class="article-time--published" datetime='2025-10-14T22:38:24&#43;08:00'>Tuesday, October 14, 2025</time>
+                    <time class="article-time--published" datetime='2025-10-14T22:38:24&#43;08:00'>2025年10月14日</time>
                 
 
                 
@@ -768,8 +1106,8 @@
 </header>
 </article>
 
-        
-            <article class="">
+            
+                <article class="">
     
     <header class="article-header">
 
@@ -817,7 +1155,7 @@
   <path d="M3 11h16" />
   <path d="M18 16.496v1.504l1 1" />
 </svg>
-                    <time class="article-time--published" datetime='2025-05-22T15:38:16&#43;08:00'>Thursday, May 22, 2025</time>
+                    <time class="article-time--published" datetime='2025-05-22T15:38:16&#43;08:00'>2025年5月22日</time>
                 
 
                 
@@ -835,8 +1173,8 @@
 </header>
 </article>
 
-        
-            <article class="has-image">
+            
+                <article class="has-image">
     
     <header class="article-header">
     <div class="article-image">
@@ -890,7 +1228,7 @@
   <path d="M3 11h16" />
   <path d="M18 16.496v1.504l1 1" />
 </svg>
-                    <time class="article-time--published" datetime='2025-04-21T20:25:21&#43;08:00'>Monday, April 21, 2025</time>
+                    <time class="article-time--published" datetime='2025-04-21T20:25:21&#43;08:00'>2025年4月21日</time>
                 
 
                 
@@ -908,8 +1246,8 @@
 </header>
 </article>
 
-        
-            <article class="has-image">
+            
+                <article class="has-image">
     
     <header class="article-header">
     <div class="article-image">
@@ -963,7 +1301,7 @@
   <path d="M3 11h16" />
   <path d="M18 16.496v1.504l1 1" />
 </svg>
-                    <time class="article-time--published" datetime='2025-03-19T22:00:16&#43;08:00'>Wednesday, March 19, 2025</time>
+                    <time class="article-time--published" datetime='2025-03-19T22:00:16&#43;08:00'>2025年3月19日</time>
                 
 
                 
@@ -981,8 +1319,8 @@
 </header>
 </article>
 
-        
-            <article class="has-image">
+            
+                <article class="has-image">
     
     <header class="article-header">
     <div class="article-image">
@@ -1036,7 +1374,7 @@
   <path d="M3 11h16" />
   <path d="M18 16.496v1.504l1 1" />
 </svg>
-                    <time class="article-time--published" datetime='2025-03-18T07:00:16&#43;08:00'>Tuesday, March 18, 2025</time>
+                    <time class="article-time--published" datetime='2025-03-18T07:00:16&#43;08:00'>2025年3月18日</time>
                 
 
                 
@@ -1054,8 +1392,8 @@
 </header>
 </article>
 
-        
-            <article class="has-image">
+            
+                <article class="has-image">
     
     <header class="article-header">
     <div class="article-image">
@@ -1109,7 +1447,7 @@
   <path d="M3 11h16" />
   <path d="M18 16.496v1.504l1 1" />
 </svg>
-                    <time class="article-time--published" datetime='2025-02-28T22:15:00&#43;08:00'>Friday, February 28, 2025</time>
+                    <time class="article-time--published" datetime='2025-02-28T22:15:00&#43;08:00'>2025年2月28日</time>
                 
 
                 
@@ -1127,8 +1465,14 @@
 </header>
 </article>
 
-        
-    </section><nav
+            
+        </template>
+    </div>
+    
+    <script type="module">
+        import { setupHomeView } from "\/ts\/home-view.ba584738ef9a628152dc8733b265acf83e6dc78fe349e0d641aba68c6a37e8ff.js";
+        setupHomeView();
+    </script><nav
         class="pagination"
         role="navigation"
         aria-label="pagination"
@@ -1206,8 +1550,37 @@
             </main>
         </div>
         
-<script type="text/javascript" src="/ts/main.f856840516f7c2ad1769a8f5937e3d08d6cb386e2cd2dd025ae696e0ff207958.js" defer></script><script type="text/javascript" src="/ts/custom.8db08a585fc38f398550e3da73cb5af33d287cffc90e134ee2fa0c5a96ee5148.js" defer></script>
+<script type="text/javascript" src="/ts/main.720078a11022b85e47a7ed64ad3431acb34cd112c5e3bd8e944c63f2051d39ad.js" defer></script><script type="text/javascript" src="/ts/custom.43b2f4b79bc974e5128f88320cf1d9003353daa17b3a79c82e36fe9666e29e35.js" defer></script>
+<dialog class="search-overlay" data-search-overlay
+                data-index="/search/index.json" data-search-page="/search/"
+                aria-labelledby="search-overlay-title">
+                <div class="search-overlay-header">
+                    <div class="search-overlay-field">
+                        <span class="search-overlay-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-search" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <circle cx="10" cy="10" r="7" />
+  <line x1="21" y1="21" x2="15" y2="15" />
+</svg>
 
+
+</span>
+                        <label id="search-overlay-title" class="search-overlay-label" for="search-overlay-input">站内搜索</label>
+                        <input id="search-overlay-input" type="search" data-search-input autofocus autocomplete="off"
+                            placeholder="搜索文章…" maxlength="120">
+                        <button type="button" class="search-overlay-clear" data-search-clear hidden>清除</button>
+                    </div>
+                    <button type="button" class="search-overlay-close" data-search-close aria-label="关闭搜索">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
+                            <path d="m6 6 12 12M18 6 6 18"/>
+                        </svg>
+                    </button>
+                </div>
+                <div class="search-overlay-body">
+                    <p class="search-overlay-status" data-search-status role="status"></p>
+                    <button type="button" class="search-overlay-retry" data-search-retry hidden>重新加载</button>
+                    <div class="article-list--compact search-overlay-results" data-search-results></div>
+                </div>
+            </dialog>
 
     </body>
 </html>

@@ -43,46 +43,45 @@
 <link rel="stylesheet" href="/css/pagination.8a8de11f89ac4ae42dfa7d98876d7cbaf202c7cc84a25ff98a5ffe3a308a64d2.css">
 <script>
     
-    try {
-        const saved = localStorage.getItem('aoi-blog:article-sidebar-width');
-        const width = Number(saved);
-        if (saved !== null && Number.isFinite(width) && width >= 64 && width <= 600) {
-            document.documentElement.style.setProperty('--article-left-sidebar-width', width + 'px');
-            document.documentElement.classList.add('article-sidebar-resizable');
-            if (width < 150) document.documentElement.classList.add('article-sidebar-compact');
-        }
-    } catch (_) {}
+    (() => {
+        let width = 64;
+        try {
+            const saved = localStorage.getItem('aoi-blog:article-sidebar-width');
+            const value = Number(saved);
+            if (saved !== null && Number.isFinite(value) && value >= 64 && value <= 600) width = value;
+        } catch (_) {}
+        document.documentElement.style.setProperty('--article-left-sidebar-width', width + 'px');
+        document.documentElement.classList.add('article-sidebar-resizable');
+        if (width < 150) document.documentElement.classList.add('article-sidebar-compact');
+    })();
 </script>
 
-<link rel="stylesheet" href="/css/sidebar-resize.a5db1151d0816e939a7af87ab7ea1963c96bfa8b9c64c6ad3939c27ea7f40160.css">
+<link rel="stylesheet" href="/css/sidebar-resize.7f21b260f76fd1cdd83434e9bf8041efce99d25b0cab2202cbd2af84763b523d.css">
+
+<link rel="stylesheet" href="/css/search-overlay.e3e1ced9537d099b8a7be593a1fdd76c012dcbb33096621d83077c80456d57f2.css">
 
 
     <script>
+        document.documentElement.classList.add('toc-awaiting-section');
         try {
             if (localStorage.getItem('aoi-blog:toc-visible:' + location.pathname) === 'false') {
                 document.documentElement.classList.add('toc-hidden');
             }
-            if (localStorage.getItem('aoi-blog:zen-mode:' + location.pathname) === 'true') {
-                document.documentElement.classList.add('zen-mode');
-                const tocWidth = Number(localStorage.getItem('aoi-blog:zen-toc-width'));
-                if (tocWidth >= 200 && tocWidth <= 600) {
-                    document.documentElement.style.setProperty('--zen-toc-width', tocWidth + 'px');
-                }
-            }
         } catch (_) {}
     </script>
     
-    <link rel="stylesheet" href="/css/zen-mode.a7a36d6e4bf39d8776ebf01151575e9f74daa0fffb7ebc3fdc5e63daf5250427.css">
+    <link rel="stylesheet" href="/css/zen-mode.7aac44e51cf37bc2aa83c1213395e7746c4058f926ff73121877f034556d7f2f.css">
     
     <link rel="stylesheet" href="/css/code-fold.8b5eeaabe7f3c3906234f20ce50d94da49ccc909231bcd564d4313a18414ceff.css">
     
     <link rel="stylesheet" href="/css/qa.b6bb0c48f09bffa00f66718833269f9626dc417bbb3ec3f782c21ea853bd9a8c.css">
 
 
+<link rel="stylesheet" href="/css/wide-layout.66e00cd919760c952bc139904b3a098ee4ab6e952caaf993f13cc2262fa78e7f.css">
+
     </head>
     <body class="
-    article-page
-    ">
+    article-page reading-page">
     <script>
         (function() {
             const colorSchemeKey = 'StackColorScheme';
@@ -105,189 +104,29 @@
         }
     })();
 </script>
-<div class="container main-container flex on-phone--column extended"><aside class="sidebar left-sidebar sticky ">
-    <button class="hamburger hamburger--spin" type="button" id="toggle-menu" aria-label="切换菜单">
-        <span class="hamburger-box">
-            <span class="hamburger-inner"></span>
-        </span>
-    </button>
-
-    <header>
-        <figure class="site-avatar">
-                <a href="/">
-                    <img src="/img/icon.jpeg" 
-                        width="1080"
-                        height="1080"
-                        class="site-logo"
-                        loading="lazy"
-                        alt="Avatar">
-                </a>
-                
-            </figure>
-        
-        
-        <div class="site-meta">
-            <h1 class="site-name"><a href="/">Aoidayo</a></h1>
-            <h2 class="site-description">语言的界限</h2>
-        </div>
-    </header><ol class="menu-social">
-            
-                <li>
-                    <a 
-                        href='https://space.bilibili.com/23522093'
-                        target="_blank"
-                        title="Bilibili"
-                        rel="me"
-                    >
-                        
-                        
-                            <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-brand-bilibili" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
-  <path d="M6 3l3 4m9 -4l-3 4" />
-  <rect x="2" y="7" width="20" height="14" rx="3" />
-  <path d="M8 12v3m8 -3v3" />
-</svg>
-
-                        
-                    </a>
-                </li>
-            
-                <li>
-                    <a 
-                        href='https://github.com/Aoidayo'
-                        target="_blank"
-                        title="GitHub"
-                        rel="me"
-                    >
-                        
-                        
-                            <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-brand-github" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
-  <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
-  <path d="M9 19c-4.3 1.4 -4.3 -2.5 -6 -3m12 5v-3.5c0 -1 .1 -1.4 -.5 -2c2.8 -.3 5.5 -1.4 5.5 -6a4.6 4.6 0 0 0 -1.3 -3.2a4.2 4.2 0 0 0 -.1 -3.2s-1.1 -.3 -3.5 1.3a12.3 12.3 0 0 0 -6.2 0c-2.4 -1.6 -3.5 -1.3 -3.5 -1.3a4.2 4.2 0 0 0 -.1 3.2a4.6 4.6 0 0 0 -1.3 3.2c0 4.6 2.7 5.7 5.5 6c-.6 .6 -.6 1.2 -.5 2v3.5" />
-</svg>
-
-
-
-                        
-                    </a>
-                </li>
-            
-        </ol><ol class="menu" id="main-menu">
-        
-        
-        
-        <li >
-            <a href='/' >
-                
-                    <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-home" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
-  <path stroke="none" d="M0 0h24v24H0z"/>
-  <polyline points="5 12 3 12 12 3 21 12 19 12" />
-  <path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-7" />
-  <path d="M9 21v-6a2 2 0 0 1 2 -2h2a2 2 0 0 1 2 2v6" />
-</svg>
-
-
-
-                
-                <span>首页</span>
-            </a>
-        </li>
-        
-        
-        <li >
-            <a href='/blog/' >
-                
-                    <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-archive" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
-  <path stroke="none" d="M0 0h24v24H0z"/>
-  <rect x="3" y="4" width="18" height="4" rx="2" />
-  <path d="M5 8v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-10" />
-  <line x1="10" y1="12" x2="14" y2="12" />
-</svg>
-
-
-
-                
-                <span>博客</span>
-            </a>
-        </li>
-        
-        
-        <li >
-            <a href='/travels/' >
-                
-                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a17 17 0 0 1 0 18 17 17 0 0 1 0-18z"/></svg>
-
-                
-                <span>行记</span>
-            </a>
-        </li>
-        
-        
-        <li >
-            <a href='/memos/' >
-                
-                    <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-messages" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
-  <path stroke="none" d="M0 0h24v24H0z"/>
-  <path d="M21 14l-3 -3h-7a1 1 0 0 1 -1 -1v-6a1 1 0 0 1 1 -1h9a1 1 0 0 1 1 1v10" />
-  <path d="M14 15v2a1 1 0 0 1 -1 1h-7l-3 3v-10a1 1 0 0 1 1 -1h2" />
-</svg>
-
-
-
-                
-                <span>时刻</span>
-            </a>
-        </li>
-        
-        
-        <li >
-            <a href='/search/' >
-                
-                    <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-search" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
-  <path stroke="none" d="M0 0h24v24H0z"/>
-  <circle cx="10" cy="10" r="7" />
-  <line x1="21" y1="21" x2="15" y2="15" />
-</svg>
-
-
-
-                
-                <span>搜索</span>
-            </a>
-        </li>
-        
-        <li class="menu-bottom-section">
-            <ol class="menu">
-
-                
-                    <li id="dark-mode-toggle">
-                        <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-toggle-left" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
-  <path stroke="none" d="M0 0h24v24H0z"/>
-  <circle cx="8" cy="12" r="2" />
-  <rect x="2" y="6" width="20" height="12" rx="6" />
-</svg>
-
-
-
-                        <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-toggle-right" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
-  <path stroke="none" d="M0 0h24v24H0z"/>
-  <circle cx="16" cy="12" r="2" />
-  <rect x="2" y="6" width="20" height="12" rx="6" />
-</svg>
-
-
-
-                        <span>暗色模式</span>
-                    </li>
-                
-            </ol>
-        </li>
-    </ol>
-</aside>
-
+<div class="container main-container flex on-phone--column extended">
     
 
             <main class="main full-width">
+    <div class="reading-article-start">
+        <div class="reading-topbar">
+            <a class="reading-home" href="/"><span aria-hidden="true">←</span> 返回首页</a>
+            
     
+        <button id="dark-mode-toggle" class="reading-control reading-theme-toggle" type="button" data-reading-theme-toggle
+            aria-label="暗色模式" aria-pressed="false" title="切换深浅色">
+            <svg class="reading-theme-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20.9 13.3a9 9 0 0 1-10.2-10.2 9 9 0 1 0 10.2 10.2Z" />
+            </svg>
+            <svg class="reading-theme-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+                <circle cx="12" cy="12" r="4" />
+                <path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5" />
+            </svg>
+        </button>
+    
+
+        </div>
+        
 <article class="main-article">
     <header class="article-header">
 
@@ -322,15 +161,10 @@
   <path d="M3 11h16" />
   <path d="M18 16.496v1.504l1 1" />
 </svg>
-                    <time class="article-time--published" datetime='2026-10-06T12:00:00&#43;08:00'>Tuesday, October 6, 2026</time>
+                    <time class="article-time--published" datetime='2026-10-06T12:00:00&#43;08:00'>2026年10月6日</time>
                 
 
                 
-                    <button id="zen-mode-toggle" class="reading-control zen-mode-toggle" type="button" aria-pressed="false" aria-label="开启专注阅读" title="开启专注阅读">
-                        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M8 3H5a2 2 0 0 0-2 2v3m13-5h3a2 2 0 0 1 2 2v3M3 16v3a2 2 0 0 0 2 2h3m13-5v3a2 2 0 0 1-2 2h-3" />
-                        </svg>
-                    </button>
                     
                     
                 
@@ -352,7 +186,7 @@
     <section class="article-content">
     
     
-        <div class="hugo-encrypt-box" data-hugo-encrypt><script type="application/json">{"v":1,"iterations":150000,"salt":"Q1tGEfXSq5pkUvDEDC1hjQ==","iv":"FN6uO0TmnjCX4QHl","ciphertext":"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","id":"R-iCFRXQXQcoJxcNj6Z--O","kind":"article","prompt":"请输入密码"}</script></div>
+        <div class="hugo-encrypt-box" data-hugo-encrypt><script type="application/json">{"v":1,"iterations":150000,"salt":"X9bWHRbEcfnCbIHW8IhLhw==","iv":"LhsT+Zf4fL5PkpxR","ciphertext":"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","id":"R-iCFRXQXQcoJxcNj6Z--O","kind":"article","prompt":"请输入密码"}</script></div>
 </section>
 
 
@@ -402,6 +236,16 @@
 </script>
     
 </article>
+
+    </div>
+    
+    <button class="reading-back-top" type="button" data-reading-back-top aria-label="回到顶部" title="回到顶部" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 20V4m-6 6 6-6 6 6" />
+        </svg>
+        <span class="reading-back-top-label">回到顶部</span>
+    </button>
+
 
     
 
@@ -461,8 +305,37 @@
             </main>
         </div>
         
-<script type="text/javascript" src="/ts/main.f856840516f7c2ad1769a8f5937e3d08d6cb386e2cd2dd025ae696e0ff207958.js" defer></script><script type="text/javascript" src="/ts/custom.8db08a585fc38f398550e3da73cb5af33d287cffc90e134ee2fa0c5a96ee5148.js" defer></script>
+<script type="text/javascript" src="/ts/main.720078a11022b85e47a7ed64ad3431acb34cd112c5e3bd8e944c63f2051d39ad.js" defer></script><script type="text/javascript" src="/ts/custom.43b2f4b79bc974e5128f88320cf1d9003353daa17b3a79c82e36fe9666e29e35.js" defer></script>
+<dialog class="search-overlay" data-search-overlay
+                data-index="/search/index.json" data-search-page="/search/"
+                aria-labelledby="search-overlay-title">
+                <div class="search-overlay-header">
+                    <div class="search-overlay-field">
+                        <span class="search-overlay-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-search" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <circle cx="10" cy="10" r="7" />
+  <line x1="21" y1="21" x2="15" y2="15" />
+</svg>
 
+
+</span>
+                        <label id="search-overlay-title" class="search-overlay-label" for="search-overlay-input">站内搜索</label>
+                        <input id="search-overlay-input" type="search" data-search-input autofocus autocomplete="off"
+                            placeholder="搜索文章…" maxlength="120">
+                        <button type="button" class="search-overlay-clear" data-search-clear hidden>清除</button>
+                    </div>
+                    <button type="button" class="search-overlay-close" data-search-close aria-label="关闭搜索">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
+                            <path d="m6 6 12 12M18 6 6 18"/>
+                        </svg>
+                    </button>
+                </div>
+                <div class="search-overlay-body">
+                    <p class="search-overlay-status" data-search-status role="status"></p>
+                    <button type="button" class="search-overlay-retry" data-search-retry hidden>重新加载</button>
+                    <div class="article-list--compact search-overlay-results" data-search-results></div>
+                </div>
+            </dialog>
 
     </body>
 </html>

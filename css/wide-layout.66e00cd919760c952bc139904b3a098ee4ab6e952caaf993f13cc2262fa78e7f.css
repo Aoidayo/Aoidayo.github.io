@@ -1,0 +1,42 @@
+@media (min-width: 1600px) {
+    html {
+        /* Grow Stack's rem typography gradually while retaining the browser's font preference. */
+        font-size: clamp(62.5%, calc(62.5% + (100vw - 1600px) / 280), 85%);
+    }
+
+    :root {
+        --main-top-padding: 5rem;
+        --section-separation: 4rem;
+        --container-padding: 2rem;
+        --card-padding: 3rem;
+        --small-card-padding: 2.5rem;
+        --card-border-radius: 1rem;
+        --menu-icon-separation: 4rem;
+        --spacing-xs: .5rem;
+        --spacing-sm: 1rem;
+        --spacing-md: 1.5rem;
+        --spacing-lg: 2rem;
+        --spacing-xl: 2.5rem;
+        --spacing-2xl: 3rem;
+        --spacing-3xl: 4rem;
+        --article-image-height: 25rem;
+        --article-compact-image-size: 6rem;
+        --widget-icon-size: 3.2rem;
+    }
+
+    .main-container.container.extended { max-width: 153.6rem; }
+    .main-container.container.compact { max-width: 128rem; }
+
+    /* Match the compact rail to its scaled avatar without changing the saved width. */
+    html.article-sidebar-resizable.article-sidebar-compact:not(.zen-mode) .main-container > .left-sidebar {
+        --compact-rail-width: min(max(var(--article-left-sidebar-width, 64px), 6.4rem), var(--left-sidebar-max-width));
+        flex-basis: var(--compact-rail-width);
+        width: var(--compact-rail-width);
+        max-width: var(--compact-rail-width);
+    }
+
+    .left-sidebar #main-menu li svg {
+        width: 2rem;
+        height: 2rem;
+    }
+}
