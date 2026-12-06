@@ -250,10 +250,6 @@ html[data-scheme="dark"] .reading-theme-sun { display: block; }
         max-height: min(75vh, calc(100dvh - var(--main-top-padding) - var(--reading-toc-offset) - 10.4rem));
     }
 
-    html.toc-awaiting-section:not(.toc-manually-open) .reading-page.has-toc .main-container > .right-sidebar {
-        display: none;
-    }
-
     .reading-toc-actions .reading-back-top-slot {
         width: 3.2rem;
         height: 3.2rem;
