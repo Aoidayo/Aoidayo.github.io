@@ -1,0 +1,797 @@
+<!DOCTYPE html>
+<html lang="zh-CN" dir="ltr">
+    <head><meta charset='utf-8'>
+<meta name='viewport' content='width=device-width, initial-scale=1'><meta name='description' content="远程Linux上使用codex-cli和app-server，本地通过codex &amp; chatgpt的二合一客户端使用的一些个人偏好记录。\napp-server注意点 codex-cli大家都很熟悉了，这里就不再介绍了。\napp-server的一个问题，在切号的时候会遇到，通过 Codex 桌面客户端远程启动的 App Server 可能不受Codex Daemon 管理，导致无法通过 codex app-server daemon stop或 codex app-server daemon restart 命令控制其生命周期。\n因此，可以先在 Linux 服务器上初始化并启动受 Daemon 管理的 App Server，再通过 Codex 桌面客户端建立远程连接。至少可以解决一部分app server is running but is not managed by codex app-server daemon问题。\n# 首次初始化app-server，如果你已经有了，不要执行 codex app-server daemon bootstrap # codex app-server daemon start codex app-server daemon stop codex app-server daemon restart codex app-server daemon version 远程连接的切号与排错 Codex的远程连接通过在linux上安装codex-cli和app-server的方式进行。切号过程比较麻烦，这里简单做下记录。\nLinux服务器上运行Codex Server，通过本地Codex客户端远程连接，切换账号时仅通过codex-cli来执行codex logout和codex login，正在运行的app-server仍然可能会使用旧账号的认证信息。所以需要先终止app-server后，再在codex-cli中完成退出登录和device auth登录的切号流程，此时才能算切号成功。\n">
+<title>【个人向】codex在远程Linux上的使用</title>
+
+
+<link rel="canonical" href="https://blog.aoidayo.site/blog/codex-remote-use/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&display=swap">
+<link rel="stylesheet" href="/css/stack.css">
+<meta property='og:title' content="【个人向】codex在远程Linux上的使用">
+<meta property='og:description' content="远程Linux上使用codex-cli和app-server，本地通过codex &amp; chatgpt的二合一客户端使用的一些个人偏好记录。\napp-server注意点 codex-cli大家都很熟悉了，这里就不再介绍了。\napp-server的一个问题，在切号的时候会遇到，通过 Codex 桌面客户端远程启动的 App Server 可能不受Codex Daemon 管理，导致无法通过 codex app-server daemon stop或 codex app-server daemon restart 命令控制其生命周期。\n因此，可以先在 Linux 服务器上初始化并启动受 Daemon 管理的 App Server，再通过 Codex 桌面客户端建立远程连接。至少可以解决一部分app server is running but is not managed by codex app-server daemon问题。\n# 首次初始化app-server，如果你已经有了，不要执行 codex app-server daemon bootstrap # codex app-server daemon start codex app-server daemon stop codex app-server daemon restart codex app-server daemon version 远程连接的切号与排错 Codex的远程连接通过在linux上安装codex-cli和app-server的方式进行。切号过程比较麻烦，这里简单做下记录。\nLinux服务器上运行Codex Server，通过本地Codex客户端远程连接，切换账号时仅通过codex-cli来执行codex logout和codex login，正在运行的app-server仍然可能会使用旧账号的认证信息。所以需要先终止app-server后，再在codex-cli中完成退出登录和device auth登录的切号流程，此时才能算切号成功。\n">
+<meta property='og:url' content='https://blog.aoidayo.site/blog/codex-remote-use/'>
+<meta property='og:site_name' content='Aoidayo'>
+<meta property='og:type' content='article'><meta property='article:section' content='Blog' /><meta property='article:tag' content='AI' /><meta property='article:published_time' content='2026-03-02T19:58:04&#43;08:00'/><meta property='article:modified_time' content='2026-03-02T19:58:04&#43;08:00'/>
+<meta name="twitter:title" content="【个人向】codex在远程Linux上的使用">
+<meta name="twitter:description" content="远程Linux上使用codex-cli和app-server，本地通过codex &amp; chatgpt的二合一客户端使用的一些个人偏好记录。\napp-server注意点 codex-cli大家都很熟悉了，这里就不再介绍了。\napp-server的一个问题，在切号的时候会遇到，通过 Codex 桌面客户端远程启动的 App Server 可能不受Codex Daemon 管理，导致无法通过 codex app-server daemon stop或 codex app-server daemon restart 命令控制其生命周期。\n因此，可以先在 Linux 服务器上初始化并启动受 Daemon 管理的 App Server，再通过 Codex 桌面客户端建立远程连接。至少可以解决一部分app server is running but is not managed by codex app-server daemon问题。\n# 首次初始化app-server，如果你已经有了，不要执行 codex app-server daemon bootstrap # codex app-server daemon start codex app-server daemon stop codex app-server daemon restart codex app-server daemon version 远程连接的切号与排错 Codex的远程连接通过在linux上安装codex-cli和app-server的方式进行。切号过程比较麻烦，这里简单做下记录。\nLinux服务器上运行Codex Server，通过本地Codex客户端远程连接，切换账号时仅通过codex-cli来执行codex logout和codex login，正在运行的app-server仍然可能会使用旧账号的认证信息。所以需要先终止app-server后，再在codex-cli中完成退出登录和device auth登录的切号流程，此时才能算切号成功。\n">
+    <link rel="shortcut icon" href="/img/hugo.ico" />
+
+      <script async src="https://www.googletagmanager.com/gtag/js?id=G-L93JFY81SM"></script>
+      <script>
+        var doNotTrack = false;
+        if ( true ) {
+          var dnt = (navigator.doNotTrack || window.doNotTrack || navigator.msDoNotTrack);
+          var doNotTrack = (dnt == "1" || dnt == "yes");
+        }
+        if (!doNotTrack) {
+          window.dataLayer = window.dataLayer || [];
+          function gtag(){dataLayer.push(arguments);}
+          gtag('js', new Date());
+          gtag('config', 'G-L93JFY81SM');
+        }
+      </script><link rel="stylesheet" href="/css/hugo-encrypt.css">
+<script defer src="/js/hugo-encrypt.js"></script>
+
+<link rel="stylesheet" href="/css/article-cards.b080cabaf953a42572d57b393859fd71f47e44f0f445ed7e7c029fcee0564db3.css">
+
+<link rel="stylesheet" href="/css/section-description.3e856706ed4cf491b0c198b4d0bfef11967e8909f47b8a133477548fb5cfb477.css">
+
+<link rel="stylesheet" href="/css/pagination.8a8de11f89ac4ae42dfa7d98876d7cbaf202c7cc84a25ff98a5ffe3a308a64d2.css">
+<script>
+    
+    (() => {
+        let width = 64;
+        try {
+            const saved = localStorage.getItem('aoi-blog:article-sidebar-width');
+            const value = Number(saved);
+            if (saved !== null && Number.isFinite(value) && value >= 64 && value <= 600) width = value;
+        } catch (_) {}
+        document.documentElement.style.setProperty('--article-left-sidebar-width', width + 'px');
+        document.documentElement.classList.add('article-sidebar-resizable');
+        if (width < 150) document.documentElement.classList.add('article-sidebar-compact');
+    })();
+</script>
+
+<link rel="stylesheet" href="/css/sidebar-resize.7f21b260f76fd1cdd83434e9bf8041efce99d25b0cab2202cbd2af84763b523d.css">
+
+<link rel="stylesheet" href="/css/search-overlay.e3e1ced9537d099b8a7be593a1fdd76c012dcbb33096621d83077c80456d57f2.css">
+
+
+    <script>
+        try {
+            if (localStorage.getItem('aoi-blog:toc-visible:' + location.pathname) === 'false') {
+                document.documentElement.classList.add('toc-hidden');
+            }
+        } catch (_) {}
+    </script>
+    
+    <link rel="stylesheet" href="/css/zen-mode.19e8328a6204d7e2b1cee408dc1c1328fbcd500e50295bf8c94a61edc00afe55.css">
+    
+    <link rel="stylesheet" href="/css/code-fold.8b5eeaabe7f3c3906234f20ce50d94da49ccc909231bcd564d4313a18414ceff.css">
+    
+    <link rel="stylesheet" href="/css/qa.b6bb0c48f09bffa00f66718833269f9626dc417bbb3ec3f782c21ea853bd9a8c.css">
+
+
+<link rel="stylesheet" href="/css/wide-layout.66e00cd919760c952bc139904b3a098ee4ab6e952caaf993f13cc2262fa78e7f.css">
+
+    </head>
+    <body class="
+    article-page reading-page has-toc">
+    <script>
+        (function() {
+            const colorSchemeKey = 'StackColorScheme';
+            if(!localStorage.getItem(colorSchemeKey)){
+                localStorage.setItem(colorSchemeKey, "auto");
+            }
+        })();
+    </script><script>
+    (function() {
+        const colorSchemeKey = 'StackColorScheme';
+        const colorSchemeItem = localStorage.getItem(colorSchemeKey);
+        const supportDarkMode = window.matchMedia('(prefers-color-scheme: dark)').matches === true;
+
+        if (colorSchemeItem == 'dark' || colorSchemeItem === 'auto' && supportDarkMode) {
+            
+
+            document.documentElement.dataset.scheme = 'dark';
+        } else {
+            document.documentElement.dataset.scheme = 'light';
+        }
+    })();
+</script>
+<div class="container main-container flex on-phone--column extended">
+    
+        
+        <aside class="sidebar right-sidebar sticky">
+            <div class="reading-toc-header">
+                <h2 id="reading-toc-title" class="reading-toc-title">目录</h2>
+                <div class="reading-toc-actions">
+                    
+    
+        <button id="dark-mode-toggle" class="reading-control reading-theme-toggle" type="button" data-reading-theme-toggle
+            aria-label="暗色模式" aria-pressed="false" title="切换深浅色">
+            <svg class="reading-theme-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20.9 13.3a9 9 0 0 1-10.2-10.2 9 9 0 1 0 10.2 10.2Z" />
+            </svg>
+            <svg class="reading-theme-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+                <circle cx="12" cy="12" r="4" />
+                <path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5" />
+            </svg>
+        </button>
+    
+
+                    <div class="reading-back-top-slot">
+    <button class="reading-back-top" type="button" data-reading-back-top aria-label="回到顶部" title="回到顶部" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 20V4m-6 6 6-6 6 6" />
+        </svg>
+        <span class="reading-back-top-label">回到顶部</span>
+    </button>
+</div>
+                    <button class="reading-control reading-toc-toggle" type="button" data-toc-toggle
+                        aria-expanded="true" aria-controls="TableOfContents" aria-label="隐藏目录" title="隐藏目录">
+                        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+                            <path d="M4 6h16M4 12h12M4 18h8" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+            <nav class="toc-nav reading-toc-list" id="TableOfContents" aria-labelledby="reading-toc-title">
+                
+  <ul>
+    <li><a href="#可能会出现的报错一览">可能会出现的报错一览</a>
+      <ul>
+        <li><a href="#app-server终止出错">app-server终止出错</a></li>
+        <li><a href="#最新模型不显示">最新模型不显示</a></li>
+      </ul>
+    </li>
+  </ul>
+
+  <ul>
+    <li><a href="#cc-switch">CC Switch</a></li>
+    <li><a href="#magpie">magpie</a>
+      <ul>
+        <li><a href="#安装">安装</a></li>
+        <li><a href="#添加中转站并使用">添加中转站并使用</a></li>
+        <li><a href="#routing-group">routing group</a></li>
+      </ul>
+    </li>
+  </ul>
+
+            </nav>
+        </aside>
+    
+
+            <main class="main full-width">
+    <div class="reading-article-start">
+        <div class="reading-topbar">
+            <a class="reading-home" href="/"><span aria-hidden="true">←</span> 返回首页</a>
+            
+        </div>
+        
+<article class="main-article">
+    <header class="article-header">
+
+    <div class="article-details">
+    
+
+    <div class="article-title-wrapper">
+        <h2 class="article-title">
+            <a href="/blog/codex-remote-use/">【个人向】codex在远程Linux上的使用</a>
+        </h2>
+
+        
+    </div>
+
+    
+    
+    
+    
+    
+
+    
+    <footer class="article-meta">
+        
+            <div class="inline-meta">
+                
+                    <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-calendar-time" width="56" height="56" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <path d="M11.795 21h-6.795a2 2 0 0 1 -2 -2v-12a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v4" />
+  <circle cx="18" cy="18" r="4" />
+  <path d="M15 3v4" />
+  <path d="M7 3v4" />
+  <path d="M3 11h16" />
+  <path d="M18 16.496v1.504l1 1" />
+</svg>
+                    <time class="article-time--published" datetime='2026-03-02T19:58:04&#43;08:00'>2026年3月2日</time>
+                
+
+                
+                    
+                    <button id="toc-mode-toggle" class="reading-control toc-mode-toggle" type="button" data-toc-toggle aria-expanded="true" aria-label="隐藏目录" title="隐藏目录" aria-controls="TableOfContents article-inline-toc">
+                        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+                            <path d="M3 4h3m3 0h12M3 12h3m3 0h12M3 20h3m3 0h12" />
+                        </svg>
+                    </button>
+                    
+                    
+                
+                
+            </div>
+        
+
+        
+
+        
+    </footer>
+    
+</div>
+
+</header>
+
+    
+    <aside class="article-toc" id="article-inline-toc">
+        <details>
+            <summary>
+                <div class="article-toc-title">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon-tabler icons-tabler-outline icon-tabler-chevron-right"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M9 6l6 6l-6 6" /></svg>
+                    <span>目录</span>
+                </div>
+            </summary>
+            <nav class="toc-nav reading-toc-list" aria-label="目录">
+                
+  <ul>
+    <li><a href="#可能会出现的报错一览">可能会出现的报错一览</a>
+      <ul>
+        <li><a href="#app-server终止出错">app-server终止出错</a></li>
+        <li><a href="#最新模型不显示">最新模型不显示</a></li>
+      </ul>
+    </li>
+  </ul>
+
+  <ul>
+    <li><a href="#cc-switch">CC Switch</a></li>
+    <li><a href="#magpie">magpie</a>
+      <ul>
+        <li><a href="#安装">安装</a></li>
+        <li><a href="#添加中转站并使用">添加中转站并使用</a></li>
+        <li><a href="#routing-group">routing group</a></li>
+      </ul>
+    </li>
+  </ul>
+
+            </nav>
+        </details>
+    </aside>
+    
+
+    <section class="article-content">
+    
+    
+    <p>远程Linux上使用codex-cli和app-server，本地通过codex &amp; chatgpt的二合一客户端使用的一些个人偏好记录。</p>
+<h1 id="app-server注意点">app-server注意点
+</h1><p>codex-cli大家都很熟悉了，这里就不再介绍了。</p>
+<p>app-server的一个问题，在切号的时候会遇到，通过 Codex 桌面客户端远程启动的 App Server 可能不受Codex Daemon 管理，导致无法通过 <code>codex app-server daemon stop</code>或 <code>codex app-server daemon restart</code>
+命令控制其生命周期。</p>
+<p>因此，可以先在 Linux 服务器上初始化并启动受 Daemon
+管理的 App Server，再通过 Codex 桌面客户端建立远程连接。至少可以解决一部分<code>app server is running but is not managed by codex app-server daemon</code>问题。</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl"><span class="c1"># 首次初始化app-server，如果你已经有了，不要执行</span>
+</span></span><span class="line"><span class="cl">codex app-server daemon bootstrap
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="c1"># </span>
+</span></span><span class="line"><span class="cl">codex app-server daemon start
+</span></span><span class="line"><span class="cl">codex app-server daemon stop
+</span></span><span class="line"><span class="cl">codex app-server daemon restart
+</span></span><span class="line"><span class="cl">codex app-server daemon version
+</span></span></code></pre></div><h1 id="远程连接的切号与排错">远程连接的切号与排错
+</h1><p>Codex的远程连接通过在linux上安装codex-cli和app-server的方式进行。切号过程比较麻烦，这里简单做下记录。</p>
+<p>Linux服务器上运行Codex Server，通过本地Codex客户端远程连接，切换账号时仅通过codex-cli来执行<code>codex logout</code>和<code>codex login</code>，正在运行的app-server仍然可能会使用旧账号的认证信息。所以需要先终止app-server后，再在codex-cli中完成退出登录和device auth登录的切号流程，此时才能算切号成功。</p>
+
+    <blockquote>
+        <p>openai内部开发人员belike👈🤣👉：我们都是一个号用到天荒地老的，哪用考虑切号的事情。</p>
+
+    </blockquote>
+<p><u>主流程</u></p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl"><span class="c1"># 停止codex的app-server</span>
+</span></span><span class="line"><span class="cl">codex app-server daemon stop
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="c1"># 退出登录</span>
+</span></span><span class="line"><span class="cl">codex <span class="nb">logout</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="c1"># --device-auth 在本地浏览器上完成新账号授权，在没有浏览器的终端服务器上执行</span>
+</span></span><span class="line"><span class="cl"><span class="c1"># 打开网页后，输入终端上显示的onetime code</span>
+</span></span><span class="line"><span class="cl">codex login --device-auth
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">codex app-server daemon start
+</span></span></code></pre></div><h2 id="可能会出现的报错一览">可能会出现的报错一览
+</h2><h3 id="app-server终止出错">app-server终止出错
+</h3><p>如果<code>codex app-server daemon stop</code>报错：</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-go" data-lang="go"><span class="line"><span class="cl"><span class="nx">Error</span><span class="p">:</span><span class="w"> </span><span class="nx">app</span><span class="w"> </span><span class="nx">server</span><span class="w"> </span><span class="nx">is</span><span class="w"> </span><span class="nx">running</span><span class="w"> </span><span class="nx">but</span><span class="w"> </span><span class="nx">is</span><span class="w"> </span><span class="nx">not</span><span class="w"> </span><span class="nx">managed</span><span class="w"> </span><span class="nx">by</span><span class="w"> </span><span class="nx">codex</span><span class="w"> </span><span class="nx">app</span><span class="o">-</span><span class="nx">server</span><span class="w"> </span><span class="nx">daemon</span><span class="w">
+</span></span></span></code></pre></div><p>是因为 Codex Desktop 通过 SSH 启动的 app-server 不受 daemon 管理，导致 <code>stop</code> 和 <code>restart</code> 命令无法正常执行。</p>
+<p>这也是官方 GitHub 中已有反馈的问题，<a class="link" href="https://github.com/openai/codex/issues/24542?utm_source=chatgpt.com"  target="_blank" rel="noopener"
+    >Codex Desktop remote proxy respawns unmanaged app-server and blocks daemon bootstrap · Issue #24542 · openai/codex</a> 。</p>
+<p>先断开本地codex desktop与远程服务器的连接，然后在服务器上执行账号退出和重新登录。</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl"><span class="c1"># 查看相关进程</span>
+</span></span><span class="line"><span class="cl">pgrep -af <span class="s1">&#39;codex.*app-server&#39;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="c1"># 结束当前用户的 app-server 相关进程</span>
+</span></span><span class="line"><span class="cl">pkill -u <span class="s2">&#34;</span><span class="k">$(</span>id -u<span class="k">)</span><span class="s2">&#34;</span> -f <span class="s1">&#39;codex.*app-server&#39;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="c1"># 再次确认</span>
+</span></span><span class="line"><span class="cl">pgrep -af <span class="s1">&#39;codex.*app-server&#39;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="c1"># 切换账号</span>
+</span></span><span class="line"><span class="cl">codex <span class="nb">logout</span>
+</span></span><span class="line"><span class="cl">codex login --device-auth
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="c1"># 检查登录状态</span>
+</span></span><span class="line"><span class="cl">codex login status
+</span></span></code></pre></div><h3 id="最新模型不显示">最新模型不显示
+</h3><p>2026/12/7记录的问题，但是很早之前就发现了，不过之前因为6.1也已经够好用了没咋在意，其实在github上也早有人发现了：<a class="link" href="https://github.com/openai/codex/issues/63424"  target="_blank" rel="noopener"
+    >Issue #63424</a></p>
+<p>希望以后官方能解决吧。</p>
+<p>问题：Codex的本地客户端更新后支持了GPT-6.2，但是远程连接Linxu服务器中的Codex Cli和 app-server没有更新，不支持6.2模型，只能显示6.1及之前的模型。同时即使codex-cli更新，但是后台运行的app-server仍然是旧版本，也只能显示6.1及之前的模型。</p>
+<p>解决方法是：更新codex-cli后，再更新app server，之后就可以看见codex的本地客户端中可以正常显示远程连接中支持的6.2模型，没有问题了。</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl"><span class="c1"># codex cli更新</span>
+</span></span><span class="line"><span class="cl">codex update
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="c1"># app server更新</span>
+</span></span><span class="line"><span class="cl">codex app-server daemon update --from-cli --yes
+</span></span><span class="line"><span class="cl">codex app-server daemon restart
+</span></span><span class="line"><span class="cl">codex app-server daemon version
+</span></span></code></pre></div><h1 id="工具">工具
+</h1><h2 id="cc-switch">CC Switch
+</h2><p>算是非常知名的切号工具了，win/mac上都能使用，需要GUI图形环境。</p>
+<p>不过鲜有人知的是cc switch也有第三方做的<a class="link" href="https://github.com/newbdez33/ccsw?utm_source=chatgpt.com"  target="_blank" rel="noopener"
+    >全终端版</a>ccsw，支持在Linux纯终端上进行 Codex 与 Claude Code 的多账号管理、额度查询、终端切号以及Web 远程管理。对于linux纯终端用户也是十分友好，可惜是个人开发者维护的，不知道能维护多久。</p>
+<h2 id="magpie">magpie
+</h2><p><a class="link" href="https://github.com/yetone/magpie"  target="_blank" rel="noopener"
+    >yetone/magpie：汇集你付费的所有方案</a></p>
+<p>我现在用的比较多的，推荐替换ccsw使用。</p>
+<p>模型分流，自动切换，任意客户端和任意provider的整合。</p>
+<p>这个最好的是，官方支持linux纯终端的使用，配置完成后可以划routing model，使用api中转站在5h/周限额见底后兜底使用。</p>
+<h3 id="安装">安装
+</h3><p>安装纯终端版本</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl"><span class="c1"># 安装纯终端版本</span>
+</span></span><span class="line"><span class="cl">curl -fsSL https://usemagpie.ai/install.sh <span class="p">|</span> sh -s -- --tui
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="c1"># 打开终端管理界面</span>
+</span></span><span class="line"><span class="cl">magpie tui
+</span></span></code></pre></div><h3 id="添加中转站并使用">添加中转站并使用
+</h3><p>添加自定义api需要自定义Provider，添加provider后切换到provider模式，同时重启codex-app-server。</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl"><span class="c1"># 1、添加自定义Provider</span>
+</span></span><span class="line"><span class="cl">magpie provider add <span class="s2">&#34;MyAPI&#34;</span> <span class="se">\
+</span></span></span><span class="line"><span class="cl">  <span class="nv">url</span><span class="o">=</span>https://api.example.com/v1 <span class="se">\
+</span></span></span><span class="line"><span class="cl">  <span class="nv">key</span><span class="o">=</span>sk-你的密钥 
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="c1"># 2、查看所有供应商</span>
+</span></span><span class="line"><span class="cl">magpie providers
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="c1"># 3、拉取mapi的所有模型列表</span>
+</span></span><span class="line"><span class="cl">magpie provider models myapi
+</span></span><span class="line"><span class="cl"><span class="c1"># or</span>
+</span></span><span class="line"><span class="cl">magpie provider refresh myapi
+</span></span><span class="line"><span class="cl"><span class="c1"># 查看所有模型</span>
+</span></span><span class="line"><span class="cl">magpie models
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="c1"># 刷新模型列表的定时命令</span>
+</span></span><span class="line"><span class="cl"><span class="c1"># 每 6 小时刷新</span>
+</span></span><span class="line"><span class="cl">magpie provider refresh-every myapi 6h
+</span></span><span class="line"><span class="cl"><span class="c1"># 每天刷新</span>
+</span></span><span class="line"><span class="cl">magpie provider refresh-every myapi 1d
+</span></span><span class="line"><span class="cl"><span class="c1"># 禁用自动刷新</span>
+</span></span><span class="line"><span class="cl">magpie provider refresh-every myapi off
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="c1"># -- magpie网关启动</span>
+</span></span><span class="line"><span class="cl"><span class="c1"># 4、容器内没有完整的systemd，使用这个 启动magpie后台服务</span>
+</span></span><span class="line"><span class="cl">nohup magpie serve &gt; ~/magpie.log 2&gt;<span class="p">&amp;</span><span class="m">1</span> <span class="p">&amp;</span>
+</span></span><span class="line"><span class="cl">magpie healthcheck
+</span></span><span class="line"><span class="cl">tail -f ~/magpie.log
+</span></span><span class="line"><span class="cl"><span class="c1"># 非容器，可以注册systemd的时候</span>
+</span></span><span class="line"><span class="cl">magpie daemon install
+</span></span><span class="line"><span class="cl">magpie daemon status
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="c1"># 5、切换api模式</span>
+</span></span><span class="line"><span class="cl">magpie codex myapi/gpt-6.2-sol
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="c1"># 6、重启app-server</span>
+</span></span><span class="line"><span class="cl">codex app-server daemon restart
+</span></span></code></pre></div><p>切换回gpt的订阅模式：</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">magpie codex default
+</span></span><span class="line"><span class="cl">codex app-server daemon restart
+</span></span></code></pre></div><p>查看当前使用模式</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">magpie codex
+</span></span></code></pre></div><p><img alt="image" data-title-escaped="remote结合magpie使用" loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="https://blog-image.aoidayo.site/blog/codex-remote/image-20261207210927-1vj5ch8.png" title="remote结合magpie使用"></p>
+<h3 id="routing-group">routing group
+</h3><p>magpie的另外一个重要功能，路由组（Routing Group），将多个模型或供应商组合为一个逻辑模型，并按照配置的路由策略处理请求。</p>
+<p>路由策略分为好几种：smart、order、rotate、usage和pace。我们主要使用的就是smart和order。</p>
+<p>默认的routing路由策略是smart，默认的会话粘滞策略是stays=auto，优先使用仍有额度且最早重置额度的订阅。</p>
+<p>介绍一下<strong>order group</strong>，其实最主要使用的还是smart，选routing就可以了。</p>
+<p><img alt="assets/image-20261207213830-4w4da1e.png" data-title-escaped="routing group for codex" loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="https://blog-image.aoidayo.site/blog/codex-remote/image-20261207213830-4w4da1e.png" title="routing group for codex"></p>
+<p>顺序路由组，按照指定顺序使用模型，失败后尝试后续模型。</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">magpie group add <span class="s2">&#34;codex-fallback&#34;</span> <span class="se">\
+</span></span></span><span class="line"><span class="cl">  <span class="nv">models</span><span class="o">=</span>codex/gpt-6.2-sol,myapi/gpt-6.2-sol <span class="se">\
+</span></span></span><span class="line"><span class="cl">  <span class="nv">routing</span><span class="o">=</span>order
+</span></span><span class="line"><span class="cl"><span class="c1"># models全名使用 magpie models看</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">magpie codex group/codex-fallback
+</span></span><span class="line"><span class="cl">codex app-server daemon restart
+</span></span></code></pre></div><p>优先消耗订阅额度，当额度耗尽、限流或者符合fallback条件时，切换为myapi的gpt6.2sol中转站使用。</p>
+
+    
+</section>
+
+
+    <footer class="article-meta article-footer">
+    
+    <section class="article-tags">
+        
+            <a href="/tags/ai/">AI</a>
+        
+    </section>
+
+
+    </footer>
+
+
+    
+        <link 
+                rel="stylesheet" 
+                href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css"integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI&#43;WdtXRGWt2kTvGFasHpSy3SV"crossorigin="anonymous"
+            ><script 
+                src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG&#43;vnGctmUb0ZY0l8"crossorigin="anonymous"
+                defer
+                >
+            </script><script 
+                src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"integrity="sha384-&#43;VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4&#43;/RRE05"crossorigin="anonymous"
+                defer
+                >
+            </script><script>
+    window.addEventListener("DOMContentLoaded", () => {
+        const elementsToRender = [".main-article", ".widget--toc"];
+
+        elementsToRender.forEach(selector => {
+            const element = document.querySelector(selector);
+            if (element) {
+                renderMathInElement(element, {
+                    delimiters: [
+                        { left: "$$", right: "$$", display: true },
+                        { left: "$", right: "$", display: false },
+                        { left: "\\(", right: "\\)", display: false },
+                        { left: "\\[", right: "\\]", display: true }
+                    ],
+                    ignoredClasses: ["gist"]
+                });
+            }
+        });
+    });
+</script>
+    
+</article>
+
+    </div>
+    
+
+    
+
+    
+
+
+     
+    
+    
+        
+
+        <link rel="stylesheet" href="/css/aoi-comments.9692cc9503528b26c47ecd4004e68a335b5beed86f40e56cd44802087a62323c.css" integrity="sha256-lpLMlQNSiybEfs1ABOaKM1tb7thvQOVs1EgCCHpiMjw=">
+        <section id="discussion" class="aoi-comments" aria-labelledby="discussion-heading"
+            data-aoi-comments data-api-origin="https://comment.aoidayo.site:5232" data-page-key="/blog/codex-remote-use/"
+            data-consent-required="false">
+            <h2 id="discussion-heading" class="aoi-comment-heading">评论</h2>
+            <div class="aoi-comment-card">
+    <div data-aoi-feedback></div>
+    <noscript>请启用 JavaScript 以查看评论。</noscript>
+    <div data-aoi-status role="status" aria-live="polite"></div>
+    <div data-aoi-content></div>
+</div>
+<template data-aoi-icon="github"><svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-brand-github" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+  <path d="M9 19c-4.3 1.4 -4.3 -2.5 -6 -3m12 5v-3.5c0 -1 .1 -1.4 -.5 -2c2.8 -.3 5.5 -1.4 5.5 -6a4.6 4.6 0 0 0 -1.3 -3.2a4.2 4.2 0 0 0 -.1 -3.2s-1.1 -.3 -3.5 1.3a12.3 12.3 0 0 0 -6.2 0c-2.4 -1.6 -3.5 -1.3 -3.5 -1.3a4.2 4.2 0 0 0 -.1 3.2a4.6 4.6 0 0 0 -1.3 3.2c0 4.6 2.7 5.7 5.5 6c-.6 .6 -.6 1.2 -.5 2v3.5" />
+</svg>
+
+
+</template>
+<template data-aoi-icon="messages"><svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-messages" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <path d="M21 14l-3 -3h-7a1 1 0 0 1 -1 -1v-6a1 1 0 0 1 1 -1h9a1 1 0 0 1 1 1v10" />
+  <path d="M14 15v2a1 1 0 0 1 -1 1h-7l-3 3v-10a1 1 0 0 1 1 -1h2" />
+</svg>
+
+
+</template>
+<template data-aoi-icon="reaction">
+    <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 20a8 8 0 1 1 7.7-10.2M8.5 13.5a4 4 0 0 0 5 1.6M9 9.5h.01m5.5 0h.01M18 13v7m-3.5-3.5h7"/>
+    </svg>
+</template>
+
+        </section>
+        <script type="text/javascript" src="/ts/aoiComments.f28a519678bb41db6ffe98539bc9ad3917d0dc71d2242de61ee4dbea3e1e8124.js" integrity="sha256-8opRlni7Qdtv/phTm8mtORfQ3HHSJC3mHuTb6j4egSQ=" fetchpriority="low" async></script>
+
+    
+
+    <footer class="site-footer">
+    <section class="copyright">
+        &copy; 
+        
+        2026 Aoidayo
+    </section>
+    
+    <section class="powerby">
+        使用 <a href="https://gohugo.io/" target="_blank" rel="noopener">Hugo</a> 构建 <br />
+        主题 <b><a href="https://github.com/CaiJimmy/hugo-theme-stack" target="_blank" rel="noopener" data-version="4.0.3">Stack</a></b> 由 <a href="https://jimmycai.com" target="_blank" rel="noopener">Jimmy</a> 设计<br />扩展参考 <a href="https://github.com/senshinya" target="_blank" rel="noopener">senshinya</a> 实现<br /><a href="/blog/blog-history/">博客变更日志</a>
+    </section>
+</footer>
+
+
+    <script type="module">
+    import { prepareArticleImages, articlePhotoPadding, compactPhotoLayout, articlePhotoFrame, articlePhotoCaption, articlePhotoMaxZoom } from '\/ts\/article-image-viewer.55b6e9f35723cd1c40ca2ab17e34e687c005908045f71557f21ea4290b7cdc40.js';
+
+    const article = document.querySelector('.article-content');
+    const styles = new Map();
+    function loadStyle(href) {
+        if (styles.has(href)) return styles.get(href);
+        const ready = new Promise((resolve, reject) => {
+            const link = document.createElement('link');
+            link.rel = 'stylesheet';
+            link.href = href;
+            link.onload = resolve;
+            link.onerror = () => { styles.delete(href); link.remove(); reject(); };
+            document.head.append(link);
+        });
+        styles.set(href, ready);
+        return ready;
+    }
+
+    let loading, core;
+    function loadCore() {
+        if (!core) {
+            core = import("https:\/\/cdn.jsdelivr.net\/npm\/photoswipe@5.4.4\/dist\/photoswipe.esm.min.js").catch(error => {
+                core = undefined;
+                throw error;
+            });
+        }
+        return core;
+    }
+    const warmCore = () => { void loadCore().catch(() => {}); };
+    function prepare(container) {
+        if (!prepareArticleImages(container) || loading) return;
+        loading = Promise.all([
+            import("https:\/\/cdn.jsdelivr.net\/npm\/photoswipe@5.4.4\/dist\/photoswipe-lightbox.esm.min.js"),
+            loadStyle("https:\/\/cdn.jsdelivr.net\/npm\/photoswipe@5.4.4\/dist\/photoswipe.css"),
+            loadStyle('\/css\/article-photo-viewer.488660a875db276f0cd0ea863a042ba9e4f853be47160050da44f7d2b2515c8e.css')
+        ]).then(([{ default: PhotoSwipeLightbox }]) => {
+            const lightbox = new PhotoSwipeLightbox({
+                gallery: article,
+                children: 'a.image-link[data-pswp-width][data-pswp-height]',
+                mainClass: 'article-photo-viewer',
+                bgOpacity: 1,
+                paddingFn: articlePhotoPadding,
+                
+                getViewportSizeFn: (_options, viewer) => ({
+                    x: viewer.element?.clientWidth || window.innerWidth,
+                    y: viewer.element?.clientHeight || window.innerHeight
+                }),
+                
+                
+                showHideAnimationType: 'none',
+                wheelToZoom: true,
+                maxZoomLevel: ({ fit }) => articlePhotoMaxZoom(fit, { x: window.innerWidth, y: window.innerHeight }),
+                pinchToClose: false,
+                zoom: false,
+                arrowPrev: false,
+                arrowNext: false,
+                counter: false,
+                loop: false,
+                returnFocus: false,
+                closeTitle: '关闭图片预览',
+                pswpModule: loadCore
+            });
+            let returnTarget;
+            lightbox.on('beforeOpen', () => {
+                const viewer = lightbox.pswp;
+                const { element } = viewer.getItemData(viewer.options.index ?? 0);
+                returnTarget = element instanceof HTMLElement ? element : document.activeElement;
+            });
+            lightbox.on('destroy', () => {
+                const target = returnTarget;
+                returnTarget = undefined;
+                queueMicrotask(() => {
+                    if (target instanceof HTMLElement && target.isConnected) target.focus({ preventScroll: true });
+                });
+            });
+            const syncZoomState = () => {
+                const viewer = lightbox.pswp;
+                const slide = viewer.currSlide;
+                viewer.element.classList.toggle('article-photo-zoomed',
+                    Boolean(slide && slide.currZoomLevel > slide.zoomLevels.initial * 1.01));
+            };
+            const syncStage = () => {
+                const viewer = lightbox.pswp;
+                const { viewportSize: viewport, currSlide } = viewer;
+                const { top, right, bottom, left } = articlePhotoFrame(viewport, currSlide?.data);
+                const css = viewer.element.style;
+                css.setProperty('--article-photo-clip', `inset(${top}px ${right}px ${bottom}px ${left}px)`);
+                const compact = viewport.x <= 1000;
+                viewer.element.classList.toggle('article-photo-compact', compact);
+                if (compact) {
+                    const { captionTop, captionDockTop, captionHeight } = compactPhotoLayout(viewport, currSlide?.data);
+                    css.setProperty('--article-photo-caption-top', captionTop + 'px');
+                    css.setProperty('--article-photo-caption-dock-top', captionDockTop + 'px');
+                    css.setProperty('--article-photo-caption-height', captionHeight + 'px');
+                }
+                syncZoomState();
+            };
+            lightbox.on('viewportSize', syncStage);
+            lightbox.on('change', syncStage);
+            lightbox.on('zoomPanUpdate', ({ slide }) => {
+                if (slide === lightbox.pswp.currSlide) syncZoomState();
+            });
+            lightbox.on('openingAnimationEnd', () => {
+                lightbox.pswp.element.classList.add('article-photo-stage-active');
+            });
+            lightbox.on('closingAnimationStart', () => {
+                lightbox.pswp.element.classList.remove('article-photo-stage-active');
+            });
+            lightbox.on('wheel', event => {
+                const viewer = lightbox.pswp;
+                const rect = viewer.element.getBoundingClientRect();
+                const viewport = viewer.viewportSize;
+                const frame = articlePhotoFrame(viewport, viewer.currSlide?.data);
+                const x = event.originalEvent.clientX - rect.left;
+                const y = event.originalEvent.clientY - rect.top;
+                if (x < frame.left || x > viewport.x - frame.right || y < frame.top || y > viewport.y - frame.bottom) {
+                    event.preventDefault();
+                }
+            });
+            lightbox.on('uiRegister', () => {
+                lightbox.pswp.ui.registerElement({
+                    name: 'article-photo-pagination',
+                    order: 1,
+                    appendTo: 'bar',
+                    onInit(element, viewer) {
+                        element.setAttribute('role', 'group');
+                        element.setAttribute('aria-label', '翻阅图片');
+                        const button = (label, direction, navigate) => {
+                            const el = document.createElement('button');
+                            el.type = 'button';
+                            el.className = 'article-photo-page-button ' + direction;
+                            el.setAttribute('aria-label', label);
+                            el.title = label;
+                            el.addEventListener('click', navigate);
+                            return el;
+                        };
+                        const prev = button('上一张', 'is-prev', () => viewer.prev());
+                        const next = button('下一张', 'is-next', () => viewer.next());
+                        const count = document.createElement('span');
+                        count.className = 'article-photo-count';
+                        element.append(prev, count, next);
+                        const sync = () => {
+                            const total = viewer.getNumItems();
+                            count.textContent = `${viewer.currIndex + 1} / ${total}`;
+                            prev.disabled = viewer.currIndex <= 0;
+                            next.disabled = viewer.currIndex >= total - 1;
+                            prev.hidden = next.hidden = total < 2;
+                        };
+                        viewer.on('change', sync);
+                        sync();
+                    }
+                });
+                for (const [name, label, symbol, factor, order] of [
+                    ['article-zoom-out', '缩小图片', '−', 1 / 1.25, 8],
+                    ['article-zoom-in', '放大图片', '+', 1.25, 9]
+                ]) {
+                    lightbox.pswp.ui.registerElement({
+                        name, order, ariaLabel: label, title: label, isButton: true, html: symbol,
+                        onInit(button, viewer) {
+                            const sync = () => {
+                                const slide = viewer.currSlide;
+                                const limit = factor > 1 ? slide?.zoomLevels.max : slide?.zoomLevels.min;
+                                button.disabled = !slide?.isZoomable() || Math.abs(slide.currZoomLevel - limit) < 0.001;
+                            };
+                            viewer.on('change', sync);
+                            viewer.on('zoomPanUpdate', ({ slide }) => {
+                                if (slide === viewer.currSlide) sync();
+                            });
+                            sync();
+                        },
+                        onClick(_event, _button, viewer) {
+                            const slide = viewer.currSlide;
+                            if (!slide) return;
+                            const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+                            slide.zoomTo(slide.currZoomLevel * factor, undefined, reducedMotion ? 0 : 145);
+                        }
+                    });
+                }
+                lightbox.pswp.ui.registerElement({
+                    name: 'article-photo-notes',
+                    order: 9,
+                    appendTo: 'root',
+                    onInit(element, viewer) {
+                        const label = document.createElement('h2');
+                        label.setAttribute('aria-live', 'polite');
+                        element.append(label);
+                        const sync = () => {
+                            const caption = articlePhotoCaption(viewer.currSlide?.data.element);
+                            label.textContent = caption;
+                            element.hidden = !caption;
+                        };
+                        viewer.on('change', sync);
+                        sync();
+                    }
+                });
+            });
+            lightbox.init();
+            
+            const warmOnIntent = event => {
+                if (!(event.target instanceof Element) || !event.target.closest('a.image-link')) return;
+                article.removeEventListener('pointerover', warmOnIntent);
+                article.removeEventListener('focusin', warmOnIntent);
+                warmCore();
+            };
+            article.addEventListener('pointerover', warmOnIntent);
+            article.addEventListener('focusin', warmOnIntent);
+            if ('requestIdleCallback' in window) requestIdleCallback(warmCore, { timeout: 1800 });
+        }).catch(() => { loading = undefined; }); 
+    }
+
+    if (article) {
+        prepare(article);
+        article.addEventListener('hugo-encrypt:unlocked', event => {
+            if (event.target instanceof HTMLElement) prepare(event.target);
+        });
+    }
+</script>
+
+    
+
+            </main>
+        </div>
+        
+<script type="text/javascript" src="/ts/main.8915d9178cf2b9e990d45c008ae2f4ecfa2e31b38c825922bf1cdae85a286c9a.js" defer></script><script type="text/javascript" src="/ts/custom.58dcc0521ae3cec22f7a0a0f843b709ad92e24de4fd977b61a3baeb8e90494d7.js" defer></script>
+<dialog class="search-overlay" data-search-overlay
+                data-index="/search/index.json" data-search-page="/search/"
+                aria-labelledby="search-overlay-title">
+                <div class="search-overlay-header">
+                    <div class="search-overlay-field">
+                        <span class="search-overlay-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-search" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <circle cx="10" cy="10" r="7" />
+  <line x1="21" y1="21" x2="15" y2="15" />
+</svg>
+
+
+</span>
+                        <label id="search-overlay-title" class="search-overlay-label" for="search-overlay-input">站内搜索</label>
+                        <input id="search-overlay-input" type="search" data-search-input autofocus autocomplete="off"
+                            placeholder="搜索文章…" maxlength="120">
+                        <button type="button" class="search-overlay-clear" data-search-clear hidden>清除</button>
+                    </div>
+                    <button type="button" class="search-overlay-close" data-search-close aria-label="关闭搜索">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
+                            <path d="m6 6 12 12M18 6 6 18"/>
+                        </svg>
+                    </button>
+                </div>
+                <div class="search-overlay-body">
+                    <p class="search-overlay-status" data-search-status role="status"></p>
+                    <button type="button" class="search-overlay-retry" data-search-retry hidden>重新加载</button>
+                    <div class="article-list--compact search-overlay-results" data-search-results></div>
+                </div>
+            </dialog>
+
+    </body>
+</html>
