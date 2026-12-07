@@ -290,10 +290,14 @@
 </span></span></code></pre></div><h1 id="远程连接的切号与排错">远程连接的切号与排错
 </h1><p>Codex的远程连接通过在linux上安装codex-cli和app-server的方式进行。切号过程比较麻烦，这里简单做下记录。</p>
 <p>Linux服务器上运行Codex Server，通过本地Codex客户端远程连接，切换账号时仅通过codex-cli来执行<code>codex logout</code>和<code>codex login</code>，正在运行的app-server仍然可能会使用旧账号的认证信息。所以需要先终止app-server后，再在codex-cli中完成退出登录和device auth登录的切号流程，此时才能算切号成功。</p>
-
-    <blockquote>
-        <p>openai内部开发人员belike👈🤣👉：我们都是一个号用到天荒地老的，哪用考虑切号的事情。</p>
-
+<blockquote class="alert alert-tip">
+        <div class="alert-header">
+            <span class="alert-icon">💡</span>
+            <span class="alert-title">提示</span>
+        </div>
+        <div class="alert-body">
+            <p>openai内部开发人员belike👈🤣👉：我们都是一个号用到天荒地老的，哪用考虑切号的事情。</p>
+        </div>
     </blockquote>
 <p><u>主流程</u></p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl"><span class="c1"># 停止codex的app-server</span>
