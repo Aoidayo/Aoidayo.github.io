@@ -143,21 +143,27 @@
             <nav class="toc-nav reading-toc-list" id="TableOfContents" aria-labelledby="reading-toc-title">
                 
   <ul>
-    <li><a href="#可能会出现的报错一览">可能会出现的报错一览</a>
+    <li><a href="#app-server注意点">app-server注意点</a></li>
+    <li><a href="#远程连接的切号与排错">远程连接的切号与排错</a>
       <ul>
-        <li><a href="#app-server终止出错">app-server终止出错</a></li>
-        <li><a href="#最新模型不显示">最新模型不显示</a></li>
+        <li><a href="#可能会出现的报错一览">可能会出现的报错一览</a>
+          <ul>
+            <li><a href="#app-server终止出错">app-server终止出错</a></li>
+            <li><a href="#最新模型不显示">最新模型不显示</a></li>
+          </ul>
+        </li>
       </ul>
     </li>
-  </ul>
-
-  <ul>
-    <li><a href="#cc-switch">CC Switch</a></li>
-    <li><a href="#magpie">magpie</a>
+    <li><a href="#工具">工具</a>
       <ul>
-        <li><a href="#安装">安装</a></li>
-        <li><a href="#添加中转站并使用">添加中转站并使用</a></li>
-        <li><a href="#routing-group">routing group</a></li>
+        <li><a href="#cc-switch">CC Switch</a></li>
+        <li><a href="#magpie">magpie</a>
+          <ul>
+            <li><a href="#安装">安装</a></li>
+            <li><a href="#添加中转站并使用">添加中转站并使用</a></li>
+            <li><a href="#routing-group">routing group</a></li>
+          </ul>
+        </li>
       </ul>
     </li>
   </ul>
@@ -245,21 +251,27 @@
             <nav class="toc-nav reading-toc-list" aria-label="目录">
                 
   <ul>
-    <li><a href="#可能会出现的报错一览">可能会出现的报错一览</a>
+    <li><a href="#app-server注意点">app-server注意点</a></li>
+    <li><a href="#远程连接的切号与排错">远程连接的切号与排错</a>
       <ul>
-        <li><a href="#app-server终止出错">app-server终止出错</a></li>
-        <li><a href="#最新模型不显示">最新模型不显示</a></li>
+        <li><a href="#可能会出现的报错一览">可能会出现的报错一览</a>
+          <ul>
+            <li><a href="#app-server终止出错">app-server终止出错</a></li>
+            <li><a href="#最新模型不显示">最新模型不显示</a></li>
+          </ul>
+        </li>
       </ul>
     </li>
-  </ul>
-
-  <ul>
-    <li><a href="#cc-switch">CC Switch</a></li>
-    <li><a href="#magpie">magpie</a>
+    <li><a href="#工具">工具</a>
       <ul>
-        <li><a href="#安装">安装</a></li>
-        <li><a href="#添加中转站并使用">添加中转站并使用</a></li>
-        <li><a href="#routing-group">routing group</a></li>
+        <li><a href="#cc-switch">CC Switch</a></li>
+        <li><a href="#magpie">magpie</a>
+          <ul>
+            <li><a href="#安装">安装</a></li>
+            <li><a href="#添加中转站并使用">添加中转站并使用</a></li>
+            <li><a href="#routing-group">routing group</a></li>
+          </ul>
+        </li>
       </ul>
     </li>
   </ul>
@@ -273,8 +285,8 @@
     
     
     <p>远程Linux上使用codex-cli和app-server，本地通过codex &amp; chatgpt的二合一客户端使用的一些个人偏好记录。</p>
-<h1 id="app-server注意点">app-server注意点
-</h1><p>codex-cli大家都很熟悉了，这里就不再介绍了。</p>
+<h2 id="app-server注意点">app-server注意点
+</h2><p>codex-cli大家都很熟悉了，这里就不再介绍了。</p>
 <p>app-server的一个问题，在切号的时候会遇到，通过 Codex 桌面客户端远程启动的 App Server 可能不受Codex Daemon 管理，导致无法通过 <code>codex app-server daemon stop</code>或 <code>codex app-server daemon restart</code>
 命令控制其生命周期。</p>
 <p>因此，可以先在 Linux 服务器上初始化并启动受 Daemon
@@ -287,8 +299,8 @@
 </span></span><span class="line"><span class="cl">codex app-server daemon stop
 </span></span><span class="line"><span class="cl">codex app-server daemon restart
 </span></span><span class="line"><span class="cl">codex app-server daemon version
-</span></span></code></pre></div><h1 id="远程连接的切号与排错">远程连接的切号与排错
-</h1><p>Codex的远程连接通过在linux上安装codex-cli和app-server的方式进行。切号过程比较麻烦，这里简单做下记录。</p>
+</span></span></code></pre></div><h2 id="远程连接的切号与排错">远程连接的切号与排错
+</h2><p>Codex的远程连接通过在linux上安装codex-cli和app-server的方式进行。切号过程比较麻烦，这里简单做下记录。</p>
 <p>Linux服务器上运行Codex Server，通过本地Codex客户端远程连接，切换账号时仅通过codex-cli来执行<code>codex logout</code>和<code>codex login</code>，正在运行的app-server仍然可能会使用旧账号的认证信息。所以需要先终止app-server后，再在codex-cli中完成退出登录和device auth登录的切号流程，此时才能算切号成功。</p>
 <blockquote class="alert alert-tip">
         <div class="alert-header">
@@ -311,9 +323,9 @@
 </span></span><span class="line"><span class="cl">codex login --device-auth
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl">codex app-server daemon start
-</span></span></code></pre></div><h2 id="可能会出现的报错一览">可能会出现的报错一览
-</h2><h3 id="app-server终止出错">app-server终止出错
-</h3><p>如果<code>codex app-server daemon stop</code>报错：</p>
+</span></span></code></pre></div><h3 id="可能会出现的报错一览">可能会出现的报错一览
+</h3><h4 id="app-server终止出错">app-server终止出错
+</h4><p>如果<code>codex app-server daemon stop</code>报错：</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-go" data-lang="go"><span class="line"><span class="cl"><span class="nx">Error</span><span class="p">:</span><span class="w"> </span><span class="nx">app</span><span class="w"> </span><span class="nx">server</span><span class="w"> </span><span class="nx">is</span><span class="w"> </span><span class="nx">running</span><span class="w"> </span><span class="nx">but</span><span class="w"> </span><span class="nx">is</span><span class="w"> </span><span class="nx">not</span><span class="w"> </span><span class="nx">managed</span><span class="w"> </span><span class="nx">by</span><span class="w"> </span><span class="nx">codex</span><span class="w"> </span><span class="nx">app</span><span class="o">-</span><span class="nx">server</span><span class="w"> </span><span class="nx">daemon</span><span class="w">
 </span></span></span></code></pre></div><p>是因为 Codex Desktop 通过 SSH 启动的 app-server 不受 daemon 管理，导致 <code>stop</code> 和 <code>restart</code> 命令无法正常执行。</p>
 <p>这也是官方 GitHub 中已有反馈的问题，<a class="link" href="https://github.com/openai/codex/issues/24542?utm_source=chatgpt.com"  target="_blank" rel="noopener"
@@ -334,8 +346,8 @@
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl"><span class="c1"># 检查登录状态</span>
 </span></span><span class="line"><span class="cl">codex login status
-</span></span></code></pre></div><h3 id="最新模型不显示">最新模型不显示
-</h3><p>2026/12/7记录的问题，但是很早之前就发现了，不过之前因为6.1也已经够好用了没咋在意，其实在github上也早有人发现了：<a class="link" href="https://github.com/openai/codex/issues/63424"  target="_blank" rel="noopener"
+</span></span></code></pre></div><h4 id="最新模型不显示">最新模型不显示
+</h4><p>2026/12/7记录的问题，但是很早之前就发现了，不过之前因为6.1也已经够好用了没咋在意，其实在github上也早有人发现了：<a class="link" href="https://github.com/openai/codex/issues/63424"  target="_blank" rel="noopener"
     >Issue #63424</a></p>
 <p>希望以后官方能解决吧。</p>
 <p>问题：Codex的本地客户端更新后支持了GPT-6.2，但是远程连接Linxu服务器中的Codex Cli和 app-server没有更新，不支持6.2模型，只能显示6.1及之前的模型。同时即使codex-cli更新，但是后台运行的app-server仍然是旧版本，也只能显示6.1及之前的模型。</p>
@@ -347,26 +359,26 @@
 </span></span><span class="line"><span class="cl">codex app-server daemon update --from-cli --yes
 </span></span><span class="line"><span class="cl">codex app-server daemon restart
 </span></span><span class="line"><span class="cl">codex app-server daemon version
-</span></span></code></pre></div><h1 id="工具">工具
-</h1><h2 id="cc-switch">CC Switch
-</h2><p>算是非常知名的切号工具了，win/mac上都能使用，需要GUI图形环境。</p>
+</span></span></code></pre></div><h2 id="工具">工具
+</h2><h3 id="cc-switch">CC Switch
+</h3><p>算是非常知名的切号工具了，win/mac上都能使用，需要GUI图形环境。</p>
 <p>不过鲜有人知的是cc switch也有第三方做的<a class="link" href="https://github.com/newbdez33/ccsw?utm_source=chatgpt.com"  target="_blank" rel="noopener"
     >全终端版</a>ccsw，支持在Linux纯终端上进行 Codex 与 Claude Code 的多账号管理、额度查询、终端切号以及Web 远程管理。对于linux纯终端用户也是十分友好，可惜是个人开发者维护的，不知道能维护多久。</p>
-<h2 id="magpie">magpie
-</h2><p><a class="link" href="https://github.com/yetone/magpie"  target="_blank" rel="noopener"
+<h3 id="magpie">magpie
+</h3><p><a class="link" href="https://github.com/yetone/magpie"  target="_blank" rel="noopener"
     >yetone/magpie：汇集你付费的所有方案</a></p>
 <p>我现在用的比较多的，推荐替换ccsw使用。</p>
 <p>模型分流，自动切换，任意客户端和任意provider的整合。</p>
 <p>这个最好的是，官方支持linux纯终端的使用，配置完成后可以划routing model，使用api中转站在5h/周限额见底后兜底使用。</p>
-<h3 id="安装">安装
-</h3><p>安装纯终端版本</p>
+<h4 id="安装">安装
+</h4><p>安装纯终端版本</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl"><span class="c1"># 安装纯终端版本</span>
 </span></span><span class="line"><span class="cl">curl -fsSL https://usemagpie.ai/install.sh <span class="p">|</span> sh -s -- --tui
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl"><span class="c1"># 打开终端管理界面</span>
 </span></span><span class="line"><span class="cl">magpie tui
-</span></span></code></pre></div><h3 id="添加中转站并使用">添加中转站并使用
-</h3><p>添加自定义api需要自定义Provider，添加provider后切换到provider模式，同时重启codex-app-server。</p>
+</span></span></code></pre></div><h4 id="添加中转站并使用">添加中转站并使用
+</h4><p>添加自定义api需要自定义Provider，添加provider后切换到provider模式，同时重启codex-app-server。</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl"><span class="c1"># 1、添加自定义Provider</span>
 </span></span><span class="line"><span class="cl">magpie provider add <span class="s2">&#34;MyAPI&#34;</span> <span class="se">\
 </span></span></span><span class="line"><span class="cl">  <span class="nv">url</span><span class="o">=</span>https://api.example.com/v1 <span class="se">\
@@ -410,8 +422,8 @@
 </span></span></code></pre></div><p>查看当前使用模式</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">magpie codex
 </span></span></code></pre></div><p><img alt="image" data-title-escaped="remote结合magpie使用" loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="https://blog-image.aoidayo.site/blog/codex-remote/image-20261207210927-1vj5ch8.png" title="remote结合magpie使用"></p>
-<h3 id="routing-group">routing group
-</h3><p>magpie的另外一个重要功能，路由组（Routing Group），将多个模型或供应商组合为一个逻辑模型，并按照配置的路由策略处理请求。</p>
+<h4 id="routing-group">routing group
+</h4><p>magpie的另外一个重要功能，路由组（Routing Group），将多个模型或供应商组合为一个逻辑模型，并按照配置的路由策略处理请求。</p>
 <p>路由策略分为好几种：smart、order、rotate、usage和pace。我们主要使用的就是smart和order。</p>
 <p>默认的routing路由策略是smart，默认的会话粘滞策略是stays=auto，优先使用仍有额度且最早重置额度的订阅。</p>
 <p>介绍一下<strong>order group</strong>，其实最主要使用的还是smart，选routing就可以了。</p>
