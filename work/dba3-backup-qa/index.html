@@ -452,7 +452,9 @@ xtra 后续进行增量备份需要从 from_lsn = 100,000 开始，到redo log�
 <p><strong>Q：什么是FTWRL？FTWRL在备份工具中的作用是什么？什么是备份锁Backup Lock？</strong></p>
 <p>FTWRL 获取全局读锁，会短暂阻塞所有DML、DDL操作，直到FTWRL释放。</p>
 <p>FTWRL的作用？保证ReadView和记录Binlog位点的一致性，避免不一致导致的binlog位点记录不准确，PITR重放时丢失特定事务的binlog/重复重放binlog。</p>
-<p><img alt="c1fa98fb578d20feebf1610c70983aa1" loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="assets/c1fa98fb578d20feebf1610c70983aa1-20261020154343-sio71l7.jpeg"></p>
+<p>
+<img alt="c1fa98fb578d20feebf1610c70983aa1" loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="assets/c1fa98fb578d20feebf1610c70983aa1-20261020154343-sio71l7.jpeg">
+</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-sql" data-lang="sql"><span class="line"><span class="cl"><span class="c1">-- 短暂全局读锁，阻止新的写事务提交，方便确定一个一致性快照点
 </span></span></span><span class="line"><span class="cl"><span class="n">FLUSH</span><span class="w"> </span><span class="n">TABLES</span><span class="w"> </span><span class="k">WITH</span><span class="w"> </span><span class="k">READ</span><span class="w"> </span><span class="k">LOCK</span><span class="p">;</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">

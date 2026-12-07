@@ -501,7 +501,9 @@ apps   https://github.com/kkzzhizhou/scoop-apps   2025/10/15 12:40:54     14810
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl"><span class="n">scoop</span> <span class="n">reset</span> <span class="n">hugo</span><span class="nv">@0</span><span class="p">.</span><span class="py">140</span><span class="p">.</span><span class="py">2</span>
 </span></span></code></pre></div><p>以文件夹符号链接的方式，引用当前使用的 hugo 版本：
-<img loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="./assets/windows%E5%8C%85%E7%AE%A1%E7%90%86%E5%99%A8-20251016102255.png"></p>
+
+<img loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="./assets/windows%E5%8C%85%E7%AE%A1%E7%90%86%E5%99%A8-20251016102255.png">
+</p>
 
     <blockquote>
         <p>删除旧版本软件，scoop 更新软件不会将旧版移除，只是将创建一个链接指向新版本。</p>
@@ -637,7 +639,9 @@ pwsh --version
 <p>2、使用 scoop 升级 powershell</p>
 <pre tabindex="0"><code>scoop install powershell
 </code></pre><p>3、启用 powershell
-<img loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="./assets/windows%E5%8C%85%E7%AE%A1%E7%90%86%E5%99%A8-20251016110643.png"></p>
+
+<img loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="./assets/windows%E5%8C%85%E7%AE%A1%E7%90%86%E5%99%A8-20251016110643.png">
+</p>
 <p>在启动处将其设置为默认配置文件</p>
 <h3 id="启动速度优化">启动速度优化
 </h3><p>1、查看 PowerShell 配置文件
@@ -692,7 +696,9 @@ conda init 后启动 powershell 速度慢的问题：</p>
 <h3 id="自动补全">自动补全
 </h3><p>1、自动补全
 这里输入 h，向右即可自动补全
-<img loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="./assets/windows%E5%8C%85%E7%AE%A1%E7%90%86%E5%99%A8-20251017102922.png"></p>
+
+<img loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="./assets/windows%E5%8C%85%E7%AE%A1%E7%90%86%E5%99%A8-20251017102922.png">
+</p>
 <p>2、开启补全配置</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-powershell" data-lang="powershell"><span class="line"><span class="cl"><span class="nb">Set-PSReadLineKeyHandler</span> <span class="n">-Key</span> <span class="n">Tab</span> <span class="n">-Function</span> <span class="n">MenuComplete</span>
 </span></span><span class="line"><span class="cl"><span class="nb">Set-PSReadLineKeyHandler</span> <span class="n">-Key</span> <span class="n">Tab</span> <span class="n">-Function</span> <span class="n">Complete</span>
@@ -1067,7 +1073,9 @@ Run &#39;sudo D:\software\scoop\apps\openssh\current\uninstall-sshd.ps1&#39; to 
 OpenSSH SSH Server 服务正在启动 ..
 OpenSSH SSH Server 服务已经启动成功。
 </code></pre><p>2、开启防火墙
-<img loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="./assets/windows%E5%8C%85%E7%AE%A1%E7%90%86%E5%99%A8-20251016123000.png"></p>
+
+<img loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="./assets/windows%E5%8C%85%E7%AE%A1%E7%90%86%E5%99%A8-20251016123000.png">
+</p>
 <p>3、连接测试</p>
 <pre tabindex="0"><code>PS C:\Users\aoi&gt; x tping 192.168.10.4:22
 - I|tping: Target -&gt; [host=192.168.10.4] [port=22]
@@ -1153,7 +1161,9 @@ netsh interface portproxy delete v4tov4 listenport=23 listenaddress=0.0.0.0
 netsh interface portproxy show v4tov4
 </code></pre><p>连接测试</p>
 <pre tabindex="0"><code>ssh -p 23 root@192.168.10.4
-</code></pre><p><img loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="./assets/windows%E5%8C%85%E7%AE%A1%E7%90%86%E5%99%A8-20251016190243.png"></p>
+</code></pre><p>
+<img loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="./assets/windows%E5%8C%85%E7%AE%A1%E7%90%86%E5%99%A8-20251016190243.png">
+</p>
 <h4 id="2windows10">（2）windows10
 </h4><blockquote class="alert alert-success">
         <div class="alert-header">
@@ -1192,7 +1202,9 @@ wslpp start an interval to get IP address of the nat interface and scan all port
 <pre tabindex="0"><code>netstat -ano | findstr &#34;:23&#34;
 taskkill /f /pid &lt;xxxid&gt;
 </code></pre><p>More、添加计划任务
-<img loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="./assets/windows%E5%8C%85%E7%AE%A1%E7%90%86%E5%99%A8-20251017095810.png"></p>
+
+<img loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="./assets/windows%E5%8C%85%E7%AE%A1%E7%90%86%E5%99%A8-20251017095810.png">
+</p>
 <h3 id="wsl-配置-miniforge">wsl 配置 miniforge
 </h3><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">wget <span class="s2">&#34;https://github.com/conda-forge/miniforge/releases/latest/download/Miniforge3-</span><span class="k">$(</span>uname<span class="k">)</span><span class="s2">-</span><span class="k">$(</span>uname -m<span class="k">)</span><span class="s2">.sh&#34;</span>
 </span></span><span class="line"><span class="cl"><span class="c1"># 交互，最后默认no就是不执行初始化</span>
@@ -1217,12 +1229,18 @@ miniforge linux 默认</p>
 </span></span></code></pre></div><h3 id="pycharm-配置-ssh">pycharm 配置 ssh
 </h3><p>两步</p>
 <p>1、settings&gt;build,execution,deployment&gt;添加 sftp 连接，配置 ssh 连接，最后 apply</p>
-<p><img loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="./assets/windows%E5%8C%85%E7%AE%A1%E7%90%86%E5%99%A8-20251016194821.png"></p>
+<p>
+<img loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="./assets/windows%E5%8C%85%E7%AE%A1%E7%90%86%E5%99%A8-20251016194821.png">
+</p>
 <p>2、设置 Mappings，</p>
-<p><img loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="./assets/windows%E5%8C%85%E7%AE%A1%E7%90%86%E5%99%A8-20251016201228.png"></p>
+<p>
+<img loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="./assets/windows%E5%8C%85%E7%AE%A1%E7%90%86%E5%99%A8-20251016201228.png">
+</p>
 <p>3、添加 Python Interpreter，选择 ssh，设置 rsync 的文件夹。</p>
 <p>编写一段简单的代码，运行即可。</p>
-<p><img loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="./assets/windows%E5%8C%85%E7%AE%A1%E7%90%86%E5%99%A8-20251017100803.png"></p>
+<p>
+<img loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="./assets/windows%E5%8C%85%E7%AE%A1%E7%90%86%E5%99%A8-20251017100803.png">
+</p>
 
     
 </section>

@@ -480,7 +480,9 @@
 </span></span></code></pre></div><p>进行orch发现</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-json" data-lang="json"><span class="line"><span class="cl"><span class="err">curl</span> <span class="err">-s</span> <span class="s2">&#34;http://127.0.0.1:3000/api/discover/127.0.0.1/3306&#34;</span>
 </span></span></code></pre></div><p>有：</p>
-<p><img alt="alt text" class="gallery-image" data-flex-basis="630px" data-flex-grow="262" height="632" loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="/blog/mysql-s1mple-ha/assets/image.png" srcset="/blog/mysql-s1mple-ha/assets/image_hu_fcd9e2c289d627fd.png 800w, /blog/mysql-s1mple-ha/assets/image_hu_cfd20a24d5cd46e5.png 1600w, /blog/mysql-s1mple-ha/assets/image.png 1659w" width="1659"></p>
+<p>
+<img alt="alt text" class="gallery-image" data-flex-basis="630px" data-flex-grow="262" height="632" loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="/blog/mysql-s1mple-ha/assets/image.png" srcset="/blog/mysql-s1mple-ha/assets/image_hu_fcd9e2c289d627fd.png 800w, /blog/mysql-s1mple-ha/assets/image_hu_cfd20a24d5cd46e5.png 1600w, /blog/mysql-s1mple-ha/assets/image.png 1659w" width="1659">
+</p>
 <p>可以手动测试下故障切换</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-json" data-lang="json"><span class="line"><span class="cl"><span class="err">systemctl</span> <span class="err">stop</span> <span class="err">mysqld</span>
 </span></span></code></pre></div><p>停止3306后 3308自动提升为主库，自动切主的时候将新主库的两个read_only修改为false。</p>

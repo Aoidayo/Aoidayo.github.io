@@ -301,7 +301,9 @@ A:答案就是scatter支持pytorch的并行化，同时更加便于pytorch的梯
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl"><span class="n">作用</span><span class="err">：</span><span class="n">将src中的每个值</span><span class="err">，</span><span class="n">按index的指定索引</span><span class="err">，</span><span class="n">scatter至self中</span><span class="err">。</span>
 </span></span></code></pre></div><p>以3维张量为例，self中的值由如下公式决定：
-<img class="gallery-image" data-flex-basis="583px" data-flex-grow="243" height="285" loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="/blog/scatter-in-gnn/assets/index/scatter-20250421191929.png" width="693"></p>
+
+<img class="gallery-image" data-flex-basis="583px" data-flex-grow="243" height="285" loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="/blog/scatter-in-gnn/assets/index/scatter-20250421191929.png" width="693">
+</p>
 <p>同时self，index以及src需要满足如下条件：</p>
 <ol>
 <li>self、index、src的维度相同（即dim相同:self.dim()=index.dim()=src.dim()，非维度大小）
@@ -316,17 +318,25 @@ A:答案就是scatter支持pytorch的并行化，同时更加便于pytorch的梯
 <li>index沿dim维度的一行，值必须唯一（弱约束，违反不报错，但是会产生无意义的重复scatter）</li>
 </ol>
 <p>例1.index沿dim的一行数组，值不唯一，产生scatter的重复赋值
-<img alt="|725" class="gallery-image" data-flex-basis="322px" data-flex-grow="134" height="1087" loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="/blog/scatter-in-gnn/assets/index/scatter-20250421194537.png" srcset="/blog/scatter-in-gnn/assets/index/scatter-20250421194537_hu_6de6c5451a675970.png 800w, /blog/scatter-in-gnn/assets/index/scatter-20250421194537.png 1459w" width="1459"></p>
+
+<img alt="|725" class="gallery-image" data-flex-basis="322px" data-flex-grow="134" height="1087" loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="/blog/scatter-in-gnn/assets/index/scatter-20250421194537.png" srcset="/blog/scatter-in-gnn/assets/index/scatter-20250421194537_hu_6de6c5451a675970.png 800w, /blog/scatter-in-gnn/assets/index/scatter-20250421194537.png 1459w" width="1459">
+</p>
 <p>例2. index沿dim的一行数组，值唯一，scatter离散到不同的位置
-<img alt="|625" class="gallery-image" data-flex-basis="210px" data-flex-grow="87" height="1539" loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="/blog/scatter-in-gnn/assets/index/scatter-20250421195245.png" srcset="/blog/scatter-in-gnn/assets/index/scatter-20250421195245_hu_256ca3bc305b5546.png 800w, /blog/scatter-in-gnn/assets/index/scatter-20250421195245.png 1347w" width="1347"></p>
+
+<img alt="|625" class="gallery-image" data-flex-basis="210px" data-flex-grow="87" height="1539" loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="/blog/scatter-in-gnn/assets/index/scatter-20250421195245.png" srcset="/blog/scatter-in-gnn/assets/index/scatter-20250421195245_hu_256ca3bc305b5546.png 800w, /blog/scatter-in-gnn/assets/index/scatter-20250421195245.png 1347w" width="1347">
+</p>
 <h2 id="scatter_add">scatter_add
 </h2><p>scatter_add的基本原理同scatter，但是self的同一位置可以多次add（即不需要满足上面数学约束的第五条，允许index沿dim轴有重复值），以GAT的邻域聚合为例：</p>
 <h3 id="单头gat">单头GAT
-</h3><p><img alt="|725" class="gallery-image" data-flex-basis="211px" data-flex-grow="88" height="1986" loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="/blog/scatter-in-gnn/assets/index/scatter-20250421201933.png" srcset="/blog/scatter-in-gnn/assets/index/scatter-20250421201933_hu_c3dc20394683e804.png 800w, /blog/scatter-in-gnn/assets/index/scatter-20250421201933_hu_efc3ea93829802b9.png 1600w, /blog/scatter-in-gnn/assets/index/scatter-20250421201933.png 1752w" width="1752"></p>
+</h3><p>
+<img alt="|725" class="gallery-image" data-flex-basis="211px" data-flex-grow="88" height="1986" loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="/blog/scatter-in-gnn/assets/index/scatter-20250421201933.png" srcset="/blog/scatter-in-gnn/assets/index/scatter-20250421201933_hu_c3dc20394683e804.png 800w, /blog/scatter-in-gnn/assets/index/scatter-20250421201933_hu_efc3ea93829802b9.png 1600w, /blog/scatter-in-gnn/assets/index/scatter-20250421201933.png 1752w" width="1752">
+</p>
 <p>邻域相加，得到最后的结果，即 <code>neighbor_sum[i]</code> 为node_i的邻域聚合值。</p>
 <h3 id="多头gat">多头GAT
 </h3><p>基本原理仍然和单头相似，具体如下图所示：</p>
-<p><img alt="image-20250421203255067" class="gallery-image" data-flex-basis="192px" data-flex-grow="80" height="1793" loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="/blog/scatter-in-gnn/assets/index/image-20250421203255067.png" srcset="/blog/scatter-in-gnn/assets/index/image-20250421203255067_hu_e629e663ac05afad.png 800w, /blog/scatter-in-gnn/assets/index/image-20250421203255067.png 1440w" width="1440"></p>
+<p>
+<img alt="image-20250421203255067" class="gallery-image" data-flex-basis="192px" data-flex-grow="80" height="1793" loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="/blog/scatter-in-gnn/assets/index/image-20250421203255067.png" srcset="/blog/scatter-in-gnn/assets/index/image-20250421203255067_hu_e629e663ac05afad.png 800w, /blog/scatter-in-gnn/assets/index/image-20250421203255067.png 1440w" width="1440">
+</p>
 <h2 id="reference">reference
 </h2><ul>
 <li>知乎 奔腾的黑猫 博客： <a class="link" href="https://zhuanlan.zhihu.com/p/158993858"  target="_blank" rel="noopener"

@@ -226,7 +226,9 @@
 <p>当时我是真的有点绷不住——原本只是想搭个轻量的控制器，结果还得额外折腾HTTPS。对于一个只是想打通内外网访问的人来说，复杂度明显开始上升。</p>
 <p>不过，后来我发现了一个曲线救国的办法：先用手机热点连接到 Tailscale 官方控制服务器，完成 STUN 打洞，让节点之间建立直连；随后再切回实验室内网环境。神奇的是，只要洞已经打通，后续的直连流量并不会被实验室网络拦截，节点之间依然可以正常互访。</p>
 <p>这下就简单了——既然已经能稳定打通，那就没必要继续深挖复杂部署了。与其在实验室网络环境里和各种策略，不如先在一个宽松环境下完成打洞，再切换回目标网络使用。于是我：直接采用官方控制服务器 + 自建 DERP 中继的组合，既保证稳定性，也保留一定程度的可控性。以后需要连接实验室网络时，先切手机流量打洞，再进内网，一切都简单得多。</p>
-<p><img alt="一个简单的网络结构" class="gallery-image" data-flex-basis="475px" data-flex-grow="198" height="821" loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="/blog/s2s-vpn/assets/%E5%BC%82%E5%9C%B0%E7%BB%84%E7%BD%91-20260302194238.png" srcset="/blog/s2s-vpn/assets/%E5%BC%82%E5%9C%B0%E7%BB%84%E7%BD%91-20260302194238_hu_ec413ffaa6906fa0.png 800w, /blog/s2s-vpn/assets/%E5%BC%82%E5%9C%B0%E7%BB%84%E7%BD%91-20260302194238_hu_6944d9a2af1d8e39.png 1600w, /blog/s2s-vpn/assets/%E5%BC%82%E5%9C%B0%E7%BB%84%E7%BD%91-20260302194238.png 1626w" width="1626"></p>
+<p>
+<img alt="一个简单的网络结构" class="gallery-image" data-flex-basis="475px" data-flex-grow="198" height="821" loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="/blog/s2s-vpn/assets/%E5%BC%82%E5%9C%B0%E7%BB%84%E7%BD%91-20260302194238.png" srcset="/blog/s2s-vpn/assets/%E5%BC%82%E5%9C%B0%E7%BB%84%E7%BD%91-20260302194238_hu_ec413ffaa6906fa0.png 800w, /blog/s2s-vpn/assets/%E5%BC%82%E5%9C%B0%E7%BB%84%E7%BD%91-20260302194238_hu_6944d9a2af1d8e39.png 1600w, /blog/s2s-vpn/assets/%E5%BC%82%E5%9C%B0%E7%BB%84%E7%BD%91-20260302194238.png 1626w" width="1626">
+</p>
 <p>参考 | 自建Derper服务器</p>
 <ul>
 <li>关于自建Derper服务器中转：<a class="link" href="https://blog.sleepstars.net/archives/ji-yu-docker-compose#%E4%BD%BF%E7%94%A8-ping-%E6%B5%8B%E8%AF%95%E8%BF%9E%E9%80%9A%E6%80%A7"  target="_blank" rel="noopener"

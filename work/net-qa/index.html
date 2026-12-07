@@ -461,8 +461,12 @@
 <details class="qa-item">
     <summary class="qa-question"><strong>Q：</strong>为什么TLS1.2+Http2需要2RTT才能建立，而Http3+TLS1.2只要1RTT？</summary>
     <div class="qa-answer"><span class="qa-answer-label">A：</span><div class="qa-answer-content"><p>下面两张图就能概括为什么了。简单介绍下：TLS1.2+Http2需要先建立tcp连接，在tcp握手的最后一个client ack时可以顺带发送clienthello，后面的tls握手时，在客户端通过非对称秘钥协商得到会话私钥为止，大约2RTT。TLS1.3+Http3需要1RTT，初始的QUIC initial就带上clienthello，即使使用tls1.2，在第三次客户端请求时就已经协商好会话秘钥了，客户端就可以直接发送加密的http请求了。如果使用tls1.3，1RTT建立完成，客户端服务端互相发送公钥，客户端想要发送加密请求也得等到第三次了。</p>
-<p><img alt="alt text" class="gallery-image" data-flex-basis="282px" data-flex-grow="117" height="1156" loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="/work/net-qa/assets/image.png" srcset="/work/net-qa/assets/image_hu_dbd943e3df51abe1.png 800w, /work/net-qa/assets/image.png 1359w" width="1359">
-<img alt="alt text" class="gallery-image" data-flex-basis="380px" data-flex-grow="158" height="862" loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="/work/net-qa/assets/image_2.png" srcset="/work/net-qa/assets/image_2_hu_488962f3c107925b.png 800w, /work/net-qa/assets/image_2.png 1366w" width="1366"></p>
+<p>
+<img alt="alt text" class="gallery-image" data-flex-basis="282px" data-flex-grow="117" height="1156" loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="/work/net-qa/assets/image.png" srcset="/work/net-qa/assets/image_hu_dbd943e3df51abe1.png 800w, /work/net-qa/assets/image.png 1359w" width="1359">
+
+
+<img alt="alt text" class="gallery-image" data-flex-basis="380px" data-flex-grow="158" height="862" loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="/work/net-qa/assets/image_2.png" srcset="/work/net-qa/assets/image_2_hu_488962f3c107925b.png 800w, /work/net-qa/assets/image_2.png 1366w" width="1366">
+</p>
 </div></div>
 </details>
 

@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-CN" dir="ltr">
     <head><meta charset='utf-8'>
-<meta name='viewport' content='width=device-width, initial-scale=1'><meta name='description' content="远程Linux上使用codex-cli和app-server，本地通过codex &amp; chatgpt的二合一客户端使用的一些个人偏好记录。\napp-server注意点 codex-cli大家都很熟悉了，这里就不再介绍了。\napp-server的一个问题，在切号的时候会遇到，通过 Codex 桌面客户端远程启动的 App Server 可能不受Codex Daemon 管理，导致无法通过 codex app-server daemon stop或 codex app-server daemon restart 命令控制其生命周期。\n因此，可以先在 Linux 服务器上初始化并启动受 Daemon 管理的 App Server，再通过 Codex 桌面客户端建立远程连接。至少可以解决一部分app server is running but is not managed by codex app-server daemon问题。\n# 首次初始化app-server，如果你已经有了，不要执行 codex app-server daemon bootstrap # codex app-server daemon start codex app-server daemon stop codex app-server daemon restart codex app-server daemon version 远程连接的切号与排错 Codex的远程连接通过在linux上安装codex-cli和app-server的方式进行。切号过程比较麻烦，这里简单做下记录。\nLinux服务器上运行Codex Server，通过本地Codex客户端远程连接，切换账号时仅通过codex-cli来执行codex logout和codex login，正在运行的app-server仍然可能会使用旧账号的认证信息。所以需要先终止app-server后，再在codex-cli中完成退出登录和device auth登录的切号流程，此时才能算切号成功。\n">
+<meta name='viewport' content='width=device-width, initial-scale=1'><meta name='description' content=" 📌 重要 注意发布时间与时效性，也许后面openai直接解决了这些问题也说不定。\n远程Linux上使用codex-cli和app-server，本地通过codex &amp; chatgpt的二合一客户端使用的一些个人偏好记录。\napp-server注意点 codex-cli大家都很熟悉了，这里就不再介绍了。\napp-server的一个问题，在切号的时候会遇到，通过 Codex 桌面客户端远程启动的 App Server 可能不受Codex Daemon 管理，导致无法通过 codex app-server daemon stop或 codex app-server daemon restart 命令控制其生命周期。\n因此，可以先在 Linux 服务器上初始化并启动受 Daemon 管理的 App Server，再通过 Codex 桌面客户端建立远程连接。至少可以解决一部分app server is running but is not managed by codex app-server daemon问题。\n# 首次初始化app-server，如果你已经有了，不要执行 codex app-server daemon bootstrap # codex app-server daemon start codex app-server daemon stop codex app-server daemon restart codex app-server daemon version 远程连接的切号与排错 Codex的远程连接通过在linux上安装codex-cli和app-server的方式进行。切号过程比较麻烦，这里简单做下记录。\n">
 <title>【个人向】codex在远程Linux上的使用</title>
 
 
@@ -12,12 +12,12 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&display=swap">
 <link rel="stylesheet" href="/css/stack.css">
 <meta property='og:title' content="【个人向】codex在远程Linux上的使用">
-<meta property='og:description' content="远程Linux上使用codex-cli和app-server，本地通过codex &amp; chatgpt的二合一客户端使用的一些个人偏好记录。\napp-server注意点 codex-cli大家都很熟悉了，这里就不再介绍了。\napp-server的一个问题，在切号的时候会遇到，通过 Codex 桌面客户端远程启动的 App Server 可能不受Codex Daemon 管理，导致无法通过 codex app-server daemon stop或 codex app-server daemon restart 命令控制其生命周期。\n因此，可以先在 Linux 服务器上初始化并启动受 Daemon 管理的 App Server，再通过 Codex 桌面客户端建立远程连接。至少可以解决一部分app server is running but is not managed by codex app-server daemon问题。\n# 首次初始化app-server，如果你已经有了，不要执行 codex app-server daemon bootstrap # codex app-server daemon start codex app-server daemon stop codex app-server daemon restart codex app-server daemon version 远程连接的切号与排错 Codex的远程连接通过在linux上安装codex-cli和app-server的方式进行。切号过程比较麻烦，这里简单做下记录。\nLinux服务器上运行Codex Server，通过本地Codex客户端远程连接，切换账号时仅通过codex-cli来执行codex logout和codex login，正在运行的app-server仍然可能会使用旧账号的认证信息。所以需要先终止app-server后，再在codex-cli中完成退出登录和device auth登录的切号流程，此时才能算切号成功。\n">
+<meta property='og:description' content=" 📌 重要 注意发布时间与时效性，也许后面openai直接解决了这些问题也说不定。\n远程Linux上使用codex-cli和app-server，本地通过codex &amp; chatgpt的二合一客户端使用的一些个人偏好记录。\napp-server注意点 codex-cli大家都很熟悉了，这里就不再介绍了。\napp-server的一个问题，在切号的时候会遇到，通过 Codex 桌面客户端远程启动的 App Server 可能不受Codex Daemon 管理，导致无法通过 codex app-server daemon stop或 codex app-server daemon restart 命令控制其生命周期。\n因此，可以先在 Linux 服务器上初始化并启动受 Daemon 管理的 App Server，再通过 Codex 桌面客户端建立远程连接。至少可以解决一部分app server is running but is not managed by codex app-server daemon问题。\n# 首次初始化app-server，如果你已经有了，不要执行 codex app-server daemon bootstrap # codex app-server daemon start codex app-server daemon stop codex app-server daemon restart codex app-server daemon version 远程连接的切号与排错 Codex的远程连接通过在linux上安装codex-cli和app-server的方式进行。切号过程比较麻烦，这里简单做下记录。\n">
 <meta property='og:url' content='https://blog.aoidayo.site/blog/codex-remote-use/'>
 <meta property='og:site_name' content='Aoidayo'>
 <meta property='og:type' content='article'><meta property='article:section' content='Blog' /><meta property='article:tag' content='AI' /><meta property='article:published_time' content='2026-12-07T19:58:04&#43;08:00'/><meta property='article:modified_time' content='2026-12-07T19:58:04&#43;08:00'/>
 <meta name="twitter:title" content="【个人向】codex在远程Linux上的使用">
-<meta name="twitter:description" content="远程Linux上使用codex-cli和app-server，本地通过codex &amp; chatgpt的二合一客户端使用的一些个人偏好记录。\napp-server注意点 codex-cli大家都很熟悉了，这里就不再介绍了。\napp-server的一个问题，在切号的时候会遇到，通过 Codex 桌面客户端远程启动的 App Server 可能不受Codex Daemon 管理，导致无法通过 codex app-server daemon stop或 codex app-server daemon restart 命令控制其生命周期。\n因此，可以先在 Linux 服务器上初始化并启动受 Daemon 管理的 App Server，再通过 Codex 桌面客户端建立远程连接。至少可以解决一部分app server is running but is not managed by codex app-server daemon问题。\n# 首次初始化app-server，如果你已经有了，不要执行 codex app-server daemon bootstrap # codex app-server daemon start codex app-server daemon stop codex app-server daemon restart codex app-server daemon version 远程连接的切号与排错 Codex的远程连接通过在linux上安装codex-cli和app-server的方式进行。切号过程比较麻烦，这里简单做下记录。\nLinux服务器上运行Codex Server，通过本地Codex客户端远程连接，切换账号时仅通过codex-cli来执行codex logout和codex login，正在运行的app-server仍然可能会使用旧账号的认证信息。所以需要先终止app-server后，再在codex-cli中完成退出登录和device auth登录的切号流程，此时才能算切号成功。\n">
+<meta name="twitter:description" content=" 📌 重要 注意发布时间与时效性，也许后面openai直接解决了这些问题也说不定。\n远程Linux上使用codex-cli和app-server，本地通过codex &amp; chatgpt的二合一客户端使用的一些个人偏好记录。\napp-server注意点 codex-cli大家都很熟悉了，这里就不再介绍了。\napp-server的一个问题，在切号的时候会遇到，通过 Codex 桌面客户端远程启动的 App Server 可能不受Codex Daemon 管理，导致无法通过 codex app-server daemon stop或 codex app-server daemon restart 命令控制其生命周期。\n因此，可以先在 Linux 服务器上初始化并启动受 Daemon 管理的 App Server，再通过 Codex 桌面客户端建立远程连接。至少可以解决一部分app server is running but is not managed by codex app-server daemon问题。\n# 首次初始化app-server，如果你已经有了，不要执行 codex app-server daemon bootstrap # codex app-server daemon start codex app-server daemon stop codex app-server daemon restart codex app-server daemon version 远程连接的切号与排错 Codex的远程连接通过在linux上安装codex-cli和app-server的方式进行。切号过程比较麻烦，这里简单做下记录。\n">
     <link rel="shortcut icon" href="/img/hugo.ico" />
 
       <script async src="https://www.googletagmanager.com/gtag/js?id=G-L93JFY81SM"></script>
@@ -284,7 +284,16 @@
     <section class="article-content">
     
     
-    <p>远程Linux上使用codex-cli和app-server，本地通过codex &amp; chatgpt的二合一客户端使用的一些个人偏好记录。</p>
+    <blockquote class="alert alert-important">
+        <div class="alert-header">
+            <span class="alert-icon">📌</span>
+            <span class="alert-title">重要</span>
+        </div>
+        <div class="alert-body">
+            <p>注意发布时间与时效性，也许后面openai直接解决了这些问题也说不定。</p>
+        </div>
+    </blockquote>
+<p>远程Linux上使用codex-cli和app-server，本地通过codex &amp; chatgpt的二合一客户端使用的一些个人偏好记录。</p>
 <h2 id="app-server注意点">app-server注意点
 </h2><p>codex-cli大家都很熟悉了，这里就不再介绍了。</p>
 <p>app-server的一个问题，在切号的时候会遇到，通过 Codex 桌面客户端远程启动的 App Server 可能不受Codex Daemon 管理，导致无法通过 <code>codex app-server daemon stop</code>或 <code>codex app-server daemon restart</code>
@@ -328,7 +337,7 @@
 </h4><p>如果<code>codex app-server daemon stop</code>报错：</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-go" data-lang="go"><span class="line"><span class="cl"><span class="nx">Error</span><span class="p">:</span><span class="w"> </span><span class="nx">app</span><span class="w"> </span><span class="nx">server</span><span class="w"> </span><span class="nx">is</span><span class="w"> </span><span class="nx">running</span><span class="w"> </span><span class="nx">but</span><span class="w"> </span><span class="nx">is</span><span class="w"> </span><span class="nx">not</span><span class="w"> </span><span class="nx">managed</span><span class="w"> </span><span class="nx">by</span><span class="w"> </span><span class="nx">codex</span><span class="w"> </span><span class="nx">app</span><span class="o">-</span><span class="nx">server</span><span class="w"> </span><span class="nx">daemon</span><span class="w">
 </span></span></span></code></pre></div><p>是因为 Codex Desktop 通过 SSH 启动的 app-server 不受 daemon 管理，导致 <code>stop</code> 和 <code>restart</code> 命令无法正常执行。</p>
-<p>这也是官方 GitHub 中已有反馈的问题，<a class="link" href="https://github.com/openai/codex/issues/24542?utm_source=chatgpt.com"  target="_blank" rel="noopener"
+<p>这也是官方 GitHub 中已有反馈的问题，<a class="link" href="https://github.com/openai/codex/issues/24542"  target="_blank" rel="noopener"
     >Codex Desktop remote proxy respawns unmanaged app-server and blocks daemon bootstrap · Issue #24542 · openai/codex</a> 。</p>
 <p>先断开本地codex desktop与远程服务器的连接，然后在服务器上执行账号退出和重新登录。</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl"><span class="c1"># 查看相关进程</span>
@@ -362,7 +371,7 @@
 </span></span></code></pre></div><h2 id="工具">工具
 </h2><h3 id="cc-switch">CC Switch
 </h3><p>算是非常知名的切号工具了，win/mac上都能使用，需要GUI图形环境。</p>
-<p>不过鲜有人知的是cc switch也有第三方做的<a class="link" href="https://github.com/newbdez33/ccsw?utm_source=chatgpt.com"  target="_blank" rel="noopener"
+<p>不过鲜有人知的是cc switch也有第三方做的<a class="link" href="https://github.com/newbdez33/ccsw"  target="_blank" rel="noopener"
     >全终端版</a>ccsw，支持在Linux纯终端上进行 Codex 与 Claude Code 的多账号管理、额度查询、终端切号以及Web 远程管理。对于linux纯终端用户也是十分友好，可惜是个人开发者维护的，不知道能维护多久。</p>
 <h3 id="magpie">magpie
 </h3><p><a class="link" href="https://github.com/yetone/magpie"  target="_blank" rel="noopener"
@@ -421,13 +430,17 @@
 </span></span><span class="line"><span class="cl">codex app-server daemon restart
 </span></span></code></pre></div><p>查看当前使用模式</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">magpie codex
-</span></span></code></pre></div><p><img alt="image" data-title-escaped="remote结合magpie使用" loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="https://blog-image.aoidayo.site/blog/codex-remote/image-20261207210927-1vj5ch8.png" title="remote结合magpie使用"></p>
+</span></span></code></pre></div><p>
+<img alt="image" class="gallery-image" data-title-escaped="remote结合magpie使用" loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="https://blog-image.aoidayo.site/blog/codex-remote/image-20261207210927-1vj5ch8.png" title="remote结合magpie使用">
+</p>
 <h4 id="routing-group">routing group
 </h4><p>magpie的另外一个重要功能，路由组（Routing Group），将多个模型或供应商组合为一个逻辑模型，并按照配置的路由策略处理请求。</p>
 <p>路由策略分为好几种：smart、order、rotate、usage和pace。我们主要使用的就是smart和order。</p>
 <p>默认的routing路由策略是smart，默认的会话粘滞策略是stays=auto，优先使用仍有额度且最早重置额度的订阅。</p>
 <p>介绍一下<strong>order group</strong>，其实最主要使用的还是smart，选routing就可以了。</p>
-<p><img alt="assets/image-20261207213830-4w4da1e.png" data-title-escaped="routing group for codex" loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="https://blog-image.aoidayo.site/blog/codex-remote/image-20261207213830-4w4da1e.png" title="routing group for codex"></p>
+<p>
+<img alt="assets/image-20261207213830-4w4da1e.png" class="gallery-image" data-title-escaped="routing group for codex" loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="https://blog-image.aoidayo.site/blog/codex-remote/image-20261207213830-4w4da1e.png" title="routing group for codex">
+</p>
 <p>顺序路由组，按照指定顺序使用模型，失败后尝试后续模型。</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">magpie group add <span class="s2">&#34;codex-fallback&#34;</span> <span class="se">\
 </span></span></span><span class="line"><span class="cl">  <span class="nv">models</span><span class="o">=</span>codex/gpt-6.2-sol,myapi/gpt-6.2-sol <span class="se">\

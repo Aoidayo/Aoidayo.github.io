@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-CN" dir="ltr">
     <head><meta charset='utf-8'>
-<meta name='viewport' content='width=device-width, initial-scale=1'><meta name='description' content="Windows自带的Edge浏览器使用bing必应搜索的时候，会给你Rewards，如果你的Rewards积分积攒到一定程度（去年是17000+，现在是19000+）可以兑换肯德基/盒马生鲜等的百元代金券。这个积分主要通过你对必应的使用频率来给予积分，一般攒个半年就可以拿到这个大奖了，当然如果你还玩玩它的滑动拼图🧩小游戏（或者一些人喜欢叫它为数字华容道、八数码）的话，可能会攒的更快。\n我自己不喜欢攒淘宝的淘金币，因为它的小游戏实在是太复杂了，但是这个bing的简单小游戏我还挺喜欢的，日常完成有5积分，有时候有活动完成可以获得40+积分。\n手动解 参考：\n关于滑动九宫格拼图解法（无脑向） - 工匠物语2(SmithStory II)攻略 九宫格数字拼图（通用解法） - 知乎 你可以在这里在线开玩：在线数字华容道拼图\n手动解和编程解的方式完全不一样，人不可能记住许多状态，只能走一个相对更容易理解的路径。\n1、拼第一行 滑动九宫格可以看做若干个2*2的2宫格，每一步都是在一个独立的2*2宫格中移动。\n首先，我们可以很简单的将1移动到它应该在的左上角，在第一个2*2中做转动即可。\n接着，保持1不变，将2通过多个宫格移动到右上角。\n">
+<meta name='viewport' content='width=device-width, initial-scale=1'><meta name='description' content="Windows自带的Edge浏览器使用bing必应搜索的时候，会给你Rewards，如果你的Rewards积分积攒到一定程度（去年是17000+，现在是19000+）可以兑换肯德基/盒马生鲜等的百元代金券。这个积分主要通过你对必应的使用频率来给予积分，一般攒个半年就可以拿到这个大奖了，当然如果你还玩玩它的滑动拼图🧩小游戏（或者一些人喜欢叫它为数字华容道、八数码）的话，可能会攒的更快。\n我自己不喜欢攒淘宝的淘金币，因为它的小游戏实在是太复杂了，但是这个bing的简单小游戏我还挺喜欢的，日常完成有5积分，有时候有活动完成可以获得40+积分。\n手动解 参考：\n关于滑动九宫格拼图解法（无脑向） - 工匠物语2(SmithStory II)攻略 九宫格数字拼图（通用解法） - 知乎 你可以在这里在线开玩：在线数字华容道拼图\n手动解和编程解的方式完全不一样，人不可能记住许多状态，只能走一个相对更容易理解的路径。\n1、拼第一行 滑动九宫格可以看做若干个2*2的2宫格，每一步都是在一个独立的2*2宫格中移动。\n首先，我们可以很简单的将1移动到它应该在的左上角，在第一个2*2中做转动即可。\n接着，保持1不变，将2通过多个宫格移动到右上角。\n接下来，我们需要将3移动到蓝色方框中，这里可以分两种情况讨论\n">
 <title>薅微软Rewards羊毛：更快的滑动拼图方法</title>
 
 
@@ -12,12 +12,12 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&display=swap">
 <link rel="stylesheet" href="/css/stack.css">
 <meta property='og:title' content="薅微软Rewards羊毛：更快的滑动拼图方法">
-<meta property='og:description' content="Windows自带的Edge浏览器使用bing必应搜索的时候，会给你Rewards，如果你的Rewards积分积攒到一定程度（去年是17000+，现在是19000+）可以兑换肯德基/盒马生鲜等的百元代金券。这个积分主要通过你对必应的使用频率来给予积分，一般攒个半年就可以拿到这个大奖了，当然如果你还玩玩它的滑动拼图🧩小游戏（或者一些人喜欢叫它为数字华容道、八数码）的话，可能会攒的更快。\n我自己不喜欢攒淘宝的淘金币，因为它的小游戏实在是太复杂了，但是这个bing的简单小游戏我还挺喜欢的，日常完成有5积分，有时候有活动完成可以获得40+积分。\n手动解 参考：\n关于滑动九宫格拼图解法（无脑向） - 工匠物语2(SmithStory II)攻略 九宫格数字拼图（通用解法） - 知乎 你可以在这里在线开玩：在线数字华容道拼图\n手动解和编程解的方式完全不一样，人不可能记住许多状态，只能走一个相对更容易理解的路径。\n1、拼第一行 滑动九宫格可以看做若干个2*2的2宫格，每一步都是在一个独立的2*2宫格中移动。\n首先，我们可以很简单的将1移动到它应该在的左上角，在第一个2*2中做转动即可。\n接着，保持1不变，将2通过多个宫格移动到右上角。\n">
+<meta property='og:description' content="Windows自带的Edge浏览器使用bing必应搜索的时候，会给你Rewards，如果你的Rewards积分积攒到一定程度（去年是17000+，现在是19000+）可以兑换肯德基/盒马生鲜等的百元代金券。这个积分主要通过你对必应的使用频率来给予积分，一般攒个半年就可以拿到这个大奖了，当然如果你还玩玩它的滑动拼图🧩小游戏（或者一些人喜欢叫它为数字华容道、八数码）的话，可能会攒的更快。\n我自己不喜欢攒淘宝的淘金币，因为它的小游戏实在是太复杂了，但是这个bing的简单小游戏我还挺喜欢的，日常完成有5积分，有时候有活动完成可以获得40+积分。\n手动解 参考：\n关于滑动九宫格拼图解法（无脑向） - 工匠物语2(SmithStory II)攻略 九宫格数字拼图（通用解法） - 知乎 你可以在这里在线开玩：在线数字华容道拼图\n手动解和编程解的方式完全不一样，人不可能记住许多状态，只能走一个相对更容易理解的路径。\n1、拼第一行 滑动九宫格可以看做若干个2*2的2宫格，每一步都是在一个独立的2*2宫格中移动。\n首先，我们可以很简单的将1移动到它应该在的左上角，在第一个2*2中做转动即可。\n接着，保持1不变，将2通过多个宫格移动到右上角。\n接下来，我们需要将3移动到蓝色方框中，这里可以分两种情况讨论\n">
 <meta property='og:url' content='https://blog.aoidayo.site/blog/ms-rewards-puzzle/'>
 <meta property='og:site_name' content='Aoidayo'>
 <meta property='og:type' content='article'><meta property='article:section' content='Blog' /><meta property='article:published_time' content='2026-02-20T16:57:55&#43;08:00'/><meta property='article:modified_time' content='2026-02-20T16:57:55&#43;08:00'/>
 <meta name="twitter:title" content="薅微软Rewards羊毛：更快的滑动拼图方法">
-<meta name="twitter:description" content="Windows自带的Edge浏览器使用bing必应搜索的时候，会给你Rewards，如果你的Rewards积分积攒到一定程度（去年是17000+，现在是19000+）可以兑换肯德基/盒马生鲜等的百元代金券。这个积分主要通过你对必应的使用频率来给予积分，一般攒个半年就可以拿到这个大奖了，当然如果你还玩玩它的滑动拼图🧩小游戏（或者一些人喜欢叫它为数字华容道、八数码）的话，可能会攒的更快。\n我自己不喜欢攒淘宝的淘金币，因为它的小游戏实在是太复杂了，但是这个bing的简单小游戏我还挺喜欢的，日常完成有5积分，有时候有活动完成可以获得40+积分。\n手动解 参考：\n关于滑动九宫格拼图解法（无脑向） - 工匠物语2(SmithStory II)攻略 九宫格数字拼图（通用解法） - 知乎 你可以在这里在线开玩：在线数字华容道拼图\n手动解和编程解的方式完全不一样，人不可能记住许多状态，只能走一个相对更容易理解的路径。\n1、拼第一行 滑动九宫格可以看做若干个2*2的2宫格，每一步都是在一个独立的2*2宫格中移动。\n首先，我们可以很简单的将1移动到它应该在的左上角，在第一个2*2中做转动即可。\n接着，保持1不变，将2通过多个宫格移动到右上角。\n">
+<meta name="twitter:description" content="Windows自带的Edge浏览器使用bing必应搜索的时候，会给你Rewards，如果你的Rewards积分积攒到一定程度（去年是17000+，现在是19000+）可以兑换肯德基/盒马生鲜等的百元代金券。这个积分主要通过你对必应的使用频率来给予积分，一般攒个半年就可以拿到这个大奖了，当然如果你还玩玩它的滑动拼图🧩小游戏（或者一些人喜欢叫它为数字华容道、八数码）的话，可能会攒的更快。\n我自己不喜欢攒淘宝的淘金币，因为它的小游戏实在是太复杂了，但是这个bing的简单小游戏我还挺喜欢的，日常完成有5积分，有时候有活动完成可以获得40+积分。\n手动解 参考：\n关于滑动九宫格拼图解法（无脑向） - 工匠物语2(SmithStory II)攻略 九宫格数字拼图（通用解法） - 知乎 你可以在这里在线开玩：在线数字华容道拼图\n手动解和编程解的方式完全不一样，人不可能记住许多状态，只能走一个相对更容易理解的路径。\n1、拼第一行 滑动九宫格可以看做若干个2*2的2宫格，每一步都是在一个独立的2*2宫格中移动。\n首先，我们可以很简单的将1移动到它应该在的左上角，在第一个2*2中做转动即可。\n接着，保持1不变，将2通过多个宫格移动到右上角。\n接下来，我们需要将3移动到蓝色方框中，这里可以分两种情况讨论\n">
     <link rel="shortcut icon" href="/img/hugo.ico" />
 
       <script async src="https://www.googletagmanager.com/gtag/js?id=G-L93JFY81SM"></script>
@@ -272,7 +272,9 @@
 
 <p>Windows自带的Edge浏览器使用bing必应搜索的时候，会给你Rewards，如果你的Rewards积分积攒到一定程度（去年是17000+，现在是19000+）可以兑换<strong>肯德基/盒马生鲜等的百元代金券</strong>。这个积分主要通过你对必应的使用频率来给予积分，一般攒个半年就可以拿到这个大奖了，当然<strong>如果你还玩玩它的滑动拼图🧩小游戏（或者一些人喜欢叫它为数字华容道、八数码）的话，可能会攒的更快</strong>。</p>
 <p>我自己不喜欢攒淘宝的淘金币，因为它的小游戏实在是太复杂了，但是这个bing的简单小游戏我还挺喜欢的，日常完成有5积分，有时候有活动完成可以获得40+积分。</p>
-<p><img alt="image.png" class="gallery-image" data-flex-basis="507px" data-flex-grow="211" height="752" loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="/blog/ms-rewards-puzzle/assets/image.png" srcset="/blog/ms-rewards-puzzle/assets/image_hu_b3be80ed3ff1d4b0.png 800w, /blog/ms-rewards-puzzle/assets/image.png 1590w" width="1590"></p>
+<p>
+<img alt="image.png" class="gallery-image" data-flex-basis="507px" data-flex-grow="211" height="752" loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="/blog/ms-rewards-puzzle/assets/image.png" srcset="/blog/ms-rewards-puzzle/assets/image_hu_b3be80ed3ff1d4b0.png 800w, /blog/ms-rewards-puzzle/assets/image.png 1590w" width="1590">
+</p>
 <h2 id="手动解">手动解
 </h2><p>参考：</p>
 <ul>
@@ -286,45 +288,73 @@
 <p>手动解和编程解的方式完全不一样，人不可能记住许多状态，只能走一个相对更容易理解的路径。</p>
 <h3 id="1拼第一行">1、拼第一行
 </h3><p>滑动九宫格可以看做若干个<code>2*2</code>的2宫格，每一步都是在一个独立的<code>2*2</code>宫格中移动。</p>
-<p><img alt="image.png" loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="./assets/image%201.png"></p>
+<p>
+<img alt="image.png" loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="./assets/image%201.png">
+</p>
 <p>首先，我们可以很简单的将1移动到它应该在的左上角，在第一个<code>2*2</code>中做转动即可。</p>
-<p><img alt="image.png" loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="./assets/image%202.png"></p>
+<p>
+<img alt="image.png" loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="./assets/image%202.png">
+</p>
 <p>接着，保持1不变，将2通过多个宫格移动到右上角。</p>
-<p><img alt="image.png" loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="./assets/image%203.png"></p>
+<p>
+<img alt="image.png" loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="./assets/image%203.png">
+</p>
 <p>接下来，我们需要将3移动到蓝色方框中，这里可以分两种情况讨论</p>
 <p><strong>（1）3在下面的2*3方格中，也即第二行到第三行这个范围内。</strong></p>
 <p>第一种情况很简单，通过第二行和第三行两个<code>2*2</code>方格的顺逆时针交换即可将3移动到蓝色方框中。</p>
 <p><strong>（2）3夹在1和2中间，也就是上图中8所占据的位置。</strong></p>
 <p>这种情况如下图所示，3和2在一个<code>2*2</code>方格的相邻位置。我们需要将这种麻烦的情况转换为3在下两行的情况。</p>
 <p>我们首先需要将3和2换到一个<code>2*2</code>方格的对角位置，也即只在蓝色方框标注的两个<code>2*2</code>方格中变换</p>
-<p><img alt="image.png" loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="./assets/image%204.png"></p>
+<p>
+<img alt="image.png" loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="./assets/image%204.png">
+</p>
 <p>首先顺时针交换326方格，改成263布局，给下面的8腾出位置，即转换263为2683</p>
-<p><img alt="image.png" loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="./assets/image%205.png"></p>
+<p>
+<img alt="image.png" loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="./assets/image%205.png">
+</p>
 <p>接着，顺时针将2复原到右上角，此时3已经在下两行中，而8在1和2中间。</p>
-<p><img alt="image.png" loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="./assets/image%206.png"></p>
+<p>
+<img alt="image.png" loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="./assets/image%206.png">
+</p>
 <p>接着我们顺时针移动，即可拼完第一行：</p>
-<p><img alt="image.png" loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="./assets/image%207.png"></p>
+<p>
+<img alt="image.png" loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="./assets/image%207.png">
+</p>
 <h3 id="2转圈的准备工作">2、转圈的准备工作
 </h3><p>将6放在3的下面，8放在中间。</p>
 <p>目标状态：</p>
-<p><img alt="image.png" loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="./assets/image%208.png"></p>
+<p>
+<img alt="image.png" loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="./assets/image%208.png">
+</p>
 <ul>
 <li>第一步是将6放在3的下面，这个如上在下两行的<code>2*2</code>中转圈圈即可。</li>
 <li>8放在中间，其实就相当于将6和8放在一个<code>2*2</code>的顺序相邻位置“86”</li>
 </ul>
 <p>我们这里只讨论顺序相邻位置为68的情况（请忽略这里的第一行）</p>
-<p><img alt="image.png" loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="./assets/image%209.png"></p>
+<p>
+<img alt="image.png" loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="./assets/image%209.png">
+</p>
 <p>将6和8在一行中用<strong>第三个数隔开</strong>，然后再做交换。</p>
-<p><img alt="image.png" loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="./assets/image%2010.png"></p>
-<p><img alt="image.png" loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="./assets/image%2011.png"></p>
+<p>
+<img alt="image.png" loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="./assets/image%2010.png">
+</p>
+<p>
+<img alt="image.png" loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="./assets/image%2011.png">
+</p>
 <h3 id="3开转">3、开转
 </h3><p>逆时针转上两行，得到：</p>
-<p><img alt="image.png" loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="./assets/image%2012.png"></p>
+<p>
+<img alt="image.png" loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="./assets/image%2012.png">
+</p>
 <p>接着，顺时针转3*3的大外圈，得到12368的正确顺序：</p>
-<p><img alt="image.png" loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="./assets/image%2013.png"></p>
+<p>
+<img alt="image.png" loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="./assets/image%2013.png">
+</p>
 <h3 id="4左下方的22">4、左下方的<code>2*2</code>
 </h3><p>接着左下方的<code>2*2</code>很好处理，顺逆时针转转就得到答案了。</p>
-<p><img alt="image.png" loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="./assets/image%2014.png"></p>
+<p>
+<img alt="image.png" loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="./assets/image%2014.png">
+</p>
 <h2 id="不存在解的情况">不存在解的情况
 </h2><p>将这个「数字华容道 」从上到下，从左到右展开为一维序列后，如果其中的逆序对数量为偶数存在解，如果逆序对数量为奇数则不存在解。</p>
 <p>什么是逆序对呢？比如${ 6,1,2,3 }$ ，在前面位置的值比在后面位置的值大，比如 $6&gt;{1,2,3}$，这个序列中则存在3个逆序对。</p>

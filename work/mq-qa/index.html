@@ -311,7 +311,9 @@
 <li>如果DB每秒最多1W并发，但是秒杀业务每秒10W。如果直接处理，服务直面峰值流量，直接耗尽DB连接、CPU资源、OOM后退出。通过mq队列，请求写进入mq等待，DB先只处理1W请求，后续请求排队等待处理。</li>
 </ul>
 <p>削峰的问题：长期生成&raquo;消费，会导致消息积压，mq内存不足OOM。使用mq只能缓解短期流量，面对长期峰值流量，必须DB扩容/源端控制限流。</p>
-<p><img alt="57715bdb2aefaaaa760297433d93dde6" data-title-escaped="解耦、异步、削峰最常见的场景" loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="assets/57715bdb2aefaaaa760297433d93dde6-20261016153637-q4j54jq.png" title="解耦、异步、削峰最常见的场景"></p>
+<p>
+<img alt="57715bdb2aefaaaa760297433d93dde6" class="gallery-image" data-title-escaped="解耦、异步、削峰最常见的场景" loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="assets/57715bdb2aefaaaa760297433d93dde6-20261016153637-q4j54jq.png" title="解耦、异步、削峰最常见的场景">
+</p>
 </div></div>
 </details>
 

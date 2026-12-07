@@ -583,7 +583,9 @@
 </span></span></span><span class="line"><span class="cl"><span class="c"># 1s 后 变成 239 / 345690</span><span class="w">
 </span></span></span></code></pre></div><ul>
 <li>在无业务流量的情况下，主要的慢查询都是mysqld-exporter产生的，可以让mysqld-exporter产生的查询不计入慢查询。使用<code>SET SESSION long_query_time = 60;</code> 来调高记录慢查询的门限。</li>
-<li><img alt="alt text" class="gallery-image" data-flex-basis="702px" data-flex-grow="292" height="1202" loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="/blog/mysql-monitor/assets/image-2.png" srcset="/blog/mysql-monitor/assets/image-2_hu_5ef2148dd422d7ef.png 800w, /blog/mysql-monitor/assets/image-2_hu_6d115f12db5dad75.png 1600w, /blog/mysql-monitor/assets/image-2_hu_fd081a82e1a11e21.png 2400w, /blog/mysql-monitor/assets/image-2.png 3518w" width="3518"></li>
+<li>
+<img alt="alt text" class="gallery-image" data-flex-basis="702px" data-flex-grow="292" height="1202" loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="/blog/mysql-monitor/assets/image-2.png" srcset="/blog/mysql-monitor/assets/image-2_hu_5ef2148dd422d7ef.png 800w, /blog/mysql-monitor/assets/image-2_hu_6d115f12db5dad75.png 1600w, /blog/mysql-monitor/assets/image-2_hu_fd081a82e1a11e21.png 2400w, /blog/mysql-monitor/assets/image-2.png 3518w" width="3518">
+</li>
 </ul>
 <h3 id="grafanaprovisioning">grafana/provisioning
 </h3><p>数据源自动配置，启动即生效，不用在grafana的explore中手动输入promql</p>
@@ -754,16 +756,28 @@
 </h2><p>总之看起来是比直接使用pt-query-digest或者直接看slow.log来的舒服，更不用提还可以配置自动告警了。</p>
 <h3 id="prometheus-1">Prometheus
 </h3><p><code>http://aios:19090/alerts</code></p>
-<p><img alt="alt text" class="gallery-image" data-flex-basis="433px" data-flex-grow="180" height="2012" loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="/blog/mysql-monitor/assets/image-3.png" srcset="/blog/mysql-monitor/assets/image-3_hu_6f89cf8b69983d0c.png 800w, /blog/mysql-monitor/assets/image-3_hu_f2ac05a1f638862.png 1600w, /blog/mysql-monitor/assets/image-3_hu_922c3a89e1cdd994.png 2400w, /blog/mysql-monitor/assets/image-3.png 3638w" width="3638"></p>
+<p>
+<img alt="alt text" class="gallery-image" data-flex-basis="433px" data-flex-grow="180" height="2012" loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="/blog/mysql-monitor/assets/image-3.png" srcset="/blog/mysql-monitor/assets/image-3_hu_6f89cf8b69983d0c.png 800w, /blog/mysql-monitor/assets/image-3_hu_f2ac05a1f638862.png 1600w, /blog/mysql-monitor/assets/image-3_hu_922c3a89e1cdd994.png 2400w, /blog/mysql-monitor/assets/image-3.png 3638w" width="3638">
+</p>
 <p>警告时：</p>
-<p><img alt="alt text" class="gallery-image" data-flex-basis="702px" data-flex-grow="292" height="1202" loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="/blog/mysql-monitor/assets/image-2.png" srcset="/blog/mysql-monitor/assets/image-2_hu_5ef2148dd422d7ef.png 800w, /blog/mysql-monitor/assets/image-2_hu_6d115f12db5dad75.png 1600w, /blog/mysql-monitor/assets/image-2_hu_fd081a82e1a11e21.png 2400w, /blog/mysql-monitor/assets/image-2.png 3518w" width="3518"></p>
+<p>
+<img alt="alt text" class="gallery-image" data-flex-basis="702px" data-flex-grow="292" height="1202" loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="/blog/mysql-monitor/assets/image-2.png" srcset="/blog/mysql-monitor/assets/image-2_hu_5ef2148dd422d7ef.png 800w, /blog/mysql-monitor/assets/image-2_hu_6d115f12db5dad75.png 1600w, /blog/mysql-monitor/assets/image-2_hu_fd081a82e1a11e21.png 2400w, /blog/mysql-monitor/assets/image-2.png 3518w" width="3518">
+</p>
 <h3 id="grafana">Grafana
 </h3><p>监控慢sql速率、增量、占比，QPS、主从up状态，主从延迟，最慢sql等等。</p>
-<p><img alt="alt text" class="gallery-image" data-flex-basis="433px" data-flex-grow="180" height="2012" loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="/blog/mysql-monitor/assets/image.png" srcset="/blog/mysql-monitor/assets/image_hu_a73c4f72e1b2fe6.png 800w, /blog/mysql-monitor/assets/image_hu_85bc1c80aeebb052.png 1600w, /blog/mysql-monitor/assets/image_hu_601d4ecd4f624ccc.png 2400w, /blog/mysql-monitor/assets/image.png 3630w" width="3630"></p>
-<p><img alt="alt text" class="gallery-image" data-flex-basis="381px" data-flex-grow="159" height="1804" loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="/blog/mysql-monitor/assets/image-1.png" srcset="/blog/mysql-monitor/assets/image-1_hu_c39632b71f463010.png 800w, /blog/mysql-monitor/assets/image-1_hu_ad663e5e24f6cfe4.png 1600w, /blog/mysql-monitor/assets/image-1_hu_99cb671fe2f7c637.png 2400w, /blog/mysql-monitor/assets/image-1.png 2870w" width="2870"></p>
+<p>
+<img alt="alt text" class="gallery-image" data-flex-basis="433px" data-flex-grow="180" height="2012" loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="/blog/mysql-monitor/assets/image.png" srcset="/blog/mysql-monitor/assets/image_hu_a73c4f72e1b2fe6.png 800w, /blog/mysql-monitor/assets/image_hu_85bc1c80aeebb052.png 1600w, /blog/mysql-monitor/assets/image_hu_601d4ecd4f624ccc.png 2400w, /blog/mysql-monitor/assets/image.png 3630w" width="3630">
+</p>
+<p>
+<img alt="alt text" class="gallery-image" data-flex-basis="381px" data-flex-grow="159" height="1804" loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="/blog/mysql-monitor/assets/image-1.png" srcset="/blog/mysql-monitor/assets/image-1_hu_c39632b71f463010.png 800w, /blog/mysql-monitor/assets/image-1_hu_ad663e5e24f6cfe4.png 1600w, /blog/mysql-monitor/assets/image-1_hu_99cb671fe2f7c637.png 2400w, /blog/mysql-monitor/assets/image-1.png 2870w" width="2870">
+</p>
 <p>写PromQL</p>
-<p><img class="gallery-image" data-flex-basis="435px" data-flex-grow="181" height="1902" loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="/blog/mysql-monitor/assets/image-promql1.png" srcset="/blog/mysql-monitor/assets/image-promql1_hu_9ea0afb5909b0db9.png 800w, /blog/mysql-monitor/assets/image-promql1_hu_e6dd3a78b8ac4ec1.png 1600w, /blog/mysql-monitor/assets/image-promql1_hu_f4ebecfcae64db73.png 2400w, /blog/mysql-monitor/assets/image-promql1.png 3450w" width="3450">
-<img class="gallery-image" data-flex-basis="432px" data-flex-grow="180" height="2012" loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="/blog/mysql-monitor/assets/image-promql2.png" srcset="/blog/mysql-monitor/assets/image-promql2_hu_28224e546ca195d5.png 800w, /blog/mysql-monitor/assets/image-promql2_hu_c6e8ccde959a8dbe.png 1600w, /blog/mysql-monitor/assets/image-promql2_hu_402caccacad66475.png 2400w, /blog/mysql-monitor/assets/image-promql2.png 3624w" width="3624"></p>
+<p>
+<img class="gallery-image" data-flex-basis="435px" data-flex-grow="181" height="1902" loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="/blog/mysql-monitor/assets/image-promql1.png" srcset="/blog/mysql-monitor/assets/image-promql1_hu_9ea0afb5909b0db9.png 800w, /blog/mysql-monitor/assets/image-promql1_hu_e6dd3a78b8ac4ec1.png 1600w, /blog/mysql-monitor/assets/image-promql1_hu_f4ebecfcae64db73.png 2400w, /blog/mysql-monitor/assets/image-promql1.png 3450w" width="3450">
+
+
+<img class="gallery-image" data-flex-basis="432px" data-flex-grow="180" height="2012" loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="/blog/mysql-monitor/assets/image-promql2.png" srcset="/blog/mysql-monitor/assets/image-promql2_hu_28224e546ca195d5.png 800w, /blog/mysql-monitor/assets/image-promql2_hu_c6e8ccde959a8dbe.png 1600w, /blog/mysql-monitor/assets/image-promql2_hu_402caccacad66475.png 2400w, /blog/mysql-monitor/assets/image-promql2.png 3624w" width="3624">
+</p>
 
     
 </section>
