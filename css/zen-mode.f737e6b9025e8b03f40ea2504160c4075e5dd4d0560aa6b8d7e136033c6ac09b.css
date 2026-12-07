@@ -217,6 +217,74 @@ html[data-scheme="dark"] .reading-theme-sun { display: block; }
     padding: 0 10px 10px;
 }
 
+.reading-toc-fab,
+.reading-floating-toc { display: none; }
+
+@supports selector(:popover-open) {
+    @media (width < 1280px) {
+        .reading-page {
+            --reading-floating-bottom: max(20px, calc(env(safe-area-inset-bottom) + 8px));
+            --reading-floating-button-size: 44px;
+            --reading-floating-toc-start: max(16px, env(safe-area-inset-left));
+        }
+
+        .reading-toc-fab:not([hidden]),
+        .reading-floating-toc:popover-open {
+            position: fixed;
+            inset: auto;
+            inset-inline-start: var(--reading-floating-toc-start);
+        }
+
+        .reading-toc-fab:not([hidden]),
+        .reading-floating-toc:popover-open,
+        .reading-page.has-toc .reading-back-top:not([hidden]) {
+            inset-block-end: var(--reading-floating-bottom);
+            margin: 0;
+            border: 1px solid var(--card-separator-color);
+            background: var(--card-background);
+            color: var(--body-text-color);
+            box-shadow: var(--shadow-l1);
+        }
+
+        .reading-toc-fab:not([hidden]),
+        .reading-page.has-toc .reading-back-top:not([hidden]) {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            z-index: 10;
+            min-height: var(--reading-floating-button-size);
+            padding: 0 13px;
+            border-radius: 999px;
+            font: inherit;
+            font-size: 1.4rem;
+            cursor: pointer;
+        }
+
+        .reading-page.has-toc .reading-back-top:not([hidden]) {
+            inset-inline-end: max(16px, env(safe-area-inset-right));
+        }
+
+        .reading-toc-fab svg { width: 1.8rem; height: 1.8rem; }
+        .reading-toc-fab:is(:hover, :focus-visible) { color: var(--reading-control-on-color); }
+        .reading-toc-fab:focus-visible { outline: 2px solid var(--reading-control-on-color); }
+        html:has(.pswp--open) .reading-toc-fab { visibility: hidden; }
+
+        .reading-floating-toc:popover-open {
+            display: block;
+            inset-block-end: calc(var(--reading-floating-bottom) + var(--reading-floating-button-size) + 10px);
+            width: min(34rem, calc(100% - var(--reading-floating-toc-start) - 16px));
+            padding: 8px;
+            border-radius: var(--card-border-radius);
+        }
+
+        .reading-page .reading-floating-toc .reading-toc-list {
+            max-height: min(55dvh, calc(100dvh - var(--reading-floating-bottom) - 120px));
+        }
+
+        .reading-page .reading-toc-close { width: 44px; height: 44px; }
+    }
+}
+
 @media (max-width: 1279px) {
     .reading-page .article-toc { display: flex; }
 
