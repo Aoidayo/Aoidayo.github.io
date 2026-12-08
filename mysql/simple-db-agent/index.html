@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-CN" dir="ltr">
     <head><meta charset='utf-8'>
-<meta name='viewport' content='width=device-width, initial-scale=1'><meta name='description' content="在已有对Agent的了解下，如何设计并实现一个最小可运行的DB Agent。">
+<meta name='viewport' content='width=device-width, initial-scale=1'><meta name='description' content="如何设计并实现一个最小可运行的DB Agent。">
 <title>DB Agent的设计与实现</title>
 
 
@@ -12,12 +12,12 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&display=swap">
 <link rel="stylesheet" href="/css/stack.css">
 <meta property='og:title' content="DB Agent的设计与实现">
-<meta property='og:description' content="在已有对Agent的了解下，如何设计并实现一个最小可运行的DB Agent。">
+<meta property='og:description' content="如何设计并实现一个最小可运行的DB Agent。">
 <meta property='og:url' content='https://blog.aoidayo.site/mysql/simple-db-agent/'>
 <meta property='og:site_name' content='Aoidayo'>
 <meta property='og:type' content='article'><meta property='article:section' content='Mysql' /><meta property='article:tag' content='Mysql' /><meta property='article:published_time' content='2026-10-21T23:59:59&#43;08:00'/><meta property='article:modified_time' content='2026-10-21T23:59:59&#43;08:00'/>
 <meta name="twitter:title" content="DB Agent的设计与实现">
-<meta name="twitter:description" content="在已有对Agent的了解下，如何设计并实现一个最小可运行的DB Agent。">
+<meta name="twitter:description" content="如何设计并实现一个最小可运行的DB Agent。">
     <link rel="shortcut icon" href="/img/hugo.ico" />
 
       <script async src="https://www.googletagmanager.com/gtag/js?id=G-L93JFY81SM"></script>
@@ -184,7 +184,7 @@
 
         
         <h3 class="article-subtitle">
-            在已有对Agent的了解下，如何设计并实现一个最小可运行的DB Agent。
+            如何设计并实现一个最小可运行的DB Agent。
         </h3>
         
     </div>
@@ -273,6 +273,8 @@
     
     
     <p>在已有对Agent的了解下，如何设计并实现一个最小可运行的DB Agent。</p>
+<p>几个月前做的，放在gh仓库里<a class="link" href="https://github.com/Aoidayo/sql-agent"  target="_blank" rel="noopener"
+    >sql-agent</a>， 现在来整理下文档。</p>
 <p>首先明确本文讨论的 DB Agent 的功能边界，主要实现Ask和Agent模式：Agent模式开放execute_query来执行DML/DQL，DML需要生产库隔离和一次性授权允许执行；Ask模式负责简单的库、表、字段、时间的只读功能。</p>
 <ul>
 <li>Ask模式：DB Agent对数据库进行只读操作：list_databases，list_tables，get_columns，get_current_time。</li>
